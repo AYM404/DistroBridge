@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f5f5f3">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>DistroBridge · Linux package translator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10'/%3E%3Cpath d='M5 25V12m26 13V12M4 20h28M4 20Q18 0 32 20' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,__inter__)}
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,__jetbrains-mono__)}
+__CSS__
+</style></head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 26V10M26 26V10M5 19Q18 1 31 19M5 21H31M18 13V20" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg>DistroBridge</div>
+<nav aria-label="Workspace"><i id="indicator"></i><button data-view="translator">Translate</button><button data-view="catalog">Catalog</button><button data-view="presets">Presets</button><button data-view="guide">Guide</button></nav>
+<div class="tools"><button id="history" aria-label="Command history" title="Command history" data-icon="history"></button><button id="theme" aria-label="Switch theme" title="Switch theme" data-icon="moon"></button><button id="basket"><span data-icon="box"></span>My list <b id="qty">0</b></button></div>
+</div></header>
+<main>
+<div class="hero">
+<canvas id="wave" width="1800" height="500" aria-hidden="true"></canvas>
+<div class="heading"><h1>Package translator</h1><p id="subtitle">Translate Linux package commands across distributions.</p></div>
+</div>
+<section id="translator">
+<div class="steps"><span><b>1</b>Paste a command</span><i></i><span><b>2</b>Pick a target</span><i></i><span><b>3</b>Copy the result</span></div>
+<div class="panel studio">
+<div class="grid">
+<div class="side">
+<div class="line"><label for="line">Source command</label><span id="detected" class="status"></span></div>
+<div class="editor"><span class="prompt">$</span><textarea rows="1" spellcheck="false" autocorrect="off" autocapitalize="none" autocomplete="off" maxlength="8192" id="line" placeholder="apt install git">apt install python3-pip fd-find sqlite3</textarea><button id="clear" aria-label="Clear command" title="Clear command" data-icon="close"></button></div>
+<div class="examples"><small>Try</small><button data-example="apt install git curl">Install</button><button data-example="dnf search python">Search</button><button data-example="apk del git">Remove</button><button data-example="dnf upgrade">Upgrade</button></div>
+</div>
+<button id="swap" data-icon="swap" aria-label="Reverse translation"></button>
+<div class="side">
+<div class="line"><label for="target">Translate to</label><span class="picker"><span id="mark"></span><select id="target"></select></span></div>
+<div class="editor result"><span class="prompt">$</span><pre id="output" aria-label="Translated command" aria-live="polite" tabindex="0"></pre></div>
+<div class="actions"><button id="share" data-icon="link" title="Copy link" aria-label="Share link"></button><button id="script" data-icon="download" title="Export shell script" aria-label="Export shell script"></button><button id="copy" class="primary"><span data-icon="copy"></span><span id="copyText">Copy command</span><kbd>Ctrl ↵</kbd></button></div>
+</div></div>
+<div class="releaseBar"><span id="validation"></span><label id="releaseLabel">Release <select id="release"></select></label><label>APT style <select id="aptStyle"><option value="script">apt-get · scripts</option><option value="interactive">apt · interactive</option></select></label></div>
+<div id="notice" role="status" hidden></div>
+</div>
+<div class="below">
+<section class="panel" id="mapping"><div class="title"><h2>Package mappings</h2><span class="status" id="count"></span></div><div class="scroll"><table><thead><tr><th id="from">Source</th><th>Portable name</th><th id="to">Target</th></tr></thead><tbody id="rows"></tbody></table></div><div class="note" id="explain"></div></section>
+<section class="panel" id="compare"><div class="title"><h2>Compare distros</h2><button id="chooseCompare">Choose</button><button id="expand" data-icon="expand" aria-label="Expand comparison" title="Expand comparison"></button></div><div id="comparison"></div></section>
+</div></section>
+<section id="catalog" hidden>
+<div class="line controls"><input type="search" id="filter" placeholder="Search packages" aria-label="Search packages"><select class="destination" aria-label="Catalog target"></select><select id="sort" aria-label="Sort packages"><option value="popular">Popularity</option><option value="az">A–Z</option><option value="za">Z–A</option></select><button class="primary" id="openList">View list</button></div>
+<div class="tools"><label class="choice"><input type="checkbox" id="showAll">Show all</label><select id="kind" aria-label="Package category"><option value="">Popular apps</option><option>Development</option><option disabled>Libraries</option><option>Desktop</option><option>Server</option><option>System &amp; tools</option></select><label class="choice"><input type="checkbox" id="unmapped">Only unmapped</label><button id="chooseColumns">Columns</button><label>Page <input aria-label="Jump to page" id="jump" type="number" min="1" value="1"></label></div>
+<div class="panel"><div class="title"><h2 aria-live="polite" id="matches"></h2><small>Tick apps to build your list · Show all includes dependencies</small></div>
+<div class="scroll"><table class="library"><thead id="columns"></thead><tbody id="all"></tbody></table></div>
+<div class="title"><button id="prev">Previous</button><span id="pagination"></span><button id="next">Next</button></div></div></section>
+<section id="presets" hidden><div class="line controls"><label for="presetTarget">Preview installation on</label><select id="presetTarget" class="destination"></select></div><div id="kits"></div></section>
+<section id="guide" hidden><div class="controls line"><input id="searchGuide" type="search" placeholder="Find a command or task" aria-label="Search guide"><select class="destination" aria-label="Guide target"></select><select id="category" aria-label="Guide topic"></select></div><div class="panel"><div class="title"><h2 id="guideTitle"></h2><button id="guideChoose">Choose</button><button id="compareGuide">Compare all</button></div><p id="guidance"></p><div id="inspect"></div><div id="topicLinks" role="navigation" aria-label="Guide contents"></div><div id="lessons"></div></div></section>
+<footer><span data-icon="shield"></span>Local preview only. DistroBridge never runs commands in your browser.</footer>
+</main>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="title"><h2 id="drawerTitle"></h2><button id="dismiss" aria-label="Close" data-icon="close"></button></div><div id="contents"></div></dialog>
+<div id="toast" hidden><span role="status" id="message"></span><button id="undo">Undo</button><button id="hide" aria-label="Dismiss message" data-icon="close"></button></div>
+<input type="file" id="upload" hidden accept=".json,application/json">
+<script>
+'use strict'
+const data = __DATA__
+__planner__
+__guide__
+__art__
+__app__
+</script></body></html>

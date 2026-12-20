@@ -1,0 +1,28 @@
+DistroBridge
+
+Extract the ZIP first. Double-click DistroBridge.html in the extracted folder.
+If a localhost link stops working, use the HTML file or restart the local server below.
+
+Just want to translate a command? Open DistroBridge.html.
+Moving to a new PC? Use the CLI.
+
+The browser works offline. Try "sudo apt install -y Git", choose Arch Linux,
+then copy the preview. Use Guide for command comparisons.
+
+To make a list by hand, open Catalog or Presets, tick apps, then choose My list
+and Export JSON. Import that file in the same menu on the other computer.
+
+To detect installed apps on Linux, use Python 3.10 or newer in this folder.
+Run python3 dist/distrobridge.pyz init and choose export. Transfer the resulting
+JSON file and any numbered parts to your new computer. Run init again and choose restore to preview.
+Restore each part separately. Read README.md before applying changes.
+
+Open DistroBridge-coverage.csv to compare the 355 reviewed examples.
+See DistroBridge-fresh.csv for the 175 follow-up examples. AUR previews
+require manual review. Some commands need a vendor repository.
+
+Read docs/CORPUS.md for the separate 300-command evaluation.
+
+Optional local website
+Run python3 distrobridge-web/serve.py and visit http://127.0.0.1:5180/
+On Windows substitute python for python3.

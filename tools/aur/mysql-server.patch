@@ -1,0 +1,22 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -34,6 +34,6 @@
+ 
+ build() {
+-  rm -rf build
+-  mkdir build
++  :
++  :
+   cd build
+ 
+@@ -66,5 +66,5 @@
+     -DWITH_SSL=system \
+     -DWITH_LIBWRAP=OFF \
+-    -DWITH_LTO=ON \
++    -DWITH_LTO=OFF -DCMAKE_C_FLAGS_RELWITHDEBINFO="-O1 -DNDEBUG" -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O1 -DNDEBUG" \
+     -DWITH_JEMALLOC=ON \
+     -DWITH_READLINE=ON \
+@@ -242,2 +242,3 @@
+ }
+ 
++options=(!debug !lto)

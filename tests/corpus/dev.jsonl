@@ -1,0 +1,259 @@
+{"input":"apk add --no-cache git curl","target":"arch","expected_output":"pacman -S --needed git curl","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install --no-install-recommends git","target":"fedora","expected_output":"dnf install --setopt=install_weak_deps=False git","notes":"APT recommends map to DNF weak dependencies (dnf.conf install_weak_deps). Weak deps also include Supplements, so the match is close, not exact. https://man7.org/linux/man-pages/man5/dnf.conf.5.html https://manpages.debian.org/trixie/apt/apt-get.8.en.html"}
+{"input":"pacman -S --noconfirm git","target":"ubuntu","expected_output":"apt-get install git","notes":"Reported repro · review the named option, action or package"}
+{"input":"sudo -E apt-get -y install git","target":"arch","expected_output":"pacman -S --needed git","notes":"Reported repro · review the named option, action or package"}
+{"input":"doas apk add git","target":"ubuntu","expected_output":"apt-get install git","notes":"Reported repro · review the named option, action or package"}
+{"input":"sudo apt update && sudo apt install git","target":"arch","expected_output":"pacman -Syu git","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt purge git","target":"arch","expected_error_code":"NO_EQUIVALENT","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt autoremove","target":"fedora","expected_output":"dnf autoremove","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt full-upgrade","target":"arch","expected_output":"pacman -Syu","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt-get dist-upgrade","target":"debian","expected_output":"apt-get update\napt-get dist-upgrade","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt show git","target":"arch","expected_output":"pacman -Si git","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt list --installed","target":"arch","expected_output":"pacman -Q","notes":"Reported repro · review the named option, action or package"}
+{"input":"pacman -Rns git","target":"debian","expected_error_code":"NO_EQUIVALENT","notes":"Reported repro · review the named option, action or package"}
+{"input":"pacman -Sy git","target":"ubuntu","expected_error_code":"UNSAFE_REFRESH","notes":"Reported repro · review the named option, action or package"}
+{"input":"pacman -Syyu","target":"fedora","expected_output":"dnf upgrade --refresh","notes":"Reported repro · review the named option, action or package"}
+{"input":"dnf groupinstall \"Development Tools\"","target":"debian","expected_output":"apt-get install build-essential","notes":"Reported repro · review the named option, action or package"}
+{"input":"yum install git","target":"arch","expected_output":"pacman -S --needed git","notes":"Reported repro · review the named option, action or package"}
+{"input":"aptitude install git","target":"alpine","expected_output":"apk add git","notes":"Reported repro · review the named option, action or package"}
+{"input":"APT INSTALL git","target":"alpine","expected_output":"apk add git","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install pip","target":"arch","expected_error_code":"UNKNOWN_PACKAGE","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install libpq-dev","target":"arch","expected_output":"pacman -S --needed postgresql-libs","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install python3-venv","target":"arch","expected_output":"pacman -S --needed python","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install libssl-dev","target":"arch","expected_output":"pacman -S --needed openssl","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install postgresql-client","target":"alpine","expected_output":"apk add postgresql18-client","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install gh pipx","target":"arch","expected_output":"pacman -S --needed github-cli python-pipx","notes":"Reported repro · review the named option, action or package"}
+{"input":"apt install --imaginary git","target":"arch","expected_error_code":"UNKNOWN_FLAG","notes":"Reported repro · review the named option, action or package"}
+{"input":"sudo apt install git","target":"arch","expected_output":"pacman -S --needed git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install git","target":"fedora","expected_output":"dnf install git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install git","target":"alpine","expected_output":"apk add git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo yum install git","target":"arch","expected_output":"pacman -S --needed git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo yum install git","target":"fedora","expected_output":"dnf install git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo yum install git","target":"alpine","expected_output":"apk add git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S git","target":"arch","expected_output":"pacman -S --needed git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S git","target":"fedora","expected_output":"dnf install git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S git","target":"alpine","expected_output":"apk add git","notes":"README or forum install form. Compare native names."}
+{"input":"apk add git","target":"arch","expected_output":"pacman -S --needed git","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add git","target":"fedora","expected_output":"dnf install git","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add git","target":"alpine","expected_output":"apk add git","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apt install tmux","target":"arch","expected_output":"pacman -S --needed tmux","notes":"README or forum install form. Compare native names."}
+{"input":"apt install tmux","target":"fedora","expected_output":"dnf install tmux","notes":"README or forum install form. Compare native names."}
+{"input":"apt install tmux","target":"alpine","expected_output":"apk add tmux","notes":"README or forum install form. Compare native names."}
+{"input":"dnf install tmux","target":"arch","expected_output":"pacman -S --needed tmux","notes":"README or forum install form. Compare native names."}
+{"input":"dnf install tmux","target":"fedora","expected_output":"dnf install tmux","notes":"README or forum install form. Compare native names."}
+{"input":"dnf install tmux","target":"alpine","expected_output":"apk add tmux","notes":"README or forum install form. Compare native names."}
+{"input":"yum install tmux","target":"arch","expected_output":"pacman -S --needed tmux","notes":"README or forum install form. Compare native names."}
+{"input":"yum install tmux","target":"fedora","expected_output":"dnf install tmux","notes":"README or forum install form. Compare native names."}
+{"input":"yum install tmux","target":"alpine","expected_output":"apk add tmux","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install ripgrep","target":"arch","expected_output":"pacman -S --needed ripgrep","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install ripgrep","target":"fedora","expected_output":"dnf install ripgrep","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install ripgrep","target":"alpine","expected_output":"apk add ripgrep","notes":"README or forum install form. Compare native names."}
+{"input":"sudo dnf install ripgrep","target":"arch","expected_output":"pacman -S --needed ripgrep","notes":"README or forum install form. Compare native names."}
+{"input":"sudo dnf install ripgrep","target":"fedora","expected_output":"dnf install ripgrep","notes":"README or forum install form. Compare native names."}
+{"input":"sudo dnf install ripgrep","target":"alpine","expected_output":"apk add ripgrep","notes":"README or forum install form. Compare native names."}
+{"input":"apk add ripgrep","target":"arch","expected_output":"pacman -S --needed ripgrep","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add ripgrep","target":"fedora","expected_output":"dnf install ripgrep","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add ripgrep","target":"alpine","expected_output":"apk add ripgrep","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"sudo apt install fd-find","target":"arch","expected_output":"pacman -S --needed fd","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install fd-find","target":"fedora","expected_output":"dnf install fd-find","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install fd-find","target":"alpine","expected_output":"apk add fd","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S fd","target":"arch","expected_output":"pacman -S --needed fd","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S fd","target":"fedora","expected_output":"dnf install fd-find","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S fd","target":"alpine","expected_output":"apk add fd","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install fzf","target":"arch","expected_output":"pacman -S --needed fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install fzf","target":"fedora","expected_output":"dnf install fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install fzf","target":"alpine","expected_output":"apk add fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S fzf","target":"arch","expected_output":"pacman -S --needed fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S fzf","target":"fedora","expected_output":"dnf install fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S fzf","target":"alpine","expected_output":"apk add fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install neovim","target":"arch","expected_output":"pacman -S --needed neovim","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install neovim","target":"fedora","expected_output":"dnf install neovim","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install neovim","target":"alpine","expected_output":"apk add neovim","notes":"README or forum install form. Compare native names."}
+{"input":"pacman -S neovim","target":"arch","expected_output":"pacman -S --needed neovim","notes":"README or forum install form. Compare native names."}
+{"input":"pacman -S neovim","target":"fedora","expected_output":"dnf install neovim","notes":"README or forum install form. Compare native names."}
+{"input":"pacman -S neovim","target":"alpine","expected_output":"apk add neovim","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install htop","target":"arch","expected_output":"pacman -S --needed htop","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install htop","target":"fedora","expected_output":"dnf install htop","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install htop","target":"alpine","expected_output":"apk add htop","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install git curl","target":"arch","expected_output":"pacman -S --needed git curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install git curl","target":"fedora","expected_output":"dnf install git curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install git curl","target":"alpine","expected_output":"apk add git curl","notes":"README or forum install form. Compare native names."}
+{"input":"apt install curl unzip -y","target":"arch","expected_output":"pacman -S --needed curl unzip","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install curl unzip -y","target":"fedora","expected_output":"dnf install curl unzip","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install curl unzip -y","target":"alpine","expected_output":"apk add curl unzip","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get update && sudo apt-get install -y git curl","target":"arch","expected_output":"pacman -Syu git curl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get update && sudo apt-get install -y git curl","target":"fedora","expected_output":"dnf makecache --refresh && dnf install git curl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get update && sudo apt-get install -y git curl","target":"alpine","expected_output":"apk update && apk add git curl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt-get update && apt-get install -y ca-certificates curl","target":"arch","expected_output":"pacman -Syu ca-certificates curl","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apt-get update && apt-get install -y ca-certificates curl","target":"fedora","expected_output":"dnf makecache --refresh && dnf install ca-certificates curl","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apt-get update && apt-get install -y ca-certificates curl","target":"alpine","expected_output":"apk update && apk add ca-certificates curl","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"sudo apt-get -qq install git unzip","target":"arch","expected_output":"pacman -S --needed git unzip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get -qq install git unzip","target":"fedora","expected_output":"dnf install git unzip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get -qq install git unzip","target":"alpine","expected_output":"apk add git unzip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install git-lfs","target":"arch","expected_output":"pacman -S --needed git-lfs","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install git-lfs","target":"fedora","expected_output":"dnf install git-lfs","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install git-lfs","target":"alpine","expected_output":"apk add git-lfs","notes":"README or forum install form. Compare native names."}
+{"input":"apt-get install -y python3-pip","target":"arch","expected_output":"pacman -S --needed python-pip","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apt-get install -y python3-pip","target":"fedora","expected_output":"dnf install python3-pip","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apt-get install -y python3-pip","target":"alpine","expected_output":"apk add py3-pip","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"sudo apt-get install python3-dev","target":"arch","expected_output":"pacman -S --needed python","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install python3-dev","target":"fedora","expected_output":"dnf install python3-devel","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install python3-dev","target":"alpine","expected_output":"apk add python3-dev","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install apache2","target":"arch","expected_output":"pacman -S --needed apache","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install apache2","target":"fedora","expected_output":"dnf install httpd","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install apache2","target":"alpine","expected_output":"apk add apache2","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install nginx","target":"arch","expected_output":"pacman -S --needed nginx","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install nginx","target":"fedora","expected_output":"dnf install nginx","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install nginx","target":"alpine","expected_output":"apk add nginx","notes":"README or forum install form. Compare native names."}
+{"input":"apt install ffmpeg","target":"arch","expected_output":"pacman -S --needed ffmpeg","notes":"README or forum install form. Compare native names."}
+{"input":"apt install ffmpeg","target":"fedora","expected_output":"dnf install ffmpeg-free","notes":"README or forum install form. Compare native names."}
+{"input":"apt install ffmpeg","target":"alpine","expected_output":"apk add ffmpeg","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install openssh-client","target":"arch","expected_output":"pacman -S --needed openssh","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install openssh-client","target":"fedora","expected_output":"dnf install openssh-clients","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install openssh-client","target":"alpine","expected_output":"apk add openssh-client-default","notes":"README or forum install form. Compare native names."}
+{"input":"apt install vim","target":"arch","expected_output":"pacman -S --needed vim","notes":"README or forum install form. Compare native names."}
+{"input":"apt install vim","target":"fedora","expected_output":"dnf install vim-enhanced","notes":"README or forum install form. Compare native names."}
+{"input":"apt install vim","target":"alpine","expected_output":"apk add vim","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install wget","target":"arch","expected_output":"pacman -S --needed wget","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install wget","target":"fedora","expected_output":"dnf install wget2-wget","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install wget","target":"alpine","expected_output":"apk add wget","notes":"README or forum install form. Compare native names."}
+{"input":"apt install gcc make cmake","target":"arch","expected_output":"pacman -S --needed gcc make cmake","notes":"README or forum install form. Compare native names."}
+{"input":"apt install gcc make cmake","target":"fedora","expected_output":"dnf install gcc make cmake","notes":"README or forum install form. Compare native names."}
+{"input":"apt install gcc make cmake","target":"alpine","expected_output":"apk add gcc make cmake","notes":"README or forum install form. Compare native names."}
+{"input":"apt install -y ca-certificates","target":"arch","expected_output":"pacman -S --needed ca-certificates","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install -y ca-certificates","target":"fedora","expected_output":"dnf install ca-certificates","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install -y ca-certificates","target":"alpine","expected_output":"apk add ca-certificates","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install tree","target":"arch","expected_output":"pacman -S --needed tree","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install tree","target":"fedora","expected_output":"dnf install tree","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install tree","target":"alpine","expected_output":"apk add tree","notes":"README or forum install form. Compare native names."}
+{"input":"sudo aptitude install nano","target":"arch","expected_output":"pacman -S --needed nano","notes":"README or forum install form. Compare native names."}
+{"input":"sudo aptitude install nano","target":"fedora","expected_output":"dnf install nano","notes":"README or forum install form. Compare native names."}
+{"input":"sudo aptitude install nano","target":"alpine","expected_output":"apk add nano","notes":"README or forum install form. Compare native names."}
+{"input":"apk add --no-cache ca-certificates","target":"arch","expected_output":"pacman -S --needed ca-certificates","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache ca-certificates","target":"fedora","expected_output":"dnf install ca-certificates","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache ca-certificates","target":"alpine","expected_output":"apk add --no-cache ca-certificates","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache git openssh-client-default","target":"arch","expected_output":"pacman -S --needed git openssh","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache git openssh-client-default","target":"fedora","expected_output":"dnf install git openssh-clients","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache git openssh-client-default","target":"alpine","expected_output":"apk add --no-cache git openssh-client-default","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add -q gcc make","target":"arch","expected_output":"pacman -S --needed gcc make","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add -q gcc make","target":"fedora","expected_output":"dnf install gcc make","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add -q gcc make","target":"alpine","expected_output":"apk add gcc make","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"doas apk add rsync","target":"arch","expected_output":"pacman -S --needed rsync","notes":"README or forum install form. Compare native names."}
+{"input":"doas apk add rsync","target":"fedora","expected_output":"dnf install rsync","notes":"README or forum install form. Compare native names."}
+{"input":"doas apk add rsync","target":"alpine","expected_output":"apk add rsync","notes":"README or forum install form. Compare native names."}
+{"input":"apk add jq curl","target":"arch","expected_output":"pacman -S --needed jq curl","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add jq curl","target":"fedora","expected_output":"dnf install jq curl","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add jq curl","target":"alpine","expected_output":"apk add jq curl","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"dnf -y install gcc make","target":"arch","expected_output":"pacman -S --needed gcc make","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf -y install gcc make","target":"fedora","expected_output":"dnf install gcc make","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf -y install gcc make","target":"alpine","expected_output":"apk add gcc make","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y git jq","target":"arch","expected_output":"pacman -S --needed git jq","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y git jq","target":"fedora","expected_output":"dnf install git jq","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y git jq","target":"alpine","expected_output":"apk add git jq","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf5 install -y curl","target":"arch","expected_output":"pacman -S --needed curl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf5 install -y curl","target":"fedora","expected_output":"dnf install curl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf5 install -y curl","target":"alpine","expected_output":"apk add curl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"yum install -y httpd","target":"arch","expected_output":"pacman -S --needed apache","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"yum install -y httpd","target":"fedora","expected_output":"dnf install httpd","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"yum install -y httpd","target":"alpine","expected_output":"apk add apache2","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo dnf install git-lfs","target":"arch","expected_output":"pacman -S --needed git-lfs","notes":"README or forum install form. Compare native names."}
+{"input":"sudo dnf install git-lfs","target":"fedora","expected_output":"dnf install git-lfs","notes":"README or forum install form. Compare native names."}
+{"input":"sudo dnf install git-lfs","target":"alpine","expected_output":"apk add git-lfs","notes":"README or forum install form. Compare native names."}
+{"input":"sudo zypper in curl","target":"arch","expected_output":"pacman -S --needed curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo zypper in curl","target":"fedora","expected_output":"dnf install curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo zypper in curl","target":"alpine","expected_output":"apk add curl","notes":"README or forum install form. Compare native names."}
+{"input":"zypper --non-interactive install gcc make","target":"arch","expected_output":"pacman -S --needed gcc make","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"zypper --non-interactive install gcc make","target":"fedora","expected_output":"dnf install gcc make","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"zypper --non-interactive install gcc make","target":"alpine","expected_output":"apk add gcc make","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"pacman -S --noconfirm ca-certificates","target":"arch","expected_output":"pacman -S --needed ca-certificates","notes":"README or forum install form. Compare native names."}
+{"input":"pacman -S --noconfirm ca-certificates","target":"fedora","expected_output":"dnf install ca-certificates","notes":"README or forum install form. Compare native names."}
+{"input":"pacman -S --noconfirm ca-certificates","target":"alpine","expected_output":"apk add ca-certificates","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S python python-pip","target":"arch","expected_output":"pacman -S --needed python python-pip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S python python-pip","target":"fedora","expected_output":"dnf install python3 python3-pip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S python python-pip","target":"alpine","expected_output":"apk add python3 py3-pip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S nginx","target":"arch","expected_output":"pacman -S --needed nginx","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S nginx","target":"fedora","expected_output":"dnf install nginx","notes":"README or forum install form. Compare native names."}
+{"input":"sudo pacman -S nginx","target":"alpine","expected_output":"apk add nginx","notes":"README or forum install form. Compare native names."}
+{"input":"sudo -u root apt install git","target":"arch","expected_output":"pacman -S --needed git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo -u root apt install git","target":"fedora","expected_output":"dnf install git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo -u root apt install git","target":"alpine","expected_output":"apk add git","notes":"README or forum install form. Compare native names."}
+{"input":"sudo -E apt install curl","target":"arch","expected_output":"pacman -S --needed curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo -E apt install curl","target":"fedora","expected_output":"dnf install curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo -E apt install curl","target":"alpine","expected_output":"apk add curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install 'git' \"curl\"","target":"arch","expected_output":"pacman -S --needed git curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install 'git' \"curl\"","target":"fedora","expected_output":"dnf install git curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install 'git' \"curl\"","target":"alpine","expected_output":"apk add git curl","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install -y git ca-certificates","target":"arch","expected_output":"pacman -S --needed git ca-certificates","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y git ca-certificates","target":"fedora","expected_output":"dnf install git ca-certificates","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y git ca-certificates","target":"alpine","expected_output":"apk add git ca-certificates","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt --assume-yes install tmux htop","target":"arch","expected_output":"pacman -S --needed tmux htop","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt --assume-yes install tmux htop","target":"fedora","expected_output":"dnf install tmux htop","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt --assume-yes install tmux htop","target":"alpine","expected_output":"apk add tmux htop","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt install rsync","target":"arch","expected_output":"pacman -S --needed rsync","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install rsync","target":"fedora","expected_output":"dnf install rsync","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install rsync","target":"alpine","expected_output":"apk add rsync","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install -y unzip","target":"arch","expected_output":"pacman -S --needed unzip","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y unzip","target":"fedora","expected_output":"dnf install unzip","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y unzip","target":"alpine","expected_output":"apk add unzip","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apk add --no-cache tar unzip","target":"arch","expected_output":"pacman -S --needed tar unzip","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache tar unzip","target":"fedora","expected_output":"dnf install tar unzip","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add --no-cache tar unzip","target":"alpine","expected_output":"apk add --no-cache tar unzip","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"dnf install -y make cmake","target":"arch","expected_output":"pacman -S --needed make cmake","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y make cmake","target":"fedora","expected_output":"dnf install make cmake","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y make cmake","target":"alpine","expected_output":"apk add make cmake","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt -q install curl","target":"arch","expected_output":"pacman -S --needed curl","notes":"README or forum install form. Compare native names."}
+{"input":"apt -q install curl","target":"fedora","expected_output":"dnf install curl","notes":"README or forum install form. Compare native names."}
+{"input":"apt -q install curl","target":"alpine","expected_output":"apk add curl","notes":"README or forum install form. Compare native names."}
+{"input":"apt install -y sudo","target":"arch","expected_output":"pacman -S --needed sudo","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install -y sudo","target":"fedora","expected_output":"dnf install sudo","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install -y sudo","target":"alpine","expected_output":"apk add sudo","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt install jq ripgrep fzf","target":"arch","expected_output":"pacman -S --needed jq ripgrep fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install jq ripgrep fzf","target":"fedora","expected_output":"dnf install jq ripgrep fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install jq ripgrep fzf","target":"alpine","expected_output":"apk add jq ripgrep fzf","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install -y gcc","target":"arch","expected_output":"pacman -S --needed gcc","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y gcc","target":"fedora","expected_output":"dnf install gcc","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y gcc","target":"alpine","expected_output":"apk add gcc","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apt install git zip unzip","target":"arch","expected_output":"pacman -S --needed git zip unzip","notes":"README or forum install form. Compare native names."}
+{"input":"apt install git zip unzip","target":"fedora","expected_output":"dnf install git zip unzip","notes":"README or forum install form. Compare native names."}
+{"input":"apt install git zip unzip","target":"alpine","expected_output":"apk add git zip unzip","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt-get install -y openssl","target":"arch","expected_output":"pacman -S --needed openssl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y openssl","target":"fedora","expected_output":"dnf install openssl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo apt-get install -y openssl","target":"alpine","expected_output":"apk add openssl","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo dnf -y install python3","target":"arch","expected_output":"pacman -S --needed python","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo dnf -y install python3","target":"fedora","expected_output":"dnf install python3","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"sudo dnf -y install python3","target":"alpine","expected_output":"apk add python3","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"apk add python3","target":"arch","expected_output":"pacman -S --needed python","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add python3","target":"fedora","expected_output":"dnf install python3","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"apk add python3","target":"alpine","expected_output":"apk add python3","notes":"Container recipe, RUN prefix removed. Review flags."}
+{"input":"sudo apt install sqlite3 jq","target":"arch","expected_output":"pacman -S --needed sqlite jq","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install sqlite3 jq","target":"fedora","expected_output":"dnf install sqlite jq","notes":"README or forum install form. Compare native names."}
+{"input":"sudo apt install sqlite3 jq","target":"alpine","expected_output":"apk add sqlite jq","notes":"README or forum install form. Compare native names."}
+{"input":"dnf install -y bash","target":"arch","expected_output":"pacman -S --needed bash","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y bash","target":"fedora","expected_output":"dnf install bash","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install -y bash","target":"alpine","expected_output":"apk add bash","notes":"CI bootstrap example. Preview omits confirmation."}
+{"input":"dnf install git-2.39","target":"ubuntu","expected_error_code":"VERSION_PIN","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt install ./x.deb","target":"fedora","expected_error_code":"LOCAL_FILE","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt install git > log","target":"debian","expected_error_code":"UNSUPPORTED_SYNTAX","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt install $(cat packages)","target":"arch","expected_error_code":"UNSUPPORTED_SYNTAX","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt install git <<EOF","target":"arch","expected_error_code":"UNSUPPORTED_SYNTAX","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt install git && true","target":"debian","expected_error_code":"UNKNOWN_MANAGER","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt update || apt search git","target":"fedora","expected_output":"dnf makecache --refresh || dnf search git","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"sudo apt install git && sudo apt install curl","target":"tumbleweed","expected_output":"zypper install git && zypper install curl","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt list --installed","target":"alpine","expected_output":"apk list --installed","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt reinstall git","target":"fedora","expected_output":"dnf reinstall git","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"sudo apt purge nginx","target":"debian","expected_output":"apt-get purge nginx","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt update","target":"arch","expected_error_code":"NO_EQUIVALENT","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt update","target":"leap","expected_output":"zypper refresh","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"dnf upgrade --refresh","target":"tumbleweed","expected_output":"zypper refresh\nzypper dup","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"dnf info curl","target":"ubuntu","expected_output":"apt-cache show curl","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"pacman -Q","target":"fedora","expected_output":"dnf list --installed","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"zypper rm git","target":"alpine","expected_output":"apk del git","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"sudo dnf remove tmux","target":"ubuntu","expected_output":"apt-get remove tmux","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apk search git","target":"arch","expected_output":"pacman -Ss git","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt remove docker","target":"fedora","expected_error_code":"AMBIGUOUS_PACKAGE","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"brew install git","target":"fedora","expected_error_code":"UNSUPPORTED_MANAGER","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"winget install Git.Git","target":"alpine","expected_error_code":"UNSUPPORTED_MANAGER","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt-get install --purge git","target":"arch","expected_error_code":"UNKNOWN_FLAG","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt upgrade","target":"alpine","expected_output":"apk update\napk upgrade","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt install","target":"arch","expected_error_code":"INVALID_ARGUMENT","notes":"Operation, safety or unsupported forum pattern"}
+{"input":"apt-get install -y curl && rm -rf /var/lib/apt/lists/*","target":"alpine","notes":"Operation, safety or unsupported forum pattern · 3.1 exact reference from https://docs.docker.com/build/building/best-practices/ and https://man.archlinux.org/man/extra/apk-tools/apk-cache.8.en","expected_output":"apk add curl && apk cache clean"}

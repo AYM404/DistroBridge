@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "source": "debian",
+  "apps": ["git", "python", "python-dev", "local-editor"]
+}

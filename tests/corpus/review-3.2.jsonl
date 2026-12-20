@@ -1,0 +1,211 @@
+{"case":4,"input":"apt-get install git-ftp","community":"paru -S git-ftp"}
+{"case":5,"input":"apt-get install google-cloud-cli","expected_output":"pacman -S --needed google-cloud-cli"}
+{"case":8,"input":"apt-get install liblz4-dev","expected_output":"pacman -S --needed lz4"}
+{"case":11,"input":"apt-get install --no-install-recommends libicu70","community":"paru -S icu70"}
+{"case":12,"input":"apt-get install --no-install-recommends libicu74","community":"paru -S icu74"}
+{"case":13,"input":"apt-get install --no-install-recommends libicu78","expected_output":"pacman -S --needed icu"}
+{"case":14,"input":"apt-get install gfortran","expected_output":"pacman -S --needed gcc-fortran"}
+{"case":15,"input":"apt-get install libxtst6","expected_output":"pacman -S --needed libxtst"}
+{"case":16,"input":"apt-get install heroku","community":"paru -S heroku-cli"}
+{"case":17,"input":"apt-get install --no-install-recommends ant ant-optional","expected_output":"pacman -S --needed ant"}
+{"case":19,"input":"apt-get install --no-install-recommends microsoft-edge-stable","community":"paru -S microsoft-edge-stable-bin"}
+{"case":20,"input":"apt-get install --no-install-recommends apt-transport-https mono-complete nuget","expected_output":"pacman -S --needed mono nuget","warning":"HTTPS","notes":"Ubuntu lists the transport as transitional. Pacman already uses libcurl. Mono supplies mcs and the runtime. NuGet is separate. https://packages.ubuntu.com/noble/apt-transport-https https://archlinux.org/packages/extra/any/nuget/"}
+{"case":21,"input":"apt-get install mssql-tools unixodbc-dev","community":"paru -S mssql-tools unixodbc"}
+{"case":22,"input":"apt-get install mysql-client","community":"paru -S mysql-clients"}
+{"case":23,"input":"apt-get install mysql-server","community":"paru -S mysql"}
+{"case":24,"input":"apt-get install libmysqlclient-dev","community":"paru -S libmysqlclient"}
+{"case":26,"input":"apt-get install --no-install-recommends php-pear","community":"paru -S php-pear"}
+{"case":27,"input":"apt-get install --no-install-recommends snmp","expected_output":"pacman -S --needed net-snmp"}
+{"case":30,"input":"apt-get install r-base","expected_output":"pacman -S --needed r"}
+{"case":31,"input":"apt-get install ruby-full","expected_output":"pacman -S --needed ruby rubygems ruby-irb ruby-docs"}
+{"case":32,"input":"apt-get install libz-dev openssl libssl-dev","expected_output":"pacman -S --needed zlib openssl"}
+{"case":33,"input":"apt-get install --no-install-recommends libssl1.1","community":"paru -S openssl-1.1"}
+{"case":35,"input":"sudo dnf install ansible-collection-community-general","expected_output":"apt-get install ansible"}
+{"case":36,"input":"sudo dnf install krb5-devel krb5-libs krb5-workstation python3-devel","expected_output":"apt-get install libkrb5-dev libkrb5-3 libgssapi-krb5-2 krb5-user python3-dev"}
+{"case":37,"input":"sudo apt-get install krb5-user libkrb5-dev python3-dev","expected_output":"pacman -S --needed krb5 python"}
+{"case":38,"input":"sudo pacman -S krb5","expected_output":"apt-get install krb5-user libkrb5-dev krb5-kdc krb5-admin-server krb5-kdc-ldap krb5-kpropd"}
+{"case":41,"input":"pacman -S arch-install-scripts util-linux","expected_output":"apt-get install arch-install-scripts util-linux"}
+{"case":43,"input":"sudo apt install remmina remmina-plugin-rdp remmina-plugin-vnc","expected_output":"pacman -S --needed remmina freerdp libvncserver"}
+{"case":45,"input":"sudo apt install brltty brltty-espeak","expected_output":"pacman -S --needed brltty espeak-ng"}
+{"case":46,"input":"sudo apt install usb-creator-gtk","community":"paru -S usb-creator"}
+{"case":47,"input":"sudo apt install isoimagewriter","expected_output":"pacman -S --needed isoimagewriter"}
+{"case":48,"input":"sudo apt install libnss3-tools","expected_output":"pacman -S --needed nss"}
+{"case":51,"input":"sudo apt install libpam-sss","expected_output":"pacman -S --needed sssd"}
+{"case":52,"input":"sudo apt install opensc-pkcs11","expected_output":"pacman -S --needed opensc"}
+{"case":53,"input":"sudo apt install pcscd","expected_output":"pacman -S --needed pcsclite"}
+{"case":54,"input":"sudo apt install pamtester","community":"paru -S pamtester"}
+{"case":55,"input":"sudo apt install gstreamer1.0-plugins-bad","expected_output":"pacman -S --needed gst-plugins-bad"}
+{"case":58,"input":"sudo apt install default-jre-headless","expected_output":"pacman -S --needed jre-openjdk-headless"}
+{"case":59,"input":"sudo apt-get install dpdk-dev libdpdk-dev","expected_output":"pacman -S --needed dpdk"}
+{"case":61,"input":"apt install hwloc-nox","expected_output":"pacman -S --needed hwloc"}
+{"case":64,"input":"sudo apt install guestfs-tools","expected_output":"pacman -S --needed guestfs-tools"}
+{"case":65,"input":"sudo apt install virtiofsd","expected_output":"pacman -S --needed virtiofsd"}
+{"case":66,"input":"sudo apt install winbind libnss-winbind libpam-winbind","expected_output":"pacman -S --needed samba smbclient"}
+{"case":68,"input":"sudo apt install bacula","community":"paru -S bacula-console bacula-fd bacula-dir-postgresql bacula-sd"}
+{"case":69,"input":"sudo apt install bacula-fd","community":"paru -S bacula-client"}
+{"case":70,"input":"sudo apt install etckeeper","expected_output":"pacman -S --needed etckeeper"}
+{"case":72,"input":"sudo apt install gitolite3","expected_output":"pacman -S --needed gitolite"}
+{"case":73,"input":"sudo apt-get install rsnapshot","expected_output":"pacman -S --needed rsnapshot"}
+{"case":75,"input":"sudo apt install rootlesskit uidmap slirp4netns fuse-overlayfs","expected_output":"pacman -S --needed rootlesskit shadow slirp4netns fuse-overlayfs"}
+{"case":77,"input":"sudo apt install mysql-server","community":"paru -S mysql"}
+{"case":81,"input":"sudo apt install mysqltuner","community":"paru -S mysqltuner"}
+{"case":83,"input":"sudo apt install postgresql-doc","expected_output":"pacman -S --needed postgresql-docs"}
+{"case":85,"input":"sudo apt-get install xserver-xorg-core-dbgsym","expected_output":"pacman -S --needed xorg-server-debug"}
+{"case":86,"input":"sudo apt-get install libc6-dbg","expected_output":"pacman -S --needed glibc-debug"}
+{"case":88,"input":"sudo apt install unzip default-jre tomcat9 liblog4j2-java libslf4j-java","community":"paru -S unzip jre-openjdk tomcat9 log4j slf4j"}
+{"case":89,"input":"sudo apt install drbd-utils","community":"paru -S drbd-utils-git"}
+{"case":92,"input":"sudo apt install tftpd-hpa","expected_output":"pacman -S --needed tftp-hpa"}
+{"case":93,"input":"sudo apt install ipmitool","expected_output":"pacman -S --needed ipmitool"}
+{"case":94,"input":"sudo apt install samba","expected_output":"pacman -S --needed samba"}
+{"case":95,"input":"sudo apt install krb5-user sssd-krb5","expected_output":"pacman -S --needed krb5 sssd"}
+{"case":96,"input":"sudo apt install krb5-kdc krb5-admin-server","expected_output":"pacman -S --needed krb5"}
+{"case":97,"input":"sudo apt install krb5-kdc-ldap krb5-admin-server","expected_output":"pacman -S --needed krb5"}
+{"case":98,"input":"sudo apt install schema2ldif","community":"paru -S schema2ldif"}
+{"case":99,"input":"sudo apt install krb5-kpropd","expected_output":"pacman -S --needed krb5"}
+{"case":100,"input":"sudo apt install dovecot-imapd dovecot-pop3d","expected_output":"pacman -S --needed dovecot"}
+{"case":101,"input":"sudo apt install exim4","expected_output":"pacman -S --needed exim"}
+{"case":102,"input":"sudo apt install sasl2-bin","expected_output":"pacman -S --needed cyrus-sasl libsasl"}
+{"case":103,"input":"sudo apt install dovecot-core","expected_output":"pacman -S --needed dovecot"}
+{"case":105,"input":"sudo apt-get install openvswitch-switch-dpdk","expected_output":"pacman -S --needed openvswitch","warning":"DPDK","notes":"The Arch build supplies ovs-vswitchd with DPDK. Installing it does not enable DPDK. https://documentation.ubuntu.com/server/how-to/networking/dpdk-with-open-vswitch/ https://archlinux.org/packages/extra/x86_64/openvswitch/"}
+{"case":106,"input":"sudo apt install vsftpd","expected_output":"pacman -S --needed vsftpd"}
+{"case":107,"input":"sudo apt install bind9","expected_output":"pacman -S --needed bind"}
+{"case":110,"input":"sudo apt install isc-dhcp-server","expected_output":"pacman -S --needed dhcp"}
+{"case":111,"input":"sudo apt install kea","expected_output":"pacman -S --needed kea"}
+{"case":112,"input":"sudo apt install nfs-kernel-server","expected_output":"pacman -S --needed nfs-utils"}
+{"case":113,"input":"sudo apt install nfs-common","expected_output":"pacman -S --needed nfs-utils"}
+{"case":114,"input":"sudo apt install krb5-user","expected_output":"pacman -S --needed krb5"}
+{"case":116,"input":"sudo apt install gpsd chrony","expected_output":"pacman -S --needed gpsd chrony"}
+{"case":117,"input":"sudo apt install pps-tools gpsd-clients","expected_output":"pacman -S --needed pps-tools gpsd"}
+{"case":118,"input":"apt install systemd-timesyncd","expected_output":"pacman -S --needed systemd"}
+{"case":119,"input":"sudo apt install logwatch","expected_output":"pacman -S --needed logwatch"}
+{"case":120,"input":"sudo apt install munin","expected_output":"pacman -S --needed munin"}
+{"case":121,"input":"sudo apt install munin-node","expected_output":"pacman -S --needed munin-node"}
+{"case":122,"input":"sudo apt install munin-plugins-extra","expected_output":"pacman -S --needed munin-node"}
+{"case":123,"input":"sudo apt install nagios4 nagios-nrpe-plugin","community":"paru -S nagios nagios-nrpe-plugin"}
+{"case":125,"input":"apt install telegraf","community":"paru -S telegraf"}
+{"case":126,"input":"apt install snapd","community":"paru -S snapd"}
+{"case":128,"input":"sudo apt install slapd ldap-utils","expected_output":"pacman -S --needed openldap"}
+{"case":129,"input":"sudo apt install gnutls-bin ssl-cert","expected_error_code":"NO_EQUIVALENT"}
+{"case":130,"input":"sudo apt install nslcd libpam-ldapd libnss-ldapd","expected_output":"pacman -S --needed nss-pam-ldapd"}
+{"case":131,"input":"sudo apt install python3-ldap3","expected_output":"pacman -S --needed python-ldap3"}
+{"case":132,"input":"sudo apt install ldapscripts","community":"paru -S ldapscripts"}
+{"case":133,"input":"sudo apt install apparmor-profiles apparmor-utils","expected_output":"pacman -S --needed apparmor"}
+{"case":134,"input":"sudo apt install realmd samba","community":"paru -S realmd samba"}
+{"case":135,"input":"sudo apt-get install cifs-utils","expected_output":"pacman -S --needed cifs-utils"}
+{"case":136,"input":"sudo apt-get install libpam-mount","expected_output":"pacman -S --needed pam_mount"}
+{"case":137,"input":"sudo apt install samba libpam-winbind","expected_output":"pacman -S --needed samba"}
+{"case":138,"input":"sudo apt install samba smbldap-tools","community":"paru -S samba smbldap-tools"}
+{"case":139,"input":"sudo apt install sssd-ldap","expected_output":"pacman -S --needed sssd"}
+{"case":140,"input":"sudo apt install samba-ad-dc krb5-user bind9-dnsutils","expected_output":"pacman -S --needed samba krb5 bind"}
+{"case":142,"input":"sudo apt install apparmor-profiles","expected_output":"pacman -S --needed apparmor"}
+{"case":143,"input":"sudo apt install auditd","expected_output":"pacman -S --needed audit"}
+{"case":145,"input":"sudo apt install openvpn easy-rsa","expected_output":"pacman -S --needed openvpn easy-rsa"}
+{"case":147,"input":"sudo apt install networkd-dispatcher","community":"paru -S networkd-dispatcher"}
+{"case":148,"input":"sudo apt install opensc-pkcs11 pcscd sssd libpam-sss","expected_output":"pacman -S --needed opensc pcsclite sssd"}
+{"case":149,"input":"sudo apt install gnutls-bin","expected_output":"pacman -S --needed gnutls"}
+{"case":150,"input":"sudo apt install opensc","expected_output":"pacman -S --needed opensc"}
+{"case":152,"input":"sudo apt install clevis clevis-tpm2 clevis-dracut clevis-luks","expected_output":"pacman -S --needed clevis"}
+{"case":153,"input":"sudo apt install libpam-google-authenticator","expected_output":"pacman -S --needed libpam-google-authenticator"}
+{"case":162,"input":"sudo apt install sssd-tools","expected_output":"pacman -S --needed sssd"}
+{"case":163,"input":"sudo apt install sssd-ad sssd-tools realmd adcli","community":"paru -S sssd realmd adcli"}
+{"case":164,"input":"sudo apt install sssd-ldap sssd-krb5 ldap-utils krb5-user","expected_output":"pacman -S --needed sssd openldap krb5"}
+{"case":165,"input":"sudo apt install sssd-ldap ldap-utils","expected_output":"pacman -S --needed sssd openldap"}
+{"case":166,"input":"sudo apt install open-iscsi","expected_output":"pacman -S --needed open-iscsi"}
+{"case":167,"input":"apt-get install multipath-tools","expected_output":"pacman -S --needed multipath-tools"}
+{"case":169,"input":"sudo apt install cloud-image-utils","expected_output":"pacman -S --needed cloud-image-utils"}
+{"case":170,"input":"sudo apt install msr-tools","expected_output":"pacman -S --needed msr-tools"}
+{"case":171,"input":"sudo apt install qemu-kvm libvirt-daemon-system","expected_output":"pacman -S --needed qemu-system-x86 libvirt"}
+{"case":172,"input":"apt install libhugetlbfs-bin","community":"paru -S libhugetlbfs"}
+{"case":173,"input":"sudo apt install snapd","community":"paru -S snapd"}
+{"case":174,"input":"sudo apt install cpu-checker","community":"paru -S cpu-checker-bzr"}
+{"case":175,"input":"sudo apt-get install qemu-system","expected_output":"pacman -S --needed qemu-full"}
+{"case":176,"input":"sudo apt install qemu-system-arm","expected_output":"pacman -S --needed qemu-system-arm qemu-system-aarch64"}
+{"case":179,"input":"apt install qemu-utils-hwe","expected_output":"pacman -S --needed qemu-img","warning":"HWE","notes":"Same four QEMU disk utilities, different release lifecycle. https://packages.ubuntu.com/resolute/amd64/qemu-utils-hwe/filelist https://archlinux.org/packages/extra/x86_64/qemu-img/files/"}
+{"case":182,"input":"sudo apt install virtinst","expected_output":"pacman -S --needed virt-install"}
+{"case":184,"input":"sudo apt install php libapache2-mod-php","expected_output":"pacman -S --needed php php-apache"}
+{"case":185,"input":"sudo apt install php-cli","expected_output":"pacman -S --needed php"}
+{"case":186,"input":"sudo apt install php-cgi","expected_output":"pacman -S --needed php-cgi"}
+{"case":187,"input":"sudo apt install php-mysql","expected_output":"pacman -S --needed php"}
+{"case":188,"input":"sudo apt install php-pgsql","expected_output":"pacman -S --needed php-pgsql"}
+{"case":191,"input":"sudo apt install libmysqlclient-dev","community":"paru -S libmysqlclient"}
+{"case":192,"input":"sudo apt install libapache2-mod-wsgi-py3","community":"paru -S mod_wsgi"}
+{"case":193,"input":"sudo apt install libnginx-mod-http-image-filter","expected_output":"pacman -S --needed nginx-mod-image-filter"}
+{"case":194,"input":"sudo apt install qrencode","expected_output":"pacman -S --needed qrencode"}
+{"case":195,"input":"sudo apt install wireguard","expected_output":"pacman -S --needed wireguard-tools"}
+{"case":196,"input":"sudo apt install tmux-plugin-manager","community":"paru -S tmux-plugin-manager"}
+{"case":197,"input":"sudo apt install mosh","expected_output":"pacman -S --needed mosh"}
+{"case":198,"input":"sudo apt install byobu","community":"paru -S byobu"}
+{"case":200,"input":"apt-get install ipcalc","expected_output":"pacman -S --needed ipcalc"}
+{"case":205,"input":"sudo apt install phpmyadmin","expected_output":"pacman -S --needed phpmyadmin"}
+{"case":206,"input":"sudo apt install wordpress","expected_output":"pacman -S --needed wordpress"}
+{"case":208,"input":"sudo apt install puppet","expected_output":"pacman -S --needed puppet"}
+{"case":209,"input":"apt-get -y install python3-minimal python3-pip libffi-dev python3-venv","expected_output":"pacman -S --needed python python-pip libffi"}
+{"case":213,"input":"apt-get -y install --no-install-recommends fonts-noto-color-emoji","expected_output":"pacman -S --needed noto-fonts-emoji"}
+{"case":214,"input":"apt-get -y install --no-install-recommends moby-compose","expected_output":"pacman -S --needed docker-compose"}
+{"case":215,"input":"apt-get -y install --no-install-recommends docker-compose-plugin","expected_output":"pacman -S --needed docker-compose"}
+{"case":216,"input":"apt-get -y install --no-install-recommends yarn","expected_output":"pacman -S --needed yarn"}
+{"case":217,"input":"dnf install -y curl gnupg2 ca-certificates dnf-plugins-core","expected_output":"apt-get install curl gnupg ca-certificates dnf-plugins-core"}
+{"case":219,"input":"dnf install -y krb5-libs libicu openssl-libs zlib","expected_output":"apt-get install libkrb5-3 libgssapi-krb5-2 libicu74 libssl3t64 zlib1g"}
+{"case":220,"input":"dnf install --assumeyes powershell","expected_output":"apt-get install powershell"}
+{"case":227,"input":"RUN apk add --no-cache openssh-client","expected_output":"apt-get install openssh-client"}
+{"case":228,"input":"RUN apk add clang","expected_output":"apt-get install clang"}
+{"case":235,"input":"sudo apt install docker-sbx","community":"paru -S docker-sbx-bin"}
+{"case":236,"input":"sudo dnf -y install dnf-plugins-core","expected_output":"apt-get install dnf-plugins-core"}
+{"case":237,"input":"sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin","expected_output":"apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin"}
+{"case":239,"input":"sudo apt-get install -y docker-model-plugin","community":"paru -S docker-model-plugin"}
+{"case":240,"input":"sudo apt-get install docker-model-plugin","community":"paru -S docker-model-plugin"}
+{"case":241,"input":"sudo dnf install docker-model-plugin","expected_output":"apt-get install docker-model-plugin"}
+{"case":244,"input":"apt-get install -y gpg","expected_output":"pacman -S --needed gnupg"}
+{"case":245,"input":"apt-get install -y --no-install-recommends nvidia-container-toolkit-base","expected_output":"pacman -S --needed nvidia-container-toolkit"}
+{"case":250,"input":"RUN apk add --no-cache file git rsync openssh-client","expected_output":"apt-get install file git rsync openssh-client"}
+{"case":252,"input":"RUN apk add --upgrade hugo","expected_output":"apt-get install hugo"}
+{"case":253,"input":"RUN apk add --no-cache gcc musl-dev linux-headers","expected_output":"apt-get install gcc musl-dev linux-libc-dev"}
+{"case":254,"input":"apk add --update --no-cache openssl","expected_output":"apt-get update && apt-get install openssl"}
+{"case":255,"input":"sudo apt-get install docker-compose-plugin","expected_output":"pacman -S --needed docker-compose"}
+{"case":256,"input":"sudo yum install docker-compose-plugin","expected_output":"apt-get install docker-compose-plugin"}
+{"case":258,"input":"apk add evtest","expected_output":"apt-get install evtest"}
+{"case":260,"input":"sudo apt install gnome-terminal","expected_output":"pacman -S --needed gnome-terminal"}
+{"case":261,"input":"sudo dnf install gnome-terminal","expected_output":"apt-get install gnome-terminal"}
+{"case":263,"input":"sudo dnf install gnome-shell-extension-appindicator","expected_output":"apt-get install gnome-shell-extension-appindicator"}
+{"case":264,"input":"apk add libpng","expected_output":"apt-get install libpng16-16t64"}
+{"case":269,"input":"RUN apk add --no-cache gcc musl-dev","expected_output":"apt-get install gcc musl-dev"}
+{"case":273,"input":"apt-get install -y supervisor","expected_output":"pacman -S --needed supervisor"}
+{"case":274,"input":"apk add git make musl-dev go","expected_output":"apt-get install git make musl-dev golang-go"}
+{"case":276,"input":"sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin","expected_output":"pacman -S --needed docker containerd docker-buildx docker-compose"}
+{"case":277,"input":"sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin","expected_output":"pacman -S --needed docker containerd docker-buildx docker-compose"}
+{"case":279,"input":"apt-get install -yqq inetutils-ping","expected_output":"pacman -S --needed iputils"}
+{"case":280,"input":"sudo apt-get install docker-ce docker-ce-cli containerd.io","expected_output":"pacman -S --needed docker containerd"}
+{"case":286,"input":"sudo apt-get install -y docker-ce-rootless-extras","community":"paru -S docker-rootless-extras"}
+{"case":288,"input":"sudo dnf install -y iptables","expected_output":"apt-get install iptables"}
+{"case":289,"input":"sudo apt-get install -y dbus-user-session","expected_output":"pacman -S --needed dbus"}
+{"case":293,"input":"sudo dnf install docker-ce-cli docker-offload-plugin","expected_output":"apt-get install docker-ce-cli docker-offload-plugin"}
+{"case":294,"input":"apt-get install -y libatomic1","expected_output":"pacman -S --needed libatomic"}
+{"case":297,"input":"apt-get install -y protobuf-compiler","expected_output":"pacman -S --needed protobuf"}
+{"case":298,"input":"apk add --update curl","expected_output":"apt-get update && apt-get install curl"}
+{"case":304,"input":"sudo dnf install docker-secrets-engine docker-secrets-engine-plugins","expected_output":"apt-get install docker-secrets-engine docker-secrets-engine-plugins"}
+{"case":307,"input":"apt-get -y install code code-insiders","community":"paru -S visual-studio-code-bin visual-studio-code-insiders-bin"}
+{"case":309,"input":"apk add --no-cache man man-pages","expected_output":"apt-get install man-db manpages manpages-dev"}
+{"case":310,"input":"apk add --no-cache mandoc man-pages","expected_output":"apt-get install mandoc man-db manpages manpages-dev"}
+{"case":318,"input":"apt-get -y install unixodbc-dev msodbcsql17 libunwind8 mssql-tools","community":"paru -S unixodbc msodbcsql17 msodbcsql libunwind mssql-tools"}
+{"case":320,"input":"apt-get install -y mongodb-database-tools","community":"paru -S mongodb-tools-bin"}
+{"case":321,"input":"apt-get -y install --no-install-recommends python-is-python3","expected_output":"pacman -S --needed python"}
+{"case":322,"input":"apt-get -y install --no-install-recommends gcc make m4 libncurses-dev","expected_output":"pacman -S --needed gcc make m4 ncurses"}
+{"case":323,"input":"apt-get -y install --no-install-recommends curl ca-certificates gcc libc6-dev","expected_output":"pacman -S --needed curl ca-certificates gcc glibc"}
+{"case":328,"input":"apt-get -y install --no-install-recommends python3-minimal python3-numpy","expected_output":"pacman -S --needed python python-numpy"}
+{"case":331,"input":"yum -y install deltarpm","expected_output":"apt-get install deltarpm"}
+{"case":332,"input":"yum -y install ca-certificates curl gnupg2 dirmngr dnf net-tools dialog git openssh-clients curl less procps","expected_output":"apt-get install ca-certificates curl gnupg dirmngr dnf net-tools dialog git openssh-client less procps"}
+{"case":335,"input":"yum -y install docker-ce-cli","expected_output":"apt-get install docker-ce-cli"}
+{"case":341,"input":"apt-get install -qy gcc libclang-dev","expected_output":"pacman -S --needed gcc clang clang-libs"}
+{"case":342,"input":"apt-get install -qy gcc-multilib libclang-dev","expected_output":"pacman -S --needed gcc lib32-glibc lib32-gcc-libs clang clang-libs"}
+{"case":343,"input":"sudo apt install gcc-mingw-w64-x86-64","expected_output":"pacman -S --needed mingw-w64-gcc"}
+{"case":344,"input":"sudo dnf install mingw64-gcc","expected_output":"apt-get install gcc-mingw-w64-x86-64"}
+{"case":345,"input":"sudo pacman -S mingw-w64-gcc","expected_output":"apt-get install gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 g++-mingw-w64-x86-64 g++-mingw-w64-i686"}
+{"case":346,"input":"sudo apt install clang mingw-w64-x86-64-dev","expected_output":"pacman -S --needed clang mingw-w64-headers mingw-w64-crt mingw-w64-winpthreads"}
+{"case":347,"input":"sudo dnf install clang mingw64-headers mingw64-winpthreads","expected_output":"apt-get install clang mingw-w64-x86-64-dev"}
+{"case":348,"input":"sudo pacman -S clang mingw-w64-headers mingw-w64-winpthreads","expected_output":"apt-get install clang mingw-w64-x86-64-dev mingw-w64-i686-dev"}
+{"case":350,"input":"xbps-install -y findutils bash git","expected_output":"apt-get install findutils bash git"}
+{"case":351,"input":"xbps-install -y vmdfmt bash git","expected_error_code":"UNKNOWN_PACKAGE"}
+{"case":352,"input":"xbps-install -y mdBook-legacy mdbook-linkcheck bash git","expected_error_code":"UNKNOWN_PACKAGE"}
+{"case":353,"input":"xbps-install -S grub","expected_output":"apt-get install grub2-common grub-pc-bin os-prober"}
+{"case":354,"input":"xbps-install -S grub-x86_64-efi","expected_output":"apt-get install grub2-common grub-pc-bin os-prober grub-efi-amd64-bin dosfstools efibootmgr"}
+{"case":355,"input":"xbps-install zfs","expected_output":"apt-get install zfsutils-linux python3-pyzfs zfs-dkms"}

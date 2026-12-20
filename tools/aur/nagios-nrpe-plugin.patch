@@ -1,0 +1,15 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -18,4 +18,6 @@
+ 
+ build() {
++    sed -i "/ENGINE_load_builtin_engines/i #if OPENSSL_VERSION_NUMBER < 0x40000000L" nrpe-4.0.3/src/check_nrpe.c
++    sed -i "/ENGINE_register_all_complete/a #endif" nrpe-4.0.3/src/check_nrpe.c
+     cd ${srcdir}/nrpe-${pkgver}
+     ./configure \
+@@ -25,5 +27,5 @@
+         --with-nagios-group=nagios \
+             || return 1
+-    make nrpe || return 1
++    make -C src check_nrpe || return 1
+ }

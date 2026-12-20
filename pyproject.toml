@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distrobridge"
+version = "3.4.4"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE", "LICENSE-APACHE"]
+description = "Preview and migrate Linux package selections across distributions"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+distrobridge = "distrobridge.cli:main"
+
+[tool.setuptools]
+packages = ["distrobridge", "distrobridge.rules"]
+
+[tool.setuptools.package-data]
+distrobridge = ["*.csv", "*.json"]
+"distrobridge.rules" = ["*.json"]

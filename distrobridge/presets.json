@@ -1,0 +1,8 @@
+{
+  "python": ["git", "python", "pip", "virtualenv", "sqlite"],
+  "web": ["git", "node", "npm", "curl", "jq"],
+  "go": ["git", "go", "make", "gdb"],
+  "systems": ["git", "gcc", "clang", "cmake", "make", "ninja", "gdb"],
+  "terminal": ["zsh", "tmux", "neovim", "ripgrep", "fd", "fzf", "bat", "htop"],
+  "design": ["gimp", "inkscape", "krita", "imagemagick"]
+}

@@ -1,0 +1,70 @@
+{"case": 15, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 26, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 27, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 31, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 34, "first_result": "apt-get install golang-go make", "reason": "Debian golang-go provides the compiler and standard library without the full golang metapackage. Accept only with an explicit scope warning."}
+{"case": 41, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 46, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 50, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 65, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 68, "first_result": "NO_EQUIVALENT", "reason": "A recognized name lacks a verified target provider. Review package boundaries and release availability."}
+{"case": 69, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 70, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 71, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 74, "first_result": "pacman -S --needed libatomic", "reason": "Arch libatomic supplies libatomic.so.1 directly. The frozen gcc-libs expectation is broader. Accept the direct provider with a scope note."}
+{"case": 75, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping.", "follow_up": "The Fedora compiler only supports kernel builds. The intended userspace ABI is unknown. https://packages.fedoraproject.org/pkgs/cross-gcc/gcc-aarch64-linux-gnu/"}
+{"case": 76, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 77, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 78, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 79, "first_result": "NO_EQUIVALENT", "reason": "A recognized name lacks a verified target provider. Review package boundaries and release availability."}
+{"case": 80, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 81, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 82, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 83, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping.", "follow_up": "A generic kernel compiler does not preserve the arm-linux-gnueabihf userspace target. https://packages.fedoraproject.org/pkgs/cross-gcc/gcc-arm-linux-gnu/"}
+{"case": 84, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 97, "first_result": "UNKNOWN_PACKAGE", "reason": "Both refuse. Label expects VERSION_PIN while the planner reports UNKNOWN_PACKAGE. Keep the original label."}
+{"case": 106, "first_result": "UNKNOWN_PACKAGE", "reason": "Both refuse. Label expects VERSION_PIN while the planner reports UNKNOWN_PACKAGE. Keep the original label."}
+{"case": 122, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 134, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 142, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 148, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 149, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 150, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 151, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 157, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 158, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 165, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 166, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 167, "first_result": "NO_EQUIVALENT", "reason": "A recognized name lacks a verified target provider. Review package boundaries and release availability."}
+{"case": 168, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 169, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping.", "follow_up": "Fedora 44 mingw64-nsis alone failed to initialize makensis. The default zlib-x86-unicode stub belongs to mingw32-nsis. A minimal installer compiled with mingw32-nsis alone. Keep the original label and count a warned difference."}
+{"case": 171, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 173, "first_result": "VERSION_PIN", "reason": "A version-shaped part of a package name was parsed as a pin. Review the literal name."}
+{"case": 174, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 175, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 176, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 177, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 178, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 179, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping.", "follow_up": "Python alone does not ensure a working IDLE GUI. Tk is optional on Arch, so include it with a warning. https://archlinux.org/packages/core/x86_64/python/"}
+{"case": 181, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 189, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 212, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 217, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 218, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 220, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 221, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 224, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 231, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 233, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 236, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 238, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 243, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 245, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 248, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 251, "first_result": "NO_EQUIVALENT", "reason": "A recognized name lacks a verified target provider. Review package boundaries and release availability."}
+{"case": 261, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 266, "first_result": "NO_EQUIVALENT", "reason": "A recognized name lacks a verified target provider. Review package boundaries and release availability."}
+{"case": 273, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 281, "first_result": "UNKNOWN_PACKAGE", "reason": "Missing source name. Check the source package or alias before adding a cross-distribution mapping."}
+{"case": 295, "first_result": "NO_EQUIVALENT", "reason": "Both refuse. Label expects UNKNOWN_PACKAGE while the planner reports NO_EQUIVALENT. Keep the original label."}
+{"case":204,"first_result":"pacman -S --needed curl","reason":"The reviewed preview omits the transitional APT transport with a warning. Preserve the REFUSE label for scoring. https://packages.ubuntu.com/noble/apt-transport-https"}

@@ -1,0 +1,22 @@
+name: Feature request
+description: Submit a feature request
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal paths, credentials and tokens. Report vulnerabilities privately through the Security tab.
+  - type: textarea
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Example use case
+    validations:
+      required: true

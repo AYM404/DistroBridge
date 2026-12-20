@@ -1,0 +1,20 @@
+{
+  "fedora-44": {
+    "node": "nodejs24",
+    "npm": "nodejs24-npm",
+    "zlib-dev": "zlib-ng-compat-devel"
+  },
+  "tumbleweed": {
+    "node": "nodejs26",
+    "npm": "npm26",
+    "php": "php8",
+    "python3-numpy": "python314-numpy",
+    "python3-setuptools": "python314-setuptools"
+  },
+  "alpine-3.25": {
+    "php": "php84",
+    "clang": "clang22",
+    "postgres-client": "postgresql18-client",
+    "postgresql": "postgresql18"
+  }
+}

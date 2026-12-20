@@ -1,0 +1,5 @@
+{
+  "debian": {"firefox": "firefox-esr"},
+  "ubuntu": {"chromium": "chromium-browser"},
+  "tumbleweed": {"python":"python314","pip":"python314-pip","python-dev":"python314-devel","virtualenv":"python314-virtualenv"}
+}

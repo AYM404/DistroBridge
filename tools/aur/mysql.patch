@@ -1,0 +1,29 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -6,4 +6,4 @@
+ 
+-pkgname=('mysql' 'libmysqlclient' 'mysql-clients')
++pkgname=('libmysqlclient' 'mysql-clients')
+ pkgbase=mysql
+ pkgver=26.10.0.1
+@@ -66,5 +66,5 @@
+     -DWITH_SSL=system \
+     -DWITH_LIBWRAP=OFF \
+-    -DWITH_LTO=ON \
++    -DWITH_LTO=OFF -DCMAKE_C_FLAGS_RELWITHDEBINFO="-O1 -DNDEBUG" -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O1 -DNDEBUG" \
+     -DWITH_JEMALLOC=ON \
+     -DWITH_READLINE=ON \
+@@ -84,5 +84,8 @@
+     -DDEFAULT_COLLATION=utf8mb4_unicode_ci \
+     -DWITH_BOOST="../${pkgname}-${pkgver}/boost"
+-  make
++  make -C libmysql
++  make -C libservices
++  make -C client
++  make mysql_client_test
+ }
+ 
+@@ -242,2 +245,3 @@
+ }
+ 
++options=(!debug !lto)

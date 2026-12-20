@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "source": "ubuntu",
+  "apps": ["git", "python", "pip", "go", "node", "npm", "ripgrep", "fd", "sqlite", "neovim"]
+}

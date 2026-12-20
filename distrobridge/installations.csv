@@ -1,0 +1,192 @@
+source,name,target,packages,review,file
+apt,google-cloud-cli,pacman,google-cloud-cli,vendor,
+apt,liblz4-dev,pacman,lz4,bundled,usr/include/lz4.h
+apt,gfortran,pacman,gcc-fortran,exact,usr/bin/gfortran
+apt,libxtst6,pacman,libxtst,exact,usr/lib/libXtst.so.6
+apt,ant-optional,pacman,ant,bundled,usr/share/java/ant/ant-junit.jar
+apt,snmp,pacman,net-snmp,bundled,usr/bin/snmpwalk
+apt,r-base,pacman,r,exact,usr/bin/R
+apt,ruby-full,pacman,ruby rubygems ruby-irb ruby-docs,ruby,
+apt,ruby-dev,pacman,ruby,bundled,
+apt,libz-dev,pacman,zlib,bundled,usr/include/zlib.h
+apt,krb5-user,pacman,krb5,bundled,usr/bin/kinit
+apt,libkrb5-dev,pacman,krb5,bundled,usr/include/krb5.h
+apt,krb5-kdc,pacman,krb5,service,usr/bin/krb5kdc
+apt,krb5-admin-server,pacman,krb5,service,usr/bin/kadmind
+apt,krb5-kdc-ldap,pacman,krb5,bundled,usr/lib/krb5/plugins/kdb/kldap.so
+apt,krb5-kpropd,pacman,krb5,service,usr/bin/kpropd
+apt,remmina-plugin-rdp,pacman,remmina freerdp,plugin,usr/lib/remmina/plugins/remmina-plugin-rdp.so
+apt,remmina-plugin-vnc,pacman,remmina libvncserver,plugin,usr/lib/remmina/plugins/remmina-plugin-vnc.so
+apt,brltty,pacman,brltty,service,
+apt,brltty-espeak,pacman,brltty espeak-ng,speech,usr/lib/brltty/libbrlttysen.so
+apt,isoimagewriter,pacman,isoimagewriter,exact,
+apt,libnss3-tools,pacman,nss,bundled,usr/bin/certutil
+apt,libpam-sss,pacman,sssd,auth,usr/lib/security/pam_sss.so
+apt,opensc-pkcs11,pacman,opensc,bundled,usr/lib/opensc-pkcs11.so
+apt,pcscd,pacman,pcsclite,service,usr/bin/pcscd
+apt,gstreamer1.0-plugins-bad,pacman,gst-plugins-bad,codecs,
+apt,default-jre-headless,pacman,jre-openjdk-headless,java,
+apt,dpdk-dev,pacman,dpdk,bundled,usr/bin/dpdk-testpmd
+apt,libdpdk-dev,pacman,dpdk,bundled,usr/include/rte_ether.h
+apt,hwloc-nox,pacman,hwloc,gui,
+apt,guestfs-tools,pacman,guestfs-tools,exact,
+apt,virtiofsd,pacman,virtiofsd,service,
+apt,winbind,pacman,samba,service,usr/bin/winbindd
+apt,libnss-winbind,pacman,smbclient,auth,usr/lib/libnss_winbind.so.2
+apt,libpam-winbind,pacman,samba,auth,usr/lib/security/pam_winbind.so
+apt,etckeeper,pacman,etckeeper,exact,
+apt,gitolite3,pacman,gitolite,exact,
+apt,rsnapshot,pacman,rsnapshot,exact,
+apt,rootlesskit,pacman,rootlesskit,exact,
+apt,uidmap,pacman,shadow,bundled,usr/bin/newuidmap
+apt,postgresql-doc,pacman,postgresql-docs,exact,
+apt,tftpd-hpa,pacman,tftp-hpa,service,usr/bin/in.tftpd
+apt,ipmitool,pacman,ipmitool,exact,
+apt,samba,pacman,samba,service,usr/bin/samba
+apt,sssd-krb5,pacman,sssd,auth,usr/lib/sssd/libsss_krb5.so
+apt,dovecot-imapd,pacman,dovecot,service,usr/lib/dovecot/imap
+apt,dovecot-pop3d,pacman,dovecot,service,usr/lib/dovecot/pop3
+apt,dovecot-core,pacman,dovecot,service,
+apt,exim4,pacman,exim,service,
+apt,sasl2-bin,pacman,cyrus-sasl libsasl,service,usr/bin/saslauthd
+apt,vsftpd,pacman,vsftpd,service,
+apt,bind9,pacman,bind,service,usr/bin/named
+apt,bind9-dnsutils,pacman,bind,bundled,usr/bin/dig
+apt,isc-dhcp-server,pacman,dhcp,service,usr/bin/dhcpd
+apt,kea,pacman,kea,service,
+apt,nfs-kernel-server,pacman,nfs-utils,service,usr/bin/rpc.nfsd
+apt,nfs-common,pacman,nfs-utils,bundled,usr/bin/mount.nfs
+apt,gpsd,pacman,gpsd,service,usr/bin/gpsd
+apt,gpsd-clients,pacman,gpsd,bundled,usr/bin/cgps
+apt,pps-tools,pacman,pps-tools,exact,
+apt,systemd-timesyncd,pacman,systemd,service,usr/lib/systemd/system/systemd-timesyncd.service
+apt,logwatch,pacman,logwatch,exact,
+apt,munin,pacman,munin,service,
+apt,munin-node,pacman,munin-node,service,
+apt,munin-plugins-extra,pacman,munin-node,munin,
+apt,slapd,pacman,openldap,service,usr/bin/slapd
+apt,ldap-utils,pacman,openldap,bundled,usr/bin/ldapsearch
+apt,gnutls-bin,pacman,gnutls,bundled,usr/bin/certtool
+apt,nslcd,pacman,nss-pam-ldapd,auth,usr/bin/nslcd
+apt,libpam-ldapd,pacman,nss-pam-ldapd,auth,usr/lib/security/pam_ldap.so
+apt,libnss-ldapd,pacman,nss-pam-ldapd,auth,usr/lib/libnss_ldap.so.2
+apt,python3-ldap3,pacman,python-ldap3,exact,
+apt,apparmor-profiles,pacman,apparmor,profiles,etc/apparmor.d/usr.bin.hwctl
+apt,apparmor-utils,pacman,apparmor,bundled,usr/bin/aa-enforce
+apt,cifs-utils,pacman,cifs-utils,exact,
+apt,libpam-mount,pacman,pam_mount,auth,
+apt,sssd-ldap,pacman,sssd,auth,usr/lib/sssd/libsss_ldap.so
+apt,samba-ad-dc,pacman,samba,service,usr/bin/samba
+apt,auditd,pacman,audit,service,usr/bin/auditd
+apt,easy-rsa,pacman,easy-rsa,exact,
+apt,opensc,pacman,opensc,exact,
+apt,sssd,pacman,sssd,auth,
+apt,clevis,pacman,clevis,exact,
+apt,clevis-tpm2,pacman,clevis,bundled,usr/bin/clevis-encrypt-tpm2
+apt,clevis-dracut,pacman,clevis,initramfs,usr/lib/dracut/modules.d/50clevis-pin-file/module-setup.sh
+apt,clevis-luks,pacman,clevis,bundled,usr/bin/clevis-luks-bind
+apt,libpam-google-authenticator,pacman,libpam-google-authenticator,auth,
+apt,sssd-tools,pacman,sssd,bundled,usr/bin/sssctl
+apt,sssd-ad,pacman,sssd,auth,usr/lib/sssd/libsss_ad.so
+apt,open-iscsi,pacman,open-iscsi,service,
+apt,multipath-tools,pacman,multipath-tools,service,
+apt,cloud-image-utils,pacman,cloud-image-utils,exact,
+apt,msr-tools,pacman,msr-tools,exact,
+apt,qemu-kvm,pacman,qemu-system-x86,kvm,usr/bin/qemu-system-x86_64
+apt,libvirt-daemon-system,pacman,libvirt,service,usr/bin/libvirtd
+apt,qemu-system,pacman,qemu-full,qemu,
+apt,qemu-system-arm,pacman,qemu-system-arm qemu-system-aarch64,split,
+apt,virtinst,pacman,virt-install,exact,
+apt,libapache2-mod-php,pacman,php-apache,plugin,
+apt,php-cli,pacman,php,bundled,usr/bin/php
+apt,php-cgi,pacman,php-cgi,exact,
+apt,php-mysql,pacman,php,plugin,usr/lib/php/modules/mysqli.so
+apt,php-pgsql,pacman,php-pgsql,plugin,
+apt,libnginx-mod-http-image-filter,pacman,nginx-mod-image-filter,plugin,
+apt,qrencode,pacman,qrencode,exact,usr/bin/qrencode
+apt,wireguard,pacman,wireguard-tools,kernel,usr/bin/wg
+apt,mosh,pacman,mosh,exact,
+apt,ipcalc,pacman,ipcalc,exact,
+apt,phpmyadmin,pacman,phpmyadmin,service,
+apt,wordpress,pacman,wordpress,service,
+apt,puppet,pacman,puppet,service,
+apt,python3-minimal,pacman,python,bundled,usr/bin/python
+apt,fonts-noto-color-emoji,pacman,noto-fonts-emoji,exact,
+apt,moby-compose,pacman,docker-compose,compose,usr/lib/docker/cli-plugins/docker-compose
+apt,docker-compose-plugin,pacman,docker-compose,compose,usr/lib/docker/cli-plugins/docker-compose
+apt,yarn,pacman,yarn,yarn,usr/bin/yarn
+apt,gpg,pacman,gnupg,bundled,usr/bin/gpg
+apt,gnome-terminal,pacman,gnome-terminal,exact,usr/bin/gnome-terminal
+apt,supervisor,pacman,supervisor,service,
+apt,docker-ce,pacman,docker,engine,usr/bin/dockerd
+apt,docker-ce-cli,pacman,docker,engine,usr/bin/docker
+apt,containerd.io,pacman,containerd,engine,
+apt,docker-buildx-plugin,pacman,docker-buildx,compose,usr/lib/docker/cli-plugins/docker-buildx
+apt,inetutils-ping,pacman,iputils,ping,usr/bin/ping
+apt,dbus-user-session,pacman,dbus,service,usr/lib/systemd/user/dbus.socket
+apt,libatomic1,pacman,libatomic,exact,usr/lib/libatomic.so.1
+apt,protobuf-compiler,pacman,protobuf,bundled,usr/bin/protoc
+apt,python-is-python3,pacman,python,bundled,usr/bin/python
+apt,libncurses-dev,pacman,ncurses,bundled,usr/include/ncurses.h
+apt,libc6-dev,pacman,glibc,bundled,usr/include/stdio.h
+apt,libclang-dev,pacman,clang clang-libs,bundled,usr/include/clang-c/Index.h
+apt,gcc-multilib,pacman,gcc lib32-glibc lib32-gcc-libs,multilib,
+apt,gcc-mingw-w64-x86-64,pacman,mingw-w64-gcc,mingw,usr/bin/x86_64-w64-mingw32-gcc
+apt,mingw-w64-x86-64-dev,pacman,mingw-w64-headers mingw-w64-crt mingw-w64-winpthreads,mingw,
+apt,libicu78,pacman,icu,abi,usr/lib/libicuuc.so.78
+apt,libc6-dbg,pacman,glibc-debug,debug,
+apt,nvidia-container-toolkit-base,pacman,nvidia-container-toolkit,nvidia,usr/bin/nvidia-ctk
+apt,unixodbc-dev,pacman,unixodbc,bundled,usr/include/sql.h
+apt,libunwind8,pacman,libunwind,abi,usr/lib/libunwind.so.8
+dnf,ansible-collection-community-general,ubuntu,ansible,collection,
+dnf,krb5-devel,ubuntu,libkrb5-dev,exact,
+dnf,krb5-libs,ubuntu,libkrb5-3 libgssapi-krb5-2,split,
+dnf,krb5-workstation,ubuntu,krb5-user,exact,
+pacman,krb5,ubuntu,krb5-user libkrb5-dev krb5-kdc krb5-admin-server krb5-kdc-ldap krb5-kpropd,kerberos,
+dnf,libicu,ubuntu,libicu74,noble,
+dnf,openssl-libs,ubuntu,libssl3t64,noble,
+dnf,zlib,ubuntu,zlib1g,exact,
+dnf,powershell,ubuntu,powershell,microsoft,
+apk,openssh-client,ubuntu,openssh-client,exact,
+apk,clang,ubuntu,clang,exact,
+dnf,docker-ce,ubuntu,docker-ce,docker,
+dnf,docker-ce-cli,ubuntu,docker-ce-cli,docker,
+dnf,containerd.io,ubuntu,containerd.io,docker,
+dnf,docker-buildx-plugin,ubuntu,docker-buildx-plugin,docker,
+dnf,docker-compose-plugin,ubuntu,docker-compose-plugin,docker,
+dnf,docker-model-plugin,ubuntu,docker-model-plugin,docker,
+dnf,docker-offload-plugin,ubuntu,docker-offload-plugin,docker,
+dnf,docker-secrets-engine,ubuntu,docker-secrets-engine,docker,
+dnf,docker-secrets-engine-plugins,ubuntu,docker-secrets-engine-plugins,docker,
+apk,evtest,ubuntu,evtest,exact,
+dnf,gnome-terminal,ubuntu,gnome-terminal,exact,
+dnf,gnome-shell-extension-appindicator,ubuntu,gnome-shell-extension-appindicator,shell,
+apk,libpng,ubuntu,libpng16-16t64,noble,
+apk,musl-dev,ubuntu,musl-dev,musl,
+apk,linux-headers,ubuntu,linux-libc-dev,headers,
+dnf,iptables,ubuntu,iptables,firewall,
+apk,man,ubuntu,man-db,man,
+apk,man-pages,ubuntu,manpages manpages-dev,split,
+apk,mandoc,ubuntu,mandoc man-db,man,
+dnf,deltarpm,ubuntu,deltarpm,exact,
+dnf,mingw64-gcc,ubuntu,gcc-mingw-w64-x86-64,mingw,
+pacman,mingw-w64-gcc,ubuntu,gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 g++-mingw-w64-x86-64 g++-mingw-w64-i686,mingw,
+dnf,mingw64-headers,ubuntu,mingw-w64-x86-64-dev,mingw,
+dnf,mingw64-winpthreads,ubuntu,mingw-w64-x86-64-dev,mingw,
+pacman,mingw-w64-headers,ubuntu,mingw-w64-x86-64-dev mingw-w64-i686-dev,mingw,
+pacman,mingw-w64-winpthreads,ubuntu,mingw-w64-x86-64-dev mingw-w64-i686-dev,mingw,
+xbps,grub-x86_64-efi,ubuntu,grub2-common grub-pc-bin os-prober grub-efi-amd64-bin dosfstools efibootmgr,efi,
+xbps,zfs,ubuntu,zfsutils-linux python3-pyzfs zfs-dkms,zfs,
+apk,hugo,ubuntu,hugo,exact,
+xbps,grub,ubuntu,grub2-common grub-pc-bin os-prober,bios,
+pacman,arch-install-scripts,ubuntu,arch-install-scripts,archtools,
+dnf,dnf-plugins-core,ubuntu,dnf-plugins-core,rpmtools,
+dnf,dnf,ubuntu,dnf,rpmtools,
+dnf,dirmngr,ubuntu,dirmngr,exact,
+dnf,procps,ubuntu,procps,exact,
+apt,default-jre,pacman,jre-openjdk,java,
+apt,tomcat9,pacman,tomcat9,service,
+apt,xserver-xorg-core-dbgsym,pacman,xorg-server-debug,xdebug,
+apt,nuget,pacman,nuget,nuget,usr/bin/nuget
+apt,openvswitch-switch-dpdk,pacman,openvswitch,ovs-dpdk,usr/bin/ovs-vswitchd
+apt,qemu-utils-hwe,pacman,qemu-img,qemu-hwe,usr/bin/qemu-img

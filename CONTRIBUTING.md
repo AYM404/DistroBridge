@@ -1,0 +1,9 @@
+# Contributing to DistroBridge
+
+Use one portable ID per row in tools/curated.csv. Columns follow APT, DNF, Pacman, Zypper and APK. Use = for an identical name, @ for a release entry in distrobridge/rules/versions.json and - for no native mapping. Regenerate distrobridge/catalog.csv with python3 tools/build_catalog.py --cache shots/new-index. See [rules](docs/RULES.md). For example, the pip row is `pip,python3-pip,python3-pip,python-pip,python3-pip,py3-pip`.
+
+Verify the package's purpose, publisher, versions and release in the distribution index. Check both install and removal semantics. Keep reverse mappings unique. Use distrobridge/variants.json for release overrides and presets.json for sets of portable IDs. Never substitute a broader removal. Store-only software may have no native mapping.
+
+Run the [build and verification checks](docs/USAGE.md#build-and-verify) and add tests for new aliases, flags or translation rules. Use `python3 tools/validate_catalog.py --manager pacman` to check a single family online. For repeatable local comparisons, pass --cache with a new directory. Existing cache files are reused. Refresh by choosing a new directory. Submit a pull request with links to the packages reviewed.
+
+Install build-time tools with `python3 -m pip install build "setuptools>=77" wheel twine`. Run `python3 tools/release.py` to create the ZIP, wheel and sdist. See [the corpus](docs/CORPUS.md) and run both splits before packaging. The release workflow requires a configured PyPI Trusted Publisher for the repository, workflow distrobridge-release.yml and environment pypi. Run it manually on a reviewed release tag. See [publisher configuration](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/). No token belongs in the source tree.

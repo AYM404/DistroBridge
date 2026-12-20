@@ -1,0 +1,37 @@
+name: Wrong translation
+description: Submit a wrong translation
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal paths, credentials and tokens. Report vulnerabilities privately through the Security tab.
+  - type: textarea
+    attributes:
+      label: Input command
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Source distribution
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Target distribution
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual output
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Official documentation URL
+    validations:
+      required: true

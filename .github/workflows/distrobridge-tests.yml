@@ -1,0 +1,64 @@
+name: DistroBridge
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tests/corpus && sha256sum --check v2.sha256 v3.sha256
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m unittest discover -s tests
+      - run: python tools/smoke_linux.py
+      - run: rustc --edition=2021 tools/audit.rs -o "$RUNNER_TEMP/audit"
+      - if: matrix.python == '3.14'
+        run: |
+          python tools/audit_catalog.py > "$RUNNER_TEMP/python-audit"
+          python tools/audit_catalog.py --rust "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/rust-audit"
+          diff "$RUNNER_TEMP/python-audit" "$RUNNER_TEMP/rust-audit"
+      - run: python tools/build.py
+      - run: python dist/distrobridge.pyz demo
+      - run: python distrobridge-web/build.py
+      - run: node --test distrobridge-web/planner.test.cjs
+      - run: python tools/invariants.py
+      - run: python tools/fuzz.py
+      - run: python tools/benchmark.py --independent
+      - run: python tools/benchmark.py --fresh
+      - run: python tools/benchmark.py v2 --report
+      - run: python tools/benchmark.py v3 --report
+      - run: python distrobridge-web/check.py
+      - run: npm install --no-save --prefix "$RUNNER_TEMP/checks" playwright axe-core
+      - run: ln -s "$RUNNER_TEMP/checks/node_modules" distrobridge-web/node_modules
+      - run: distrobridge-web/node_modules/.bin/playwright install --with-deps chromium
+      - run: node distrobridge-web/browser.mjs
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:trixie-slim", "fedora:44", "archlinux:base", "opensuse/tumbleweed:latest", "alpine:3.23"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test both presets and removal, with updates on manual dispatch
+        run: |
+          docker run --rm ${{ github.event_name == 'workflow_dispatch' && '-e SMOKE_UPDATE=1' || '' }} -w /work \
+            -v "$PWD/distrobridge:/work/distrobridge:ro" \
+            -v "$PWD/tools/container-smoke.sh:/smoke.sh:ro" \
+            "${{ matrix.image }}" sh /smoke.sh
+      - name: Verify Arch mapping payloads on manual dispatch
+        if: github.event_name == 'workflow_dispatch' && matrix.image == 'archlinux:base'
+        run: |
+          docker run --rm -v "$PWD/tools/arch-mapping-smoke.sh:/smoke.sh:ro" archlinux:base bash /smoke.sh

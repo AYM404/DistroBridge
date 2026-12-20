@@ -1,0 +1,140 @@
+{"input":"sudo apt install ansible","target":"arch","expected_output":"pacman -S --needed ansible","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install ansible-core","target":"arch","expected_output":"pacman -S --needed ansible-core","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install hugo","target":"arch","expected_output":"pacman -S --needed hugo","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install zsh","target":"arch","expected_output":"pacman -S --needed zsh","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install fish","target":"arch","expected_output":"pacman -S --needed fish","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install bat","target":"arch","expected_output":"pacman -S --needed bat","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install zoxide","target":"arch","expected_output":"pacman -S --needed zoxide","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install podman","target":"arch","expected_output":"pacman -S --needed podman","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install rclone","target":"arch","expected_output":"pacman -S --needed rclone","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install gimp","target":"arch","expected_output":"pacman -S --needed gimp","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install inkscape","target":"arch","expected_output":"pacman -S --needed inkscape","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install blender","target":"arch","expected_output":"pacman -S --needed blender","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install krita","target":"arch","expected_output":"pacman -S --needed krita","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install btop","target":"arch","expected_output":"pacman -S --needed btop","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install tig","target":"arch","expected_output":"pacman -S --needed tig","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install git-lfs","target":"arch","expected_output":"pacman -S --needed git-lfs","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install golang-go","target":"arch","expected_output":"pacman -S --needed go","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install python3-virtualenv","target":"arch","expected_output":"pacman -S --needed python-virtualenv","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install rustc","target":"arch","expected_output":"pacman -S --needed rust","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install nodejs npm","target":"arch","expected_output":"pacman -S --needed nodejs npm","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install software-properties-common","target":"arch","expected_error_code":"NO_EQUIVALENT","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install openssh-server","target":"arch","expected_output":"pacman -S --needed openssh","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install transmission-daemon","target":"arch","expected_output":"pacman -S --needed transmission-cli","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install docker.io docker-compose","target":"arch","expected_output":"pacman -S --needed docker docker-compose","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install gh","target":"arch","expected_output":"pacman -S --needed github-cli","notes":"README workflow · APT to Arch"}
+{"input":"sudo apt install pipx","target":"arch","expected_output":"pacman -S --needed python-pipx","notes":"README workflow · APT to Arch"}
+{"input":"sudo pacman -S ansible","target":"debian","expected_output":"apt-get install ansible","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S ansible-core","target":"debian","expected_output":"apt-get install ansible-core","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S bat","target":"debian","expected_output":"apt-get install bat","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S zoxide","target":"debian","expected_output":"apt-get install zoxide","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S direnv","target":"debian","expected_output":"apt-get install direnv","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S podman","target":"debian","expected_output":"apt-get install podman","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S gcc make","target":"debian","expected_output":"apt-get install gcc make","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S git-lfs","target":"debian","expected_output":"apt-get install git-lfs","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S python-pip","target":"debian","expected_output":"apt-get install python3-pip","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S fd fzf ripgrep","target":"debian","expected_output":"apt-get install fd-find fzf ripgrep","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S gimp inkscape","target":"debian","expected_output":"apt-get install gimp inkscape","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S cmake","target":"debian","expected_output":"apt-get install cmake","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S git curl jq","target":"debian","expected_output":"apt-get install git curl jq","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S htop btop","target":"debian","expected_output":"apt-get install htop btop","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S github-cli","target":"debian","expected_output":"apt-get install gh","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo pacman -S python-pipx","target":"debian","expected_output":"apt-get install pipx","notes":"README workflow · Arch to Debian 13 family"}
+{"input":"sudo dnf install ansible","target":"tumbleweed","expected_output":"zypper install ansible","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install ansible-core","target":"tumbleweed","expected_output":"zypper install ansible-core","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install hugo","target":"tumbleweed","expected_output":"zypper install hugo","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install fish","target":"tumbleweed","expected_output":"zypper install fish","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install zsh","target":"tumbleweed","expected_output":"zypper install zsh","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install ripgrep bat","target":"tumbleweed","expected_output":"zypper install ripgrep bat","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install tmux htop","target":"tumbleweed","expected_output":"zypper install tmux htop","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install python3 python3-pip","target":"tumbleweed","expected_output":"zypper install python314 python314-pip","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install python3-devel","target":"tumbleweed","expected_output":"zypper install python314-devel","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install nodejs","target":"tumbleweed","expected_output":"zypper install nodejs26","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install gcc gcc-c++ make","target":"tumbleweed","expected_output":"zypper install gcc gcc-c++ make","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install httpd","target":"tumbleweed","expected_output":"zypper install apache2","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install firefox","target":"tumbleweed","expected_output":"zypper install MozillaFirefox","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install rsync","target":"tumbleweed","expected_output":"zypper install rsync","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install flatpak","target":"tumbleweed","expected_output":"zypper install flatpak","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install ImageMagick","target":"tumbleweed","expected_output":"zypper install ImageMagick","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install nginx","target":"tumbleweed","expected_output":"zypper install nginx","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo dnf install bcc-not-a-package","target":"tumbleweed","expected_error_code":"UNKNOWN_PACKAGE","notes":"README and forum workflow · Fedora to Tumbleweed"}
+{"input":"sudo zypper install ansible","target":"fedora-44","expected_output":"dnf install ansible","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install hugo","target":"fedora-44","expected_output":"dnf install hugo","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install git curl wget","target":"fedora-44","expected_output":"dnf install git curl wget2-wget","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install gcc make","target":"fedora-44","expected_output":"dnf install gcc make","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install cmake","target":"fedora-44","expected_output":"dnf install cmake","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install apache2","target":"fedora-44","expected_output":"dnf install httpd","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install firefox","target":"fedora-44","expected_error_code":"UNKNOWN_PACKAGE","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install MozillaFirefox","target":"fedora-44","expected_output":"dnf install firefox","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install vim","target":"fedora-44","expected_output":"dnf install vim-enhanced","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install python314","target":"fedora-44","expected_output":"dnf install python3","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install sqlite3","target":"fedora-44","expected_output":"dnf install sqlite","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install libopenssl-devel","target":"fedora-44","expected_output":"dnf install openssl-devel","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install nginx","target":"fedora-44","expected_output":"dnf install nginx","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"sudo zypper install ffmpeg","target":"fedora-44","expected_output":"dnf install ffmpeg-free","notes":"Zypper to Fedora 44 · vendor and version differences"}
+{"input":"apk add --no-cache curl","target":"ubuntu-24.04","expected_output":"apt-get install curl","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache bash git","target":"ubuntu-24.04","expected_output":"apt-get install bash git","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache git curl bash","target":"ubuntu-24.04","expected_output":"apt-get install git curl bash","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache git openssh-client-default ca-certificates","target":"ubuntu-24.04","expected_output":"apt-get install git openssh-client ca-certificates","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache jq","target":"ubuntu-24.04","expected_output":"apt-get install jq","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache tzdata","target":"ubuntu-24.04","expected_output":"apt-get install tzdata","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache python3","target":"ubuntu-24.04","expected_output":"apt-get install python3","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache python3 py3-pip python3-dev","target":"ubuntu-24.04","expected_output":"apt-get install python3 python3-pip python3-dev","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache py3-pip","target":"ubuntu-24.04","expected_output":"apt-get install python3-pip","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache build-base","target":"ubuntu-24.04","expected_output":"apt-get install build-essential","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache bash coreutils","target":"ubuntu-24.04","expected_output":"apt-get install bash coreutils","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache tar gzip","target":"ubuntu-24.04","expected_output":"apt-get install tar gzip","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache xz","target":"ubuntu-24.04","notes":"Container RUN form · translate application and build packages · 3.1 exact reference from https://packages.ubuntu.com/noble/xz-utils","expected_output":"apt-get install xz-utils"}
+{"input":"apk add --no-cache zip unzip","target":"ubuntu-24.04","expected_output":"apt-get install zip unzip","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache git rsync","target":"ubuntu-24.04","expected_output":"apt-get install git rsync","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache openssl","target":"ubuntu-24.04","expected_output":"apt-get install openssl","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache sqlite","target":"ubuntu-24.04","expected_output":"apt-get install sqlite3","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache ruby","target":"ubuntu-24.04","expected_output":"apt-get install ruby","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache perl","target":"ubuntu-24.04","expected_output":"apt-get install perl","notes":"Container RUN form · translate application and build packages"}
+{"input":"apk add --no-cache git-lfs","target":"ubuntu-24.04","expected_output":"apt-get install git-lfs","notes":"Container RUN form · translate application and build packages"}
+{"input":"apt-get install -y git","target":"alpine-3.25","expected_output":"apk add git","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y ca-certificates curl","target":"alpine-3.25","expected_output":"apk add ca-certificates curl","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y curl wget","target":"alpine-3.25","expected_output":"apk add curl wget","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y git curl unzip","target":"alpine-3.25","expected_output":"apk add git curl unzip","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y make gcc g++","target":"alpine-3.25","expected_output":"apk add make gcc g++","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y g++ cmake","target":"alpine-3.25","expected_output":"apk add g++ cmake","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y python3 python3-dev python3-pip","target":"alpine-3.25","expected_output":"apk add python3 python3-dev py3-pip","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y git openssh-client","target":"alpine-3.25","expected_output":"apk add git openssh-client-default","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y openssl ca-certificates","target":"alpine-3.25","expected_output":"apk add openssl ca-certificates","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y git jq","target":"alpine-3.25","expected_output":"apk add git jq","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y git rsync","target":"alpine-3.25","expected_output":"apk add git rsync","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y jq","target":"alpine-3.25","expected_output":"apk add jq","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y tini","target":"alpine-3.25","expected_error_code":"UNKNOWN_PACKAGE","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y postgresql-client","target":"alpine-3.25","expected_output":"apk add postgresql18-client","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y python3-numpy","target":"alpine-3.25","expected_output":"apk add py3-numpy","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y apache2","target":"alpine-3.25","expected_output":"apk add apache2","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y libxml2-dev libffi-dev","target":"alpine-3.25","expected_output":"apk add libxml2-dev libffi-dev","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y libpq-dev","target":"alpine-3.25","expected_output":"apk add libpq-dev","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"apt-get install -y tzdata","target":"alpine-3.25","expected_output":"apk add tzdata","notes":"CI bootstrap · Ubuntu to Alpine"}
+{"input":"sudo apt purge apache2","target":"fedora","expected_error_code":"NO_EQUIVALENT","notes":"Do not lose configuration removal"}
+{"input":"sudo apt purge curl","target":"fedora","expected_error_code":"NO_EQUIVALENT","notes":"Do not lose configuration removal"}
+{"input":"sudo apt purge firefox","target":"fedora","expected_error_code":"NO_EQUIVALENT","notes":"Do not lose configuration removal"}
+{"input":"sudo apt purge docker.io","target":"fedora","expected_error_code":"NO_EQUIVALENT","notes":"Do not lose configuration removal"}
+{"input":"sudo apt-get remove tmux","target":"alpine","expected_output":"apk del tmux","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove nginx","target":"alpine","expected_output":"apk del nginx","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove python3-pip","target":"alpine","expected_output":"apk del py3-pip","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove nodejs","target":"alpine","expected_output":"apk del nodejs","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove sqlite3","target":"alpine","expected_output":"apk del sqlite","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove wget","target":"alpine","expected_output":"apk del wget","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove curl","target":"alpine","expected_output":"apk del curl","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get remove ffmpeg","target":"alpine","expected_output":"apk del ffmpeg","notes":"Review the dependency transaction"}
+{"input":"sudo apt-get install git curl","target":"void","expected_output":"xbps-install -S git curl","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install nano","target":"void","expected_output":"xbps-install -S nano","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install jq","target":"void","expected_output":"xbps-install -S jq","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install gcc make","target":"void","expected_output":"xbps-install -S gcc make","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install git vim","target":"void","expected_output":"xbps-install -S git vim","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install fzf","target":"void","expected_output":"xbps-install -S fzf","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install rsync","target":"void","expected_output":"xbps-install -S rsync","notes":"Additional preview family · Void"}
+{"input":"sudo apt-get install openssl","target":"void","expected_output":"xbps-install -S openssl","notes":"Additional preview family · Void"}
+{"input":"pacman -Si tmux","target":"ubuntu","expected_output":"apt-cache show tmux","notes":"Repository metadata query"}
+{"input":"pacman -Si vim","target":"ubuntu","expected_output":"apt-cache show vim","notes":"Repository metadata query"}
+{"input":"pacman -Si python","target":"ubuntu","expected_output":"apt-cache show python3","notes":"Repository metadata query"}
+{"input":"pacman -Si firefox","target":"ubuntu","expected_output":"apt-cache show firefox","notes":"Repository metadata query"}
+{"input":"pacman -Si fd","target":"ubuntu","expected_output":"apt-cache show fd-find","notes":"Repository metadata query"}
+{"input":"pacman -Si jq","target":"ubuntu","expected_output":"apt-cache show jq","notes":"Repository metadata query"}
+{"input":"pacman -Si wget","target":"ubuntu","expected_output":"apt-cache show wget","notes":"Repository metadata query"}

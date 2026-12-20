@@ -1,0 +1,22 @@
+--- PKGBUILD
++++ PKGBUILD
+@@ -17,5 +17,6 @@
+     libcap
+     ncurses
+-    openssl
++    openssl-3
++    readline
+     zlib
+     zstd
+@@ -45,9 +46,10 @@
+ 
+ build() {
++  export CPPFLAGS="-I/usr/include/openssl-3 $CPPFLAGS" CFLAGS="-I/usr/include/openssl-3 $CFLAGS" CXXFLAGS="-I/usr/include/openssl-3 $CXXFLAGS" LDFLAGS="-L/usr/lib/openssl-3 $LDFLAGS" PKG_CONFIG_PATH=/usr/lib/openssl-3/pkgconfig
+     cd bacula-$pkgver/
+     ./configure \
+         --prefix=/usr \
+         --sbindir=/usr/bin \
+-        --enable-client-only \
++        --enable-client-only --enable-readline --disable-conio \
+         --with-systemd=/usr/lib/systemd/system/ \
+         --sysconfdir=/etc/bacula \

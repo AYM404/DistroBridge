@@ -1,0 +1,2262 @@
+{
+  "managers": {
+    "apt": "APT",
+    "dnf": "DNF",
+    "pacman": "Pacman",
+    "zypper": "Zypper",
+    "apk": "APK",
+    "brew": "Homebrew",
+    "ostree": "rpm-ostree",
+    "emerge": "Portage",
+    "urpmi": "URPMI",
+    "nix": "Nix profile",
+    "aptrpm": "APT-RPM",
+    "slackpkg": "slackpkg",
+    "eopkg": "eopkg",
+    "flatpak": "Flatpak",
+    "tce": "Tiny Core extensions",
+    "xbps": "XBPS",
+    "special": "Platform guidance"
+  },
+  "aliases": {
+    "apt-get": "apt",
+    "apt-cache": "apt",
+    "aptitude": "apt",
+    "dnf5": "dnf",
+    "yum": "dnf"
+  },
+  "verbs": {
+    "apt": {
+      "install": "install",
+      "remove": "remove",
+      "search": "search",
+      "update": "refresh",
+      "upgrade": "update",
+      "purge": "purge",
+      "autoremove": "autoremove",
+      "show": "info",
+      "list": "bare-list",
+      "reinstall": "reinstall",
+      "full-upgrade": "full",
+      "dist-upgrade": "full",
+      "clean": "clean-cache",
+      "autoclean": "partial-clean"
+    },
+    "dnf": {
+      "install": "install",
+      "remove": "remove",
+      "search": "search",
+      "update": "update",
+      "upgrade": "update",
+      "makecache": "refresh",
+      "info": "info",
+      "list": "bare-list",
+      "reinstall": "reinstall",
+      "autoremove": "autoremove",
+      "groupinstall": "group-install",
+      "clean all": "clean-cache",
+      "groupremove": "group-remove",
+      "grouplist": "group-list"
+    },
+    "pacman": {
+      "-S": "install",
+      "-R": "remove",
+      "-Ss": "search",
+      "-Syu": "update",
+      "-Rns": "recursive-remove",
+      "-Sy": "unsafe",
+      "-Syy": "unsafe",
+      "-Syyu": "update",
+      "-Si": "info",
+      "-Q": "list-installed",
+      "-Scc": "clean-cache",
+      "-Rs": "remove-deps",
+      "-Rn": "remove-nosave",
+      "-Rsn": "recursive-remove",
+      "-Qi": "local-info",
+      "-Ql": "list-files",
+      "-Qe": "explicit",
+      "-Qs": "local-search",
+      "-Sc": "partial-clean"
+    },
+    "zypper": {
+      "install": "install",
+      "in": "install",
+      "remove": "remove",
+      "rm": "remove",
+      "search": "search",
+      "se": "search",
+      "refresh": "refresh",
+      "ref": "refresh",
+      "update": "update",
+      "up": "update",
+      "info": "info",
+      "if": "info",
+      "dup": "full",
+      "clean": "clean-cache"
+    },
+    "apk": {
+      "add": "install",
+      "del": "remove",
+      "search": "search",
+      "update": "refresh",
+      "upgrade": "update",
+      "info": "info",
+      "list": "bare-list",
+      "cache clean": "clean-cache"
+    }
+  },
+  "commands": {
+    "apt": {
+      "install": [
+        "apt-get install"
+      ],
+      "remove": [
+        "apt-get remove"
+      ],
+      "search": [
+        "apt-cache search"
+      ],
+      "refresh": [
+        "apt-get update"
+      ],
+      "update": [
+        "apt-get update",
+        "apt-get upgrade"
+      ],
+      "info": [
+        "apt-cache show"
+      ],
+      "list-installed": [
+        "apt list --installed"
+      ],
+      "reinstall": [
+        "apt-get install --reinstall"
+      ],
+      "full": [
+        "apt-get update",
+        "apt-get dist-upgrade"
+      ],
+      "group-install": [
+        "apt-get install"
+      ],
+      "purge": [
+        "apt-get purge"
+      ],
+      "autoremove": [
+        "apt-get autoremove"
+      ],
+      "index-clean": ["apt-get distclean"],
+      "clean-cache": [
+        "apt-get clean"
+      ],
+      "local-info": [
+        "dpkg-query -s"
+      ],
+      "list-files": [
+        "dpkg-query -L"
+      ],
+      "explicit": [
+        "apt-mark showmanual"
+      ],
+      "partial-clean": [
+        "apt-get autoclean"
+      ]
+    },
+    "dnf": {
+      "install": [
+        "dnf install"
+      ],
+      "remove": [
+        "dnf remove"
+      ],
+      "search": [
+        "dnf search"
+      ],
+      "refresh": [
+        "dnf makecache --refresh"
+      ],
+      "update": [
+        "dnf upgrade --refresh"
+      ],
+      "info": [
+        "dnf info"
+      ],
+      "list-installed": [
+        "dnf list --installed"
+      ],
+      "reinstall": [
+        "dnf reinstall"
+      ],
+      "full": [
+        "dnf upgrade --refresh"
+      ],
+      "group-install": [
+        "dnf install"
+      ],
+      "autoremove": [
+        "dnf autoremove"
+      ],
+      "index-clean": ["dnf clean metadata"],
+      "clean-cache": [
+        "dnf clean all"
+      ],
+      "local-info": [
+        "rpm -qi"
+      ],
+      "list-files": [
+        "rpm -ql"
+      ],
+      "explicit": [
+        "dnf repoquery --userinstalled"
+      ],
+      "group-list": [
+        "dnf group list"
+      ],
+      "group-remove": [
+        "dnf group remove development-tools"
+      ]
+    },
+    "pacman": {
+      "install": [
+        "pacman -S --needed"
+      ],
+      "remove": [
+        "pacman -R"
+      ],
+      "search": [
+        "pacman -Ss"
+      ],
+      "update": [
+        "pacman -Syu"
+      ],
+      "upgrade-install": [
+        "pacman -Syu"
+      ],
+      "info": [
+        "pacman -Si"
+      ],
+      "list-installed": [
+        "pacman -Q"
+      ],
+      "reinstall": [
+        "pacman -S"
+      ],
+      "full": [
+        "pacman -Syu"
+      ],
+      "group-install": [
+        "pacman -S --needed"
+      ],
+      "clean-cache": [
+        "pacman -Scc"
+      ],
+      "remove-deps": [
+        "pacman -Rs"
+      ],
+      "remove-nosave": [
+        "pacman -Rn"
+      ],
+      "local-info": [
+        "pacman -Qi"
+      ],
+      "list-files": [
+        "pacman -Ql"
+      ],
+      "explicit": [
+        "pacman -Qe"
+      ],
+      "local-search": [
+        "pacman -Qs"
+      ],
+      "partial-clean": [
+        "pacman -Sc"
+      ]
+    },
+    "zypper": {
+      "install": [
+        "zypper install"
+      ],
+      "remove": [
+        "zypper remove"
+      ],
+      "search": [
+        "zypper search"
+      ],
+      "refresh": [
+        "zypper refresh"
+      ],
+      "update": [
+        "zypper refresh",
+        "zypper update"
+      ],
+      "info": [
+        "zypper info"
+      ],
+      "list-installed": [
+        "zypper search --installed-only"
+      ],
+      "reinstall": [
+        "zypper install --force"
+      ],
+      "full": [
+        "zypper refresh",
+        "zypper update"
+      ],
+      "group-install": [
+        "zypper install"
+      ],
+      "index-clean": ["zypper clean --metadata"],
+      "clean-cache": [
+        "zypper clean"
+      ],
+      "local-info": [
+        "rpm -qi"
+      ],
+      "list-files": [
+        "rpm -ql"
+      ],
+      "explicit": [
+        "zypper packages --userinstalled"
+      ]
+    },
+    "apk": {
+      "install": [
+        "apk add"
+      ],
+      "remove": [
+        "apk del"
+      ],
+      "search": [
+        "apk search"
+      ],
+      "refresh": [
+        "apk update"
+      ],
+      "update": [
+        "apk update",
+        "apk upgrade"
+      ],
+      "info": [
+        "apk info -a"
+      ],
+      "list-installed": [
+        "apk list --installed"
+      ],
+      "reinstall": [
+        "apk fix --reinstall"
+      ],
+      "full": [
+        "apk update",
+        "apk upgrade"
+      ],
+      "group-install": [
+        "apk add"
+      ],
+      "clean-cache": [
+        "apk cache clean"
+      ],
+      "list-files": [
+        "apk info -L"
+      ]
+    },
+    "brew": {
+      "install": [
+        "brew install"
+      ],
+      "remove": [
+        "brew uninstall"
+      ],
+      "search": [
+        "brew search"
+      ],
+      "refresh": [
+        "brew update"
+      ],
+      "update": [
+        "brew upgrade"
+      ],
+      "info": [
+        "brew info"
+      ],
+      "list-installed": [
+        "brew list"
+      ]
+    },
+    "ostree": {
+      "install": [
+        "rpm-ostree install"
+      ],
+      "remove": [
+        "rpm-ostree uninstall"
+      ],
+      "update": [
+        "rpm-ostree upgrade"
+      ]
+    },
+    "emerge": {
+      "install": [
+        "emerge --ask"
+      ],
+      "search": [
+        "emerge --search"
+      ],
+      "refresh": [
+        "emerge --sync"
+      ]
+    },
+    "urpmi": {
+      "install": [
+        "urpmi"
+      ],
+      "remove": [
+        "urpme"
+      ],
+      "search": [
+        "urpmq -y"
+      ],
+      "refresh": [
+        "urpmi.update -a"
+      ],
+      "update": [
+        "urpmi --auto-select"
+      ],
+      "info": [
+        "urpmq -i"
+      ]
+    },
+    "nix": {
+      "install": [
+        "nix profile install"
+      ],
+      "search": [
+        "nix search nixpkgs"
+      ],
+      "list-installed": [
+        "nix profile list"
+      ]
+    },
+    "aptrpm": {
+      "install": [
+        "apt-get install"
+      ],
+      "remove": [
+        "apt-get remove"
+      ],
+      "search": [
+        "apt-cache search"
+      ],
+      "refresh": [
+        "apt-get update"
+      ],
+      "info": [
+        "apt-cache show"
+      ]
+    },
+    "slackpkg": {
+      "install": [
+        "slackpkg install"
+      ],
+      "remove": [
+        "slackpkg remove"
+      ],
+      "search": [
+        "slackpkg search"
+      ],
+      "refresh": [
+        "slackpkg update"
+      ],
+      "info": [
+        "slackpkg info"
+      ]
+    },
+    "eopkg": {
+      "install": [
+        "eopkg install"
+      ],
+      "remove": [
+        "eopkg remove"
+      ],
+      "search": [
+        "eopkg search"
+      ],
+      "refresh": [
+        "eopkg update-repo"
+      ],
+      "update": [
+        "eopkg upgrade"
+      ],
+      "info": [
+        "eopkg info"
+      ],
+      "list-installed": [
+        "eopkg list-installed"
+      ]
+    },
+    "flatpak": {
+      "install": [
+        "flatpak install flathub"
+      ],
+      "remove": [
+        "flatpak uninstall"
+      ],
+      "search": [
+        "flatpak search"
+      ],
+      "update": [
+        "flatpak update"
+      ],
+      "info": [
+        "flatpak info"
+      ],
+      "list-installed": [
+        "flatpak list"
+      ]
+    },
+    "tce": {
+      "install": [
+        "tce-load -wi"
+      ]
+    },
+    "xbps": {
+      "install": [
+        "xbps-install -S"
+      ],
+      "remove": [
+        "xbps-remove"
+      ],
+      "search": [
+        "xbps-query -Rs"
+      ],
+      "update": [
+        "xbps-install -Su"
+      ],
+      "info": [
+        "xbps-query -R"
+      ],
+      "list-installed": [
+        "xbps-query -l"
+      ]
+    },
+    "special": {}
+  },
+  "flags": {
+    "apt": {
+      "-y": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--yes": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-q": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--quiet": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--assume-yes": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-qq": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-qy": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-yq": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-qqy": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-yqq": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--no-install-recommends": {
+        "kind": "semantic",
+        "note": "Recommendations omitted on source. Review optional dependencies on the destination.",
+        "emit": {
+          "apt": "--no-install-recommends",
+          "zypper": "--no-recommends",
+          "dnf": "--setopt=install_weak_deps=False"
+        },
+        "action": "install",
+        "warnings": {
+          "dnf": "dnf-weak-deps"
+        }
+      },
+      "--install-recommends": {
+        "kind": "semantic",
+        "note": "Repository, cache or dependency settings may differ on the target.",
+        "emit": {
+          "apt": "--install-recommends"
+        },
+        "action": "install"
+      },
+      "--installed": {
+        "kind": "semantic",
+        "action": "bare-list",
+        "replace": "list-installed",
+        "note": "Showing installed packages."
+      },
+      "--reinstall": {
+        "kind": "semantic",
+        "action": "install",
+        "replace": "reinstall",
+        "note": "Reinstall the named packages."
+      },
+      "--purge": {
+        "kind": "semantic",
+        "note": "--purge only affects removal."
+      },
+      "--auto-remove": {
+        "kind": "semantic",
+        "note": "Arch removes only dependencies no longer needed and not explicitly installed. APT can remove other unused packages. Review the proposed removal list."
+      },
+      "--autoremove": {
+        "kind": "semantic",
+        "note": "Arch removes only dependencies no longer needed and not explicitly installed. APT can remove other unused packages. Review the proposed removal list."
+      }
+    },
+    "dnf": {
+      "-y": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--yes": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--assumeyes": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-q": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--quiet": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--refresh": {
+        "kind": "semantic",
+        "note": "Repository, cache or dependency settings may differ on the target.",
+        "emit": {
+          "dnf": "--refresh"
+        }
+      },
+      "--setopt=install_weak_deps=False": {
+        "kind": "semantic",
+        "note": "Repository, cache or dependency settings may differ on the target.",
+        "emit": {
+          "apt": "--no-install-recommends",
+          "zypper": "--no-recommends",
+          "dnf": "--setopt=install_weak_deps=False"
+        },
+        "action": "install"
+      },
+      "--installed": {
+        "kind": "semantic",
+        "action": "bare-list",
+        "replace": "list-installed",
+        "note": "Showing installed packages."
+      }
+    },
+    "pacman": {
+      "--noconfirm": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--needed": {
+        "kind": "semantic",
+        "note": "Check whether the destination skips installed packages.",
+        "emit": {
+          "pacman": "--needed"
+        },
+        "action": "install"
+      },
+      "--quiet": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-q": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      }
+    },
+    "apk": {
+      "-q": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--quiet": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--no-cache": {
+        "kind": "semantic",
+        "note": "Repository, cache or dependency settings may differ on the target.",
+        "emit": {
+          "apk": "--no-cache"
+        }
+      },
+      "--update-cache": {
+        "kind": "semantic",
+        "note": "Repository, cache or dependency settings may differ on the target.",
+        "emit": {
+          "apk": "--update-cache"
+        }
+      },
+      "-U": {
+        "kind": "semantic",
+        "action": "install",
+        "note": "Refresh the destination package index before installation.",
+        "emit": {
+          "apk": "--update-cache"
+        },
+        "managers": [
+          "apt",
+          "apk"
+        ]
+      },
+      "--installed": {
+        "kind": "semantic",
+        "action": "bare-list",
+        "replace": "list-installed",
+        "note": "Showing installed packages."
+      },
+      "--upgrade": {
+        "kind": "semantic",
+        "action": "install",
+        "note": "Ubuntu installs or upgrades the named package according to APT priorities. Dependency choices may differ.",
+        "emit": {
+          "apk": "--upgrade"
+        },
+        "managers": [
+          "apt",
+          "apk"
+        ]
+      },
+      "--update": {
+        "kind": "semantic",
+        "action": "install",
+        "note": "Refresh the destination package index before installation.",
+        "emit": {
+          "apk": "--update-cache"
+        },
+        "managers": [
+          "apt",
+          "apk"
+        ]
+      },
+      "--no-network": {
+        "kind": "semantic",
+        "action": "remove",
+        "emit": {
+          "apk": "--no-network"
+        },
+        "note": "--no-network is specific to APK. Other managers may contact repositories."
+      }
+    },
+    "zypper": {
+      "-y": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "-n": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--non-interactive": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--no-recommends": {
+        "kind": "semantic",
+        "note": "Repository, cache or dependency settings may differ on the target.",
+        "emit": {
+          "apt": "--no-install-recommends",
+          "zypper": "--no-recommends",
+          "dnf": "--setopt=install_weak_deps=False"
+        },
+        "action": "install"
+      },
+      "-q": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--quiet": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      },
+      "--auto-agree-with-licenses": {
+        "kind": "ignorable",
+        "note": "Omitted from preview. Review prompts on the destination."
+      }
+    }
+  },
+  "notes": {
+    "update": "This upgrades the whole system. Review repository and release changes first.",
+    "remove": "Removal may affect dependencies. Review the transaction first.",
+    "refresh": "This refreshes repository metadata only.",
+    "upgrade-install": "Arch requires a full system upgrade. The refresh and install have been combined.",
+    "recursive-remove": "Pacman -Rns skips .pacsave backups and removes unneeded, non-explicit dependencies. APT purge also removes residual configuration and automatic removal can affect unrelated orphans.",
+    "bare-list": "list needs --installed to limit results to local packages.",
+    "purge": "APT purge removes residual configuration. Arch -Rn skips .pacsave backups but cannot purge historical configuration.",
+    "autoremove": "The manager decides which dependencies are unused. Review all removals.",
+    "info": "Available and installed metadata can differ.",
+    "list-installed": "Package versions and output fields vary by manager.",
+    "reinstall": "Reinstall may select a newer repository build or overwrite files.",
+    "full": "Full system upgrade. Dependency resolution and removal policies differ across managers.",
+    "group-install": "Development tool groups vary by distribution. Verify the compiler and header set.",
+    "build-essential": "Development groups and metapackages have different membership. Check compilers and headers.",
+    "default-jdk": "The default Java version can differ. Verify the major version required by the project.",
+    "openssh-server": "Installing the package may enable a service. Check startup settings and access before continuing.",
+    "ffmpeg": "Check codec support, especially if the destination uses ffmpeg-free.",
+    "docker": "Check the Docker Engine vendor. Some distributions supply Moby.",
+    "steam": "Steam can require additional repositories or 32-bit support.",
+    "vscode": "VS Code needs a publisher repository or store. Check who maintains the package.",
+    "clean-cache": "Cache cleanup can delete downloaded packages or metadata needed offline. Scope varies by manager. It does not uninstall packages or guarantee deletion of the original paths.",
+    "remove-deps": "Arch removes only dependencies no longer needed and not explicitly installed. APT can remove other unused packages. Review the proposed removal list.",
+    "remove-nosave": "Pacman -Rn skips .pacsave backups. APT purge can also remove residual configuration.",
+    "local-info": "-Qi shows installed package metadata. The fields differ across managers.",
+    "list-files": "-Ql reports paths owned by an installed package. File lists depend on the build.",
+    "explicit": "-Qe lists explicit installs. Manual install tracking differs across managers.",
+    "local-search": "-Qs searches installed package names and descriptions with a Pacman regular expression.",
+    "fonts-liberation": "Check the available font families and their versions.",
+    "partial-clean": "APT autoclean clears unavailable downloads. Pacman -Sc clears uninstalled packages and may remove unused sync databases. Review the confirmation prompt.",
+    "index-clean": "This removes index metadata, which has no exact equivalent. Cache cleanup is only an approximation.",
+    "pacman-cache": "Also removes unused sync databases and asks for confirmation.",
+    "arch-reinstall": "pacman -S reinstalls an installed package. --needed is deliberately not added.",
+    "index-pacman": "This only removes APT index metadata. Pacman has no command that clears only its sync databases safely. `pacman -Scc` would also delete the package cache.",
+    "index-apk": "APK cache cleanup affects package archives. There is no verified index-only equivalent.",
+    "index-other": "No verified index-only cleanup for this destination.",
+    "index-apt": "APT distclean needs a recent APT (such as Debian 13). It retains Release, Release.gpg and InRelease.",
+    "index-dnf": "DNF deletes repository metadata. The next use requires a metadata download.",
+    "index-zypper": "Zypper clears parsed metadata. Raw repository files may remain.",
+    "purge-scope": "--purge only affects packages removed during this transaction. No equivalent flag was added.",
+    "purge-install": "--purge only affects removal.",
+    "group-remove": "DNF may remove group packages that are not explicitly installed or needed elsewhere. Review group membership first.",
+    "group-list": "Package groups have no universal listing format.",
+    "apk-upgrade": "A named APK upgrade must not become a full system upgrade. Check the destination package version.",
+    "multiarch": "32-bit/multilib package. On Arch check whether multilib is enabled and verify the corresponding lib32 package.",
+    "wildcard": "Wildcards depend on shell expansion and the local package database. Specify exact package names.",
+    "offline-remove": "--no-network is specific to APK. Other managers may contact repositories.",
+    "repair": "Arch has no equivalent. Check for partial upgrades and review pacman -Syu carefully because it upgrades the entire system.",
+    "git-gui": "Arch Git GUI also requires Tk. Check GUI dependencies.",
+    "mono-complete": "The Mono suite varies by distribution. Verify runtime, compiler and optional libraries.",
+    "texlive-full": "This large TeX collection varies in membership and disk use.",
+    "libboost-program-options-dev": "Boost includes additional components. Check the matching Boost runtime libraries.",
+    "groupOnly": "Removing groups depends on installed membership. Review the group in DNF.",
+    "removalOnly": "Automatic dependency cleanup can affect unrelated packages and is supported only with removal.",
+    "strict": "No exact equivalent. The interactive translator can show a warned preview.",
+    "-f": "Arch has no equivalent. Check for partial upgrades and review pacman -Syu carefully because it upgrades the entire system.",
+    "noAction": "This operation has no one-command equivalent.",
+    "go-scope": "Debian golang-go provides the compiler and standard library. For documentation and the wider tool set, review the golang metapackage.",
+    "atomic-scope": "Arch splits the GCC runtime libraries. This requests only libatomic, which provides libatomic.so.1.",
+    "apk-virtual": "This is an APK virtual dependency group defined by an earlier transaction. Review its members before removing anything.",
+    "versionVendor": "Vendor builds are release-specific. Check the publisher’s installation instructions.",
+    "flagPolicy": "Review the destination dependency policy. This option cannot be preserved.",
+    "dnf-weak-deps": "DNF weak dependencies are broader than APT Recommends. This option also disables Supplements."
+  },
+  "errors": {
+    "UNKNOWN_FLAG": "Unknown or misplaced option",
+    "UNSUPPORTED_SYNTAX": "Unsupported syntax",
+    "NO_EQUIVALENT": "No faithful equivalent",
+    "UNKNOWN_PACKAGE": "Unknown package",
+    "AMBIGUOUS_PACKAGE": "Ambiguous package",
+    "UNSAFE_REFRESH": "Partial upgrade risk. Use a full upgrade instead of",
+    "UNSUPPORTED_MANAGER": "Recognised, not supported as a system package manager here",
+    "UNKNOWN_MANAGER": "Command outside package scope",
+    "UNKNOWN_OPERATION": "Unsupported operation",
+    "INVALID_ARGUMENT": "Check argument",
+    "VERSION_PIN": "Version pins depend on the release",
+    "LOCAL_FILE": "Local packages cannot be converted",
+    "GROUP": "Unmapped package group",
+    "LIMIT": "Input exceeds limit",
+    "NOT_SYSTEM": "This is not a system package manager"
+  },
+  "recognised": [
+    "pip",
+    "pip3",
+    "npm",
+    "yarn",
+    "gem",
+    "cargo",
+    "brew",
+    "winget",
+    "emerge",
+    "nix",
+    "xbps",
+    "snap",
+    "flatpak",
+    "nix-env",
+    "swupd",
+    "transactional-update",
+    "apx"
+  ],
+  "wrapperOptions": [
+    "-E",
+    "-n",
+    "-H",
+    "-S",
+    "--non-interactive",
+    "--preserve-env",
+    "--"
+  ],
+  "wrapperValues": [
+    "-u",
+    "-g",
+    "--user",
+    "--group"
+  ],
+  "bundles": {
+    "pacman": {
+      "python-dev": "python",
+      "python3-venv": "python",
+      "openssl-dev": "openssl",
+      "libpq-dev": "postgresql-libs",
+      "openssh-server": "openssh",
+      "postgres-client": "postgresql-libs",
+      "transmission-daemon": "transmission-cli",
+      "libffi-dev": "libffi",
+      "libxml2-dev": "libxml2",
+      "sqlite-dev": "sqlite",
+      "cargo": "rust",
+      "g++": "gcc",
+      "libx11-dev": "libx11",
+      "libreoffice-writer": "libreoffice-fresh",
+      "postgresql-contrib": "postgresql",
+      "mono-devel": "mono",
+      "mono-complete": "mono"
+    },
+    "dnf": {
+      "python3-venv": "python3"
+    }
+  },
+  "alternatives": {
+    "vscode": [
+      "snap install code --classic",
+      "flatpak install flathub com.visualstudio.code"
+    ],
+    "steam": [
+      "flatpak install flathub com.valvesoftware.Steam"
+    ],
+    "obs-studio": [
+      "flatpak install flathub com.obsproject.Studio"
+    ],
+    "firefox": [
+      "flatpak install flathub org.mozilla.firefox",
+      "snap install firefox"
+    ],
+    "vlc": [
+      "flatpak install flathub org.videolan.VLC"
+    ]
+  },
+  "requiresNames": [
+    "install",
+    "remove",
+    "purge",
+    "info",
+    "reinstall",
+    "upgrade-install",
+    "group-install",
+    "remove-deps",
+    "remove-nosave",
+    "local-info",
+    "list-files",
+    "local-search",
+    "recursive-remove"
+  ],
+  "noArgs": [
+    "list-installed",
+    "autoremove",
+    "update",
+    "refresh",
+    "full",
+    "clean-cache",
+    "explicit",
+    "partial-clean",
+    "group-list"
+  ],
+  "releaseInstalls": {
+    "fedora-44": {
+      "apt": {
+        "libseccomp-dev": "libseccomp-devel",
+        "lcov": "lcov",
+        "qemu-user": "qemu-user",
+        "gpg": "gnupg2",
+        "qtcreator": "qt-creator",
+        "dejagnu": "dejagnu",
+        "librsvg2-bin": "librsvg2-tools",
+        "libfontconfig1": "fontconfig",
+        "libfreetype6": "freetype",
+        "nsis": "mingw32-nsis",
+        "conntrack": "conntrack-tools",
+        "libusb-1.0-0-dev": "libusb1-devel",
+        "libhidapi-dev": "hidapi-devel",
+        "libgtk-3-dev": "gtk3-devel",
+        "libcmocka-dev": "libcmocka-devel",
+        "sddm": "sddm",
+        "ruby-dev": "ruby-devel",
+        "qemu-guest-agent": "qemu-guest-agent",
+        "libcurl4-openssl-dev": "libcurl-devel",
+        "nfs-common": "nfs-utils",
+        "nfs-kernel-server": "nfs-utils",
+        "libldb-dev": "libldb-devel",
+        "ccze": "ccze",
+        "libxml2-utils": "libxml2",
+        "sendmail": "sendmail",
+        "qt5-qmake": "qt5-qtbase-devel",
+        "vagrant": "vagrant",
+        "gnupg2": "gnupg2",
+        "dkms": "dkms",
+        "lightdm": "lightdm"
+      },
+      "dnf": {
+        "which": "which"
+      },
+      "apk": {
+        "supervisor": "supervisor",
+        "librdkafka-dev": "librdkafka-devel",
+        "nfs-utils": "nfs-utils"
+      }
+    },
+    "debian-13": {
+      "dnf": {
+        "libyaml-devel": "libyaml-dev",
+        "zlib-devel": "zlib1g-dev",
+        "libevent-devel": "libevent-dev",
+        "freetype-devel": "libfreetype-dev",
+        "bzip2-devel": "libbz2-dev",
+        "ruby-devel": "ruby-dev",
+        "systemtap-sdt-devel": "systemtap-sdt-dev",
+        "python3-idle": "idle",
+        "freetype": "libfreetype6",
+        "ncurses-devel": "libncurses-dev",
+        "nmap": "nmap",
+        "python3-jmespath": "python3-jmespath",
+        "python3-certbot-apache": "python3-certbot-apache",
+        "xmlto": "xmlto",
+        "source-highlight": "source-highlight",
+        "opendmarc": "opendmarc",
+        "xvfb": "xvfb",
+        "php-devel": "php-dev",
+        "httpd-devel": "apache2-dev",
+        "redis": "redis-server",
+        "tigervnc-server": "tigervnc-standalone-server",
+        "vsftpd": "vsftpd",
+        "glibc": "libc6",
+        "libevent": "libevent-2.1-7t64",
+        "php-mbstring": "php-mbstring",
+        "php-soap": "php-soap",
+        "php-intl": "php-intl",
+        "ddclient": "ddclient"
+      },
+      "apk": {
+        "libstdc++": "libstdc++6",
+        "python3-idle": "idle"
+      },
+      "zypper": {
+        "python3-idle": "idle"
+      },
+      "pacman": {
+        "python-pynvim": "python3-pynvim"
+      }
+    },
+    "tumbleweed": {
+      "dnf": {
+        "which": "which",
+        "biber": "texlive-biber"
+      },
+      "apt": {
+        "qemu-utils": "qemu-tools"
+      }
+    },
+    "alpine-3.25": {
+      "dnf": {
+        "which": "which"
+      },
+      "apt": {
+        "bridge-utils": "bridge-utils",
+        "docker-compose": "docker-cli-compose"
+      }
+    },
+    "arch": {
+      "apt": {
+        "gnupg2": "gnupg",
+        "libzstd-dev": "zstd",
+        "libevent-dev": "libevent",
+        "openjdk-11-jdk-headless": "jdk11-openjdk",
+        "fonts-dejavu-core": "ttf-dejavu",
+        "evtest": "evtest",
+        "gcc-avr": "avr-gcc",
+        "python3-neovim": "python-pynvim",
+        "idle": "python tk",
+        "clang-tidy": "clang",
+        "tor": "tor",
+        "plasma-desktop": "plasma-desktop",
+        "xscreensaver": "xscreensaver",
+        "nmap": "nmap",
+        "plocate": "plocate",
+        "parallel": "parallel",
+        "virtualbox": "virtualbox",
+        "octave": "octave",
+        "groff": "groff",
+        "cinnamon": "cinnamon",
+        "xinit": "xorg-xinit"
+      },
+      "apk": {
+        "dante-server": "dante",
+        "lld": "lld"
+      },
+      "dnf": {
+        "librsvg2-tools": "librsvg"
+      }
+    }
+  },
+  "releaseRemovals": {
+    "arch": {
+      "apt": {
+        "tor": "tor"
+      }
+    }
+  },
+  "routeChecks": {
+    "python tk": "IDLE ships with Python and needs Tk for the graphical interface.",
+    "jdk11-openjdk": "The full JDK includes additional graphical components.",
+    "virtualbox": "Select host modules for your running kernel. DKMS may require matching kernel headers.",
+    "qemu-tools": "Check optional QEMU block drivers and guest image formats separately.",
+    "libcurl-devel": "Check the installed libcurl variant and TLS backend before linking.",
+    "python3-pynvim": "This is the Python client for Neovim, not the editor.",
+    "gnupg2": "The suite includes additional tools beyond gpg.",
+    "clang": "Arch bundles clang-tidy with Clang.",
+    "librsvg": "Arch bundles the conversion tools with the library.",
+    "mingw32-nsis": "The default NSIS compiler needs the x86 Unicode stub. Check additional plug-ins and x64 stubs separately.",
+    "nfs-utils": "Fedora combines NFS client and server tools. Configure exports and services separately.",
+    "qt5-qtbase-devel": "Fedora provides qmake-qt5 with the Qt 5 development tools.",
+    "libxml2": "Fedora includes xmllint and xmlcatalog with the runtime library.",
+    "libldb-devel": "This provides the LDB development headers. LDAP headers are a separate dependency.",
+    "sendmail": "Review the existing mail transport and service configuration before installing.",
+    "vagrant": "Confirm that the repository version and your virtualization provider support the project.",
+    "dkms": "Building modules requires matching kernel headers and a supported kernel.",
+    "lightdm": "Changing display managers can affect graphical login. Review the existing service first.",
+    "redis-server": "Debian packages the Redis server separately. Review its configuration and service name before starting it.",
+    "tigervnc-standalone-server": "This supplies a standalone virtual X server. Sharing an existing desktop needs a different setup.",
+    "libc6": "This is the native C runtime. It does not include debug symbols or select a foreign architecture.",
+    "libevent-2.1-7t64": "This supplies the libevent runtime. Building against it also requires development headers.",
+    "docker-cli-compose": "Use docker compose with a space. Review older Compose files and scripts before migrating from the standalone tool."
+  },
+  "literalVersions": ["libusb-1.0-0-dev"],
+  "extra": {
+    "brew": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl"
+    },
+    "ostree": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim-enhanced",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl",
+      "python": "python3",
+      "pip": "python3-pip",
+      "fd": "fd-find",
+      "sqlite": "sqlite"
+    },
+    "emerge": {
+      "git": "dev-vcs/git",
+      "curl": "net-misc/curl",
+      "wget": "net-misc/wget",
+      "tmux": "app-misc/tmux",
+      "vim": "app-editors/vim",
+      "nano": "app-editors/nano",
+      "neovim": "app-editors/neovim",
+      "python": "dev-lang/python",
+      "bash": "app-shells/bash",
+      "htop": "sys-process/htop",
+      "jq": "app-misc/jq",
+      "gcc": "sys-devel/gcc",
+      "cmake": "dev-build/cmake",
+      "nginx": "www-servers/nginx",
+      "openssl": "dev-libs/openssl",
+      "rsync": "net-misc/rsync"
+    },
+    "urpmi": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl"
+    },
+    "nix": {
+      "git": "nixpkgs#git",
+      "curl": "nixpkgs#curl",
+      "wget": "nixpkgs#wget",
+      "tmux": "nixpkgs#tmux",
+      "jq": "nixpkgs#jq",
+      "nano": "nixpkgs#nano",
+      "vim": "nixpkgs#vim",
+      "htop": "nixpkgs#htop",
+      "rsync": "nixpkgs#rsync",
+      "bash": "nixpkgs#bash",
+      "gcc": "nixpkgs#gcc",
+      "make": "nixpkgs#make",
+      "cmake": "nixpkgs#cmake",
+      "neovim": "nixpkgs#neovim",
+      "ripgrep": "nixpkgs#ripgrep",
+      "fzf": "nixpkgs#fzf",
+      "nginx": "nixpkgs#nginx",
+      "tree": "nixpkgs#tree",
+      "zip": "nixpkgs#zip",
+      "unzip": "nixpkgs#unzip",
+      "openssl": "nixpkgs#openssl",
+      "sqlite": "nixpkgs#sqlite",
+      "fd": "nixpkgs#fd",
+      "python": "nixpkgs#python3"
+    },
+    "aptrpm": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl"
+    },
+    "slackpkg": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl"
+    },
+    "eopkg": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl"
+    },
+    "flatpak": {
+      "firefox": "org.mozilla.firefox",
+      "vlc": "org.videolan.VLC",
+      "gimp": "org.gimp.GIMP",
+      "steam": "com.valvesoftware.Steam",
+      "vscode": "com.visualstudio.code",
+      "obs-studio": "com.obsproject.Studio",
+      "inkscape": "org.inkscape.Inkscape",
+      "blender": "org.blender.Blender",
+      "krita": "org.kde.krita",
+      "chromium": "org.chromium.Chromium",
+      "libreoffice": "org.libreoffice.LibreOffice"
+    },
+    "tce": {
+      "git": "git",
+      "curl": "curl",
+      "vim": "vim",
+      "nano": "nano"
+    },
+    "xbps": {
+      "git": "git",
+      "curl": "curl",
+      "wget": "wget",
+      "tmux": "tmux",
+      "jq": "jq",
+      "nano": "nano",
+      "vim": "vim",
+      "htop": "htop",
+      "rsync": "rsync",
+      "bash": "bash",
+      "gcc": "gcc",
+      "make": "make",
+      "cmake": "cmake",
+      "neovim": "neovim",
+      "ripgrep": "ripgrep",
+      "fzf": "fzf",
+      "nginx": "nginx",
+      "tree": "tree",
+      "zip": "zip",
+      "unzip": "unzip",
+      "openssl": "openssl",
+      "findutils": "findutils",
+      "grub-x86_64-efi": "grub-x86_64-efi",
+      "zfs": "zfs",
+      "grub": "grub"
+    },
+    "special": {}
+  },
+  "direct": {
+    "xbps": {
+      "xbps-install": "install",
+      "xbps-install -S": "install",
+      "xbps-install -Su": "update",
+      "xbps-remove": "remove",
+      "xbps-query -Rs": "search",
+      "xbps-query -R": "info",
+      "xbps-query -l": "list-installed"
+    },
+    "urpmi": {
+      "urpmi": "install",
+      "urpme": "remove",
+      "urpmi --auto-select": "update",
+      "urpmq -y": "search",
+      "urpmq -i": "info",
+      "urpmi.update -a": "refresh"
+    },
+    "eopkg": {
+      "eopkg install": "install",
+      "eopkg it": "install",
+      "eopkg remove": "remove",
+      "eopkg rm": "remove",
+      "eopkg search": "search",
+      "eopkg update-repo": "refresh",
+      "eopkg upgrade": "update",
+      "eopkg info": "info",
+      "eopkg list-installed": "list-installed"
+    },
+    "ostree": {
+      "rpm-ostree install": "install",
+      "rpm-ostree uninstall": "remove",
+      "rpm-ostree upgrade": "update"
+    },
+    "slackpkg": {
+      "slackpkg install": "install",
+      "slackpkg remove": "remove",
+      "slackpkg search": "search",
+      "slackpkg update": "refresh",
+      "slackpkg info": "info"
+    },
+    "tce": {
+      "tce-load -wi": "install"
+    }
+  },
+  "distros": {
+    "almalinux": {
+      "name": "AlmaLinux",
+      "manager": "dnf",
+      "note": "Check the major release and enabled AlmaLinux repositories before using a Fedora name."
+    },
+    "alpine": {
+      "name": "Alpine Linux",
+      "manager": "apk",
+      "note": "Alpine uses musl and OpenRC. Keep main and community on the same branch."
+    },
+    "antix": {
+      "name": "antiX",
+      "manager": "apt",
+      "note": "Use Debian packages from the configured antiX sources. Check the init system before managing services."
+    },
+    "arch": {
+      "name": "Arch Linux",
+      "manager": "pacman",
+      "note": "Keep the entire rolling system in sync. Never refresh the database alone before installing a package."
+    },
+    "archlabs": {
+      "name": "ArchLabs",
+      "manager": "pacman",
+      "note": "Check the status of the ArchLabs repositories and signing keys before any upgrade."
+    },
+    "arcolinux": {
+      "name": "ArcoLinux",
+      "manager": "pacman",
+      "note": "Check the status of legacy ArcoLinux repositories before installing from Arch."
+    },
+    "artix": {
+      "name": "Artix Linux",
+      "manager": "pacman",
+      "note": "Choose packages for the installed init system. Arch service units may require replacements."
+    },
+    "avlinux": {
+      "name": "AV Linux",
+      "manager": "apt",
+      "note": "Keep the audio kernel and multimedia packages aligned with the installed MX or Debian base."
+    },
+    "backbox": {
+      "name": "BackBox",
+      "manager": "apt",
+      "note": "Check the Ubuntu base release and BackBox sources for the requested package."
+    },
+    "bazzite": {
+      "name": "Bazzite",
+      "manager": "brew",
+      "note": "Use Homebrew for a user CLI and Flatpak for desktop applications. These previews do not modify the host image."
+    },
+    "bodhi": {
+      "name": "Bodhi Linux",
+      "manager": "apt",
+      "note": "Check whether this edition uses an Ubuntu or a Debian base."
+    },
+    "cachyos": {
+      "name": "CachyOS",
+      "manager": "pacman",
+      "note": "Use configured CachyOS repositories and a full upgrade before switching optimized packages."
+    },
+    "centos": {
+      "name": "CentOS Stream",
+      "manager": "dnf",
+      "note": "Stream package versions can differ from RHEL and Fedora. Check enabled repositories."
+    },
+    "clear-linux": {
+      "name": "Clear Linux",
+      "manager": "special",
+      "note": "The project was discontinued. Inspect installed bundles for migration. No supported live package transaction is assumed.",
+      "inspect": "swupd bundle-list"
+    },
+    "deepin": {
+      "name": "Deepin",
+      "manager": "apt",
+      "note": "Check the Deepin release repository. Desktop packages may have Deepin-specific names."
+    },
+    "debian": {
+      "name": "Debian",
+      "manager": "apt",
+      "note": "Select Debian 12 or 13 to check a package against a release snapshot."
+    },
+    "devuan": {
+      "name": "Devuan",
+      "manager": "apt",
+      "note": "Use Devuan repositories and check compatibility with the installed non-systemd init system."
+    },
+    "elementary": {
+      "name": "elementary OS",
+      "manager": "apt",
+      "note": "Check Ubuntu base packages separately from Flatpak applications in AppCenter."
+    },
+    "endeavouros": {
+      "name": "EndeavourOS",
+      "manager": "pacman",
+      "note": "Check EndeavourOS repositories before looking for a community build."
+    },
+    "fedora": {
+      "name": "Fedora",
+      "manager": "dnf",
+      "note": "For Fedora Workstation or Server. Select Silverblue or CoreOS for image-based editions."
+    },
+    "fedora-coreos": {
+      "name": "Fedora CoreOS",
+      "manager": "ostree",
+      "note": "Prefer declarative provisioning and containers. A layered RPM changes the next deployment and usually requires a reboot.",
+      "inspect": "rpm-ostree status"
+    },
+    "silverblue": {
+      "name": "Fedora Silverblue",
+      "manager": "ostree",
+      "note": "Prefer Flatpak or Toolbx for apps. Layering RPMs changes a deployment and usually needs a reboot.",
+      "inspect": "rpm-ostree status"
+    },
+    "flatcar": {
+      "name": "Flatcar Container Linux",
+      "manager": "special",
+      "note": "Use a container or provision a system extension. Inspect the operating system image before choosing an extension.",
+      "inspect": "cat /etc/os-release"
+    },
+    "garuda": {
+      "name": "Garuda Linux",
+      "manager": "pacman",
+      "note": "Review distribution upgrade guidance and snapshots before a full rolling upgrade."
+    },
+    "gentoo": {
+      "name": "Gentoo",
+      "manager": "emerge",
+      "note": "Check package atoms, USE flags and slots. Portage can build packages locally."
+    },
+    "neon": {
+      "name": "KDE neon",
+      "manager": "apt",
+      "note": "Use the Ubuntu base release for package names. Check neon upgrade guidance for Plasma."
+    },
+    "kali": {
+      "name": "Kali Linux",
+      "manager": "apt",
+      "note": "Use Kali repositories. Check package candidates against the installed rolling snapshot."
+    },
+    "kubuntu": {
+      "name": "Kubuntu",
+      "manager": "apt",
+      "note": "Use the Ubuntu base release. KDE applications can also come from Discover."
+    },
+    "linuxlite": {
+      "name": "Linux Lite",
+      "manager": "apt",
+      "note": "Check the Ubuntu release and Lite sources before installing."
+    },
+    "linuxmint": {
+      "name": "Linux Mint",
+      "manager": "apt",
+      "note": "Mint and LMDE have different base releases. Verify Ubuntu or Debian names in the configured repositories."
+    },
+    "lubuntu": {
+      "name": "Lubuntu",
+      "manager": "apt",
+      "note": "Use the Ubuntu release and check the LXQt package selection."
+    },
+    "mageia": {
+      "name": "Mageia",
+      "manager": "urpmi",
+      "note": "Check the configured media and enabled repositories before installing an RPM."
+    },
+    "manjaro": {
+      "name": "Manjaro",
+      "manager": "pacman",
+      "note": "Manjaro has its own branches. Do not mix them with Arch repositories."
+    },
+    "mx": {
+      "name": "MX Linux",
+      "manager": "apt",
+      "note": "Check the MX and Debian sources. Verify whether this session uses SysVinit or systemd."
+    },
+    "nixos": {
+      "name": "NixOS",
+      "manager": "nix",
+      "note": "This is a user profile preview using flakes. Declare system packages in configuration.nix for a reproducible host."
+    },
+    "nobara": {
+      "name": "Nobara",
+      "manager": "dnf",
+      "note": "Use Nobara’s supported updater for a full system upgrade. Package names can differ from Fedora."
+    },
+    "opensuse-leap": {
+      "name": "openSUSE Leap",
+      "manager": "zypper",
+      "note": "Use the enabled Leap repositories. A distribution migration is a separate step."
+    },
+    "tumbleweed": {
+      "name": "openSUSE Tumbleweed",
+      "manager": "zypper",
+      "note": "Use a distribution upgrade to align the system with the rolling snapshot."
+    },
+    "ol": {
+      "name": "Oracle Linux",
+      "manager": "dnf",
+      "note": "Review Oracle Linux release channels, module streams and kernel choices."
+    },
+    "parrot": {
+      "name": "Parrot OS",
+      "manager": "apt",
+      "note": "Use the configured Parrot repositories and the distribution updater for full upgrades."
+    },
+    "pclinuxos": {
+      "name": "PCLinuxOS",
+      "manager": "aptrpm",
+      "note": "APT here manages RPMs. Do not use Debian archives or Debian-specific package names."
+    },
+    "peppermint": {
+      "name": "Peppermint OS",
+      "manager": "apt",
+      "note": "Confirm the Debian or Devuan edition before choosing services."
+    },
+    "pop": {
+      "name": "Pop!_OS",
+      "manager": "apt",
+      "note": "Check the Ubuntu base and System76 repositories before replacing desktop or driver packages."
+    },
+    "postmarketos": {
+      "name": "postmarketOS",
+      "manager": "apk",
+      "note": "Check the postmarketOS branch and device architecture before using Alpine names."
+    },
+    "puppy": {
+      "name": "Puppy Linux",
+      "manager": "special",
+      "note": "Choose the Puppy Package Manager for your build. The compatible upstream distribution depends on the Puppy edition.",
+      "inspect": "cat /etc/DISTRO_SPECS"
+    },
+    "pureos": {
+      "name": "PureOS",
+      "manager": "apt",
+      "note": "Check availability in the free software repositories for your PureOS release."
+    },
+    "qubes": {
+      "name": "Qubes OS",
+      "manager": "special",
+      "note": "Choose the Debian or Fedora template target and work inside that template. Do not install application packages in dom0.",
+      "inspect": "cat /etc/os-release"
+    },
+    "raspbian": {
+      "name": "Raspberry Pi OS",
+      "manager": "apt",
+      "note": "Verify ARM architecture and Raspberry Pi repositories. The x86 index cannot validate this device."
+    },
+    "rhel": {
+      "name": "Red Hat Enterprise Linux (RHEL)",
+      "manager": "dnf",
+      "note": "Check major version, entitlements and module streams. Fedora names are hints only."
+    },
+    "rocky": {
+      "name": "Rocky Linux",
+      "manager": "dnf",
+      "note": "Check matching major version repositories and optional channels."
+    },
+    "slackware": {
+      "name": "Slackware",
+      "manager": "slackpkg",
+      "note": "Set an appropriate mirror first. Review dependencies separately and check each package match."
+    },
+    "slax": {
+      "name": "Slax",
+      "manager": "special",
+      "note": "Choose the Debian or Slackware edition below. Verify persistence before making changes.",
+      "inspect": "cat /etc/os-release"
+    },
+    "solus": {
+      "name": "Solus",
+      "manager": "eopkg",
+      "note": "Use the Solus repository and check that eopkg is available on your edition."
+    },
+    "steamos": {
+      "name": "SteamOS",
+      "manager": "flatpak",
+      "note": "Use Desktop Mode with Flathub configured for supported desktop apps. Host pacman changes may be lost on update.",
+      "inspect": "flatpak remotes"
+    },
+    "sles": {
+      "name": "SUSE Linux Enterprise Server (SLES)",
+      "manager": "zypper",
+      "note": "Verify product registration, service pack and enabled modules."
+    },
+    "tails": {
+      "name": "Tails",
+      "manager": "apt",
+      "note": "Use Additional Software with Persistent Storage if appropriate. Installing packages may affect privacy or disappear on restart."
+    },
+    "talos": {
+      "name": "Talos Linux",
+      "manager": "special",
+      "note": "Talos has no interactive package shell. Inspect the cluster from a configured administrator workstation and provision extensions with a compatible image.",
+      "inspect": "talosctl version"
+    },
+    "tinycore": {
+      "name": "Tiny Core Linux",
+      "manager": "tce",
+      "note": "Check extension names for your architecture. The install operation also adds an OnBoot entry."
+    },
+    "trisquel": {
+      "name": "Trisquel",
+      "manager": "apt",
+      "note": "Check the free software archive. Proprietary packages may be absent."
+    },
+    "ubuntu": {
+      "name": "Ubuntu",
+      "manager": "apt",
+      "note": "Select an Ubuntu release to check names. Some desktop packages transition to Snap."
+    },
+    "ubuntu-budgie": {
+      "name": "Ubuntu Budgie",
+      "manager": "apt",
+      "note": "Use the Ubuntu release and check the Budgie desktop packages."
+    },
+    "ubuntu-mate": {
+      "name": "Ubuntu MATE",
+      "manager": "apt",
+      "note": "Use the Ubuntu base and check MATE package availability."
+    },
+    "ubuntu-studio": {
+      "name": "Ubuntu Studio",
+      "manager": "apt",
+      "note": "Check the Ubuntu Studio release before changing the audio or low-latency stack."
+    },
+    "vanilla": {
+      "name": "Vanilla OS",
+      "manager": "flatpak",
+      "note": "Use Flatpak for desktop apps. For CLI tools select the actual VSO or Apx subsystem distribution instead of changing the host.",
+      "inspect": "flatpak remotes"
+    },
+    "void": {
+      "name": "Void Linux",
+      "manager": "xbps",
+      "note": "Check the libc variant and architecture before installing. A full upgrade may require a second pass after updating XBPS."
+    },
+    "whonix": {
+      "name": "Whonix",
+      "manager": "apt",
+      "note": "Check whether this is the Workstation or Gateway. Review privacy implications before adding packages."
+    },
+    "xubuntu": {
+      "name": "Xubuntu",
+      "manager": "apt",
+      "note": "Use the Ubuntu base and check Xfce-specific package availability."
+    },
+    "zorin": {
+      "name": "Zorin OS",
+      "manager": "apt",
+      "note": "Check the installed Ubuntu base. Software may also offer Flatpak and Snap versions."
+    },
+    "qubes-debian": {
+      "name": "Qubes OS · Debian template",
+      "manager": "apt",
+      "note": "Run in the Debian template only. Never use this application preview in dom0."
+    },
+    "qubes-fedora": {
+      "name": "Qubes OS · Fedora template",
+      "manager": "dnf",
+      "note": "Run in the Fedora template only. Never use this application preview in dom0."
+    },
+    "slax-debian": {
+      "name": "Slax · Debian edition",
+      "manager": "apt",
+      "note": "Confirm the edition and persistent storage first."
+    },
+    "slax-slackware": {
+      "name": "Slax · Slackware edition",
+      "manager": "slackpkg",
+      "note": "Check the mirror and persistent storage for this Slax edition."
+    },
+    "rhel-9": {
+      "name": "RHEL 9",
+      "manager": "dnf",
+      "note": "Check major version, entitlements and module streams. Fedora names are hints only."
+    }
+  },
+  "limits": {
+    "nobara": [
+      "update",
+      "full"
+    ],
+    "parrot": [
+      "update",
+      "full"
+    ],
+    "neon": [
+      "full"
+    ],
+    "tails": [
+      "full",
+      "update"
+    ],
+    "fedora-coreos": [
+      "update"
+    ],
+    "slax-slackware": [
+      "update"
+    ]
+  },
+  "bundleNote": "This component is bundled in a larger package. Removing or reinstalling it would affect the whole package.",
+  "matched": "Name match only. Check enabled repositories and the package description before installing.",
+  "groupDNF": "@development-tools",
+  "verifiedAliases": {
+    "opensuse-tumbleweed": "tumbleweed"
+  },
+  "aliasPackages": {
+    "dnf": {
+      "postgres-client": "postgresql"
+    },
+    "zypper": {
+      "postgres-client": "postgresql"
+    }
+  },
+  "cleanupPaths": {
+    "/var/lib/apt/lists/*": "apt",
+    "/var/cache/apt/archives/*": "apt",
+    "/var/cache/dnf/*": "dnf",
+    "/var/cache/libdnf5/*": "dnf",
+    "/var/cache/apk/*": "apk",
+    "/var/cache/pacman/pkg/*": "pacman",
+    "/var/cache/zypp/packages/*": "zypper"
+  },
+  "refreshIncluded": [
+    "apt",
+    "dnf",
+    "pacman",
+    "apk",
+    "zypper",
+    "xbps"
+  ],
+  "refuseFlags": {
+    "apt": {
+      "-s": "Simulation cannot be replaced with an installation.",
+      "--dry-run": "A dry run cannot be replaced with an installation.",
+      "-f": "Repairing broken dependencies depends on the local APT state.",
+      "--fix-broken": "Dependency repair depends on the local APT state.",
+      "--only-upgrade": "Check that the package is already installed on the destination first. A normal install could add it. Review the distribution's full upgrade procedure.",
+      "-t": "Target release selection (-t) has no portable equivalent.",
+      "--target-release": "Target release selection (-t) has no portable equivalent.",
+      "-o": "APT configuration overrides can change transaction behavior and have no portable equivalent.",
+      "--option": "APT configuration overrides can change transaction behavior and have no portable equivalent.",
+      "--install-suggests": "Suggested packages are not modelled."
+    }
+  },
+  "gaps": {
+    "pacman": {
+      "mysql-server": "Arch does not ship an equivalent Oracle MySQL server here. MariaDB is a different server.",
+      "redis": "Valkey is a separate project. No Redis server package was verified in the Arch snapshot.",
+      "locales": "Arch uses glibc and locale-gen. Installing glibc alone does not generate the selected locales.",
+      "software-properties-common": "This helper manages APT repositories. Use the native repository tools instead.",
+      "apt-transport-https": "This is an APT transport helper. HTTPS support belongs to the native package manager."
+    },
+    "dnf": {
+      "openjdk-17-jdk": "The Fedora 44 base index lacks a verified JDK 17 development package. Changing Java versions is unsafe.",
+      "openjdk-21-jdk": "The Fedora 44 base index lacks a verified JDK 21 development package. Changing Java versions is unsafe.",
+      "redis": "No Redis server was verified in the Fedora 44 base index. Valkey is a separate project.",
+      "locales": "Fedora uses glibc language packs. Choose the required language instead of installing every locale.",
+      "software-properties-common": "This helper manages APT repositories. Use the native repository tools instead.",
+      "apt-transport-https": "This is an APT transport helper. HTTPS support belongs to the native package manager."
+    }
+  },
+  "installSets": {
+    "dnf": {
+      "fonts-liberation": [
+        "liberation-sans-fonts",
+        "liberation-serif-fonts",
+        "liberation-mono-fonts"
+      ]
+    },
+    "pacman": {
+      "libboost-program-options-dev": [
+        "boost",
+        "boost-libs"
+      ],
+      "git-gui": [
+        "git",
+        "tk"
+      ]
+    }
+  },
+  "severity": {
+    "warn": [
+      "remove",
+      "remove-nosave",
+      "remove-deps",
+      "purge",
+      "reinstall",
+      "autoremove",
+      "full",
+      "update",
+      "upgrade-install",
+      "clean-cache",
+      "group-install",
+      "default-jdk",
+      "openssh-server",
+      "ffmpeg",
+      "vscode",
+      "docker",
+      "build-essential",
+      "steam",
+      "partial-clean",
+      "recursive-remove",
+      "index-clean",
+      "index-pacman",
+      "index-apk",
+      "index-other",
+      "index-apt",
+      "index-dnf",
+      "index-zypper",
+      "pacman-cache",
+      "offline-remove",
+      "go-scope",
+      "atomic-scope",
+      "group-remove",
+      "dnf-weak-deps"
+    ],
+    "info": [
+      "refresh",
+      "local-info",
+      "list-files",
+      "explicit",
+      "local-search",
+      "fonts-liberation"
+    ],
+    "routine": [
+      "info",
+      "list-installed"
+    ]
+  },
+  "homonyms": [
+    "docker",
+    "obs",
+    "code"
+  ],
+  "sourceNotes": {
+    "xbps-install -S": "-S syncs repository metadata on Void. The target install uses its own refresh policy.",
+    "pacman -Syyu": "-Syyu forces a database download. The target performs its normal upgrade refresh."
+  },
+  "aur": {
+    "git-ftp": "git-ftp",
+    "heroku": "heroku-cli",
+    "mysql-client": "mysql-clients",
+    "mysql-server": "mysql",
+    "php-pear": "php-pear",
+    "pamtester": "pamtester",
+    "bacula-fd": "bacula-client",
+    "mysqltuner": "mysqltuner",
+    "telegraf": "telegraf",
+    "snapd": "snapd",
+    "ldapscripts": "ldapscripts",
+    "realmd": "realmd",
+    "smbldap-tools": "smbldap-tools",
+    "networkd-dispatcher": "networkd-dispatcher",
+    "adcli": "adcli",
+    "libapache2-mod-wsgi-py3": "mod_wsgi",
+    "tmux-plugin-manager": "tmux-plugin-manager",
+    "byobu": "byobu",
+    "docker-ce-rootless-extras": "docker-rootless-extras",
+    "docker-model-plugin": "docker-model-plugin",
+    "libicu70": "icu70",
+    "libicu74": "icu74",
+    "microsoft-edge-stable": "microsoft-edge-stable-bin",
+    "mssql-tools": "mssql-tools",
+    "libmysqlclient-dev": "libmysqlclient",
+    "libssl1.1": "openssl-1.1",
+    "schema2ldif": "schema2ldif",
+    "code": "visual-studio-code-bin",
+    "code-insiders": "visual-studio-code-insiders-bin",
+    "mongodb-database-tools": "mongodb-tools-bin",
+    "usb-creator-gtk": "usb-creator",
+    "bacula": "bacula-console bacula-fd bacula-dir-postgresql bacula-sd",
+    "liblog4j2-java": "log4j",
+    "libslf4j-java": "slf4j",
+    "drbd-utils": "drbd-utils-git",
+    "nagios4": "nagios",
+    "nagios-nrpe-plugin": "nagios-nrpe-plugin",
+    "libhugetlbfs-bin": "libhugetlbfs",
+    "cpu-checker": "cpu-checker-bzr",
+    "docker-sbx": "docker-sbx-bin",
+    "msodbcsql17": "msodbcsql17"
+  },
+  "archHttps": "Verify the repository URL. Pacman already supports HTTPS via libcurl, so the transitional apt-transport-https package was omitted. This does not configure a repository.",
+  "providerNotes": {
+    "nuget": "Arch supplies the Mono-based NuGet CLI. Check the required client version and package feeds.",
+    "ovs-dpdk": "Arch bundles DPDK support in ovs-vswitchd. The service and DPDK still need configuration. Ubuntu's update-alternatives step does not apply.",
+    "qemu-hwe": "Arch supplies qemu-img, qemu-io, qemu-nbd and qemu-storage-daemon on a rolling release. Ubuntu's HWE lifecycle and optional block drivers are not preserved.",
+    "exact": "",
+    "vendor": "Arch packages the Google Cloud CLI separately. Check authentication and optional components.",
+    "bundled": "The destination includes the requested component in a larger package.",
+    "service": "Check service units, configuration and startup policy. Installation does not migrate service settings.",
+    "auth": "Review NSS, PAM and directory configuration before changing authentication. Installation alone does not enable these modules.",
+    "plugin": "Check plugin dependencies and enable the required modules in the destination configuration.",
+    "speech": "Arch includes eSpeak NG support. Test the braille display and selected voice before switching.",
+    "codecs": "GStreamer plugins and codecs vary with build options.",
+    "java": "This selects the rolling headless JRE. Verify the required Java major version.",
+    "gui": "Arch does not split out the headless build. Check graphical dependencies.",
+    "ruby": "Ruby tools and documentation are split differently. Check the Ruby version and required gems.",
+    "munin": "Arch bundles plugins with the node. Check each required plugin before deploying.",
+    "profiles": "Arch ships its own AppArmor policy set. Review profile names and enforcement locally.",
+    "initramfs": "Check the dracut configuration and recovery method before rebuilding any boot image.",
+    "kvm": "Check hardware virtualization, kernel support and access to /dev/kvm.",
+    "qemu": "The full QEMU suite includes additional emulators and tools.",
+    "split": "Several packages provide this functionality. Review all components.",
+    "kernel": "WireGuard requires kernel support as well as the userspace tools.",
+    "compose": "Arch provides the CLI plugin through its distribution packages. Check Docker compatibility and plugin versions.",
+    "yarn": "Assumes the JavaScript package manager. Check your project’s required Yarn major version.",
+    "engine": "Arch packages Docker separately from Docker CE. The CLI and daemon ship together. Check versions, conflicts and service settings.",
+    "ping": "iputils provides ping. GNU inetutils options can differ.",
+    "multilib": "Enable the Arch multilib repository and check the target ABI.",
+    "mingw": "Check compiler languages, target architectures, threading and runtime variants before cross-compiling.",
+    "collection": "Ubuntu bundles community.general in the full Ansible package. Verify the collection version.",
+    "kerberos": "Arch combines workstation, development and server components. Ubuntu splits them. Review server configuration and realm prompts.",
+    "noble": "Names verified for Ubuntu 24.04 amd64. Check the required ABI before using the libraries.",
+    "microsoft": "Requires Microsoft’s Ubuntu 24.04 package repository. Confirm the publisher and configured signing key first.",
+    "docker": "Requires Docker’s official Ubuntu 24.04 repository. Review existing container runtime conflicts and the repository signing key first.",
+    "shell": "Verify GNOME Shell extension compatibility and enable the extension separately.",
+    "musl": "Installing musl development files does not change Ubuntu’s default glibc toolchain.",
+    "headers": "These are userspace Linux API headers. Kernel module builds need matching kernel headers.",
+    "firewall": "Check the nftables or legacy backend before applying any firewall rules.",
+    "man": "Ubuntu uses man-db for the reader. mandoc supplies separate formatting tools.",
+    "efi": "Void's EFI extension also depends on base GRUB. Review BIOS and EFI module packages, Secure Boot and firmware. No bootloader is written by this preview.",
+    "zfs": "Review kernel headers, DKMS compatibility and Secure Boot signing before proceeding. Do not import pools automatically.",
+    "bios": "Void x86-64 GRUB contains BIOS modules. Tools and modules only. Check firmware before installing or changing boot settings.",
+    "debug": "Requires the Arch core-debug repository and the exact glibc build matching the running system.",
+    "nvidia": "Arch includes the base runtime in the full toolkit. Verify driver and runtime compatibility.",
+    "abi": "The snapshot supplies this shared library major version. Verify the matching ABI before upgrading.",
+    "archtools": "Ubuntu ships Arch bootstrap tools. They manage an Arch root, not Ubuntu packages. Review the target mount and pacman configuration.",
+    "rpmtools": "Ubuntu Universe provides DNF 4 and its plugins for RPM repositories. DNF 5 behavior and plugin versions can differ. Use APT to manage Ubuntu itself.",
+    "xdebug": "Enable Arch extra-debug and match the installed xorg-server build exactly. These symbols cannot debug an Ubuntu binary."
+  },
+  "aurOnly": "No verified native mapping. Community recipe for manual review",
+  "aurNote": "Community alternative only. Review each AUR PKGBUILD, publisher, dependencies and software version before using paru. No packages were installed.",
+  "installHints": {
+    "apt-transport-https": "APT transport and PPA helpers do not configure Arch. Check the publisher for a signed Arch repository and review the other packages individually.",
+    "software-properties-common": "APT transport and PPA helpers do not configure Arch. Check the publisher for a signed Arch repository and review the other packages individually.",
+    "python-software-properties": "APT transport and PPA helpers do not configure Arch. Check the publisher for a signed Arch repository and review the other packages individually.",
+    "archinstall": "Use the Arch installation ISO for archinstall. Ubuntu's arch-install-scripts has bootstrap tools but no guided installer.",
+    "nvidia-fabricmanager-535": "The requested 535 server branch must match the driver. Do not substitute current graphics utilities.",
+    "libnvidia-nscq-535": "The requested 535 server branch must match the driver. Do not substitute current graphics utilities.",
+    "nvidia-utils-535-server": "Ubuntu Jammy updates redirect this package to nvidia-utils-580-server. Identify the actual loaded driver and use matching server utilities. Arch desktop utilities are not a verified replacement.",
+    "unattended-upgrades": "APT automatic upgrade policies do not transfer. Review Arch release news and schedule attended full system upgrades.",
+    "oci-image-tool": "Use the upstream opencontainers/image-tools build instructions. Verify the tool version and the required OCI validation subcommand before building.",
+    "mysql-shell": "Check the MySQL server version and obtain the matching mysqlsh release from Oracle. The community recipe is flagged outdated.",
+    "percona-xtrabackup": "Arch xtrabackup was built for MySQL 9.7 in the tested snapshot. Ubuntu 24.04 provides the 8.0 series. Identify the server series and select a compatible build before attempting a backup.",
+    "ubuntu-dbgsym-keyring": "Use this keyring only for Ubuntu debug archives. For Arch binaries use matching Arch debug repositories and the Arch keyring.",
+    "debian-goodies": "Identify the specific utility you use. For example, use pacman -Qo PATH to query file ownership on Arch.",
+    "tomcat9": "The complete Tomcat 9 and Java logging library set was not verified.",
+    "cd-boot-images-amd64": "Use Ubuntu build tooling for an Ubuntu image. Use archiso only when creating an Arch image.",
+    "openvswitch-switch-dpdk": "The AUR DPDK build was marked outdated. Confirm DPDK support before choosing a replacement.",
+    "doca-ofed-generic": "Check NVIDIA OFED support for the exact adapter, kernel and driver release.",
+    "nagios-nrpe-server": "Check the NRPE daemon release and remote execution policy. The community nrpe recipe is flagged outdated. The monitoring plugin alone is insufficient.",
+    "nagios3": "The available Nagios 4 build cannot preserve a Nagios 3 version requirement.",
+    "ssl-cert": "Review the service's certificate and key paths. Provision a certificate for that service explicitly. Installing OpenSSL alone does not recreate Debian certificate setup.",
+    "kdump-tools": "Ubuntu crash dump setup requires kernel and initramfs configuration. The AUR package named kdump is a Kerberos tool.",
+    "aptitude": "An APT front end cannot operate on the Arch package database.",
+    "uvtool": "Choose the guest image, storage pool and network first. Use libvirt and virt-install on Arch only after reviewing that configuration.",
+    "uvtool-libvirt": "Choose the guest image, storage pool and network first. Use libvirt and virt-install on Arch only after reviewing that configuration.",
+    "ubuntu-helper-virt-hwe": "The Ubuntu HWE release policy has no direct equivalent on Arch. Check the QEMU version and the required block drivers.",
+    "qemu-utils-hwe": "Check the required Ubuntu HWE release. For disk image conversion only, look for qemu-img in the target repository.",
+    "rails": "Use the project's Ruby toolchain and Gemfile.lock. Run bundle install in the reviewed project or gem install rails for a new project. The Arch community Rails build was flagged outdated.",
+    "ubuntu-pro-client": "Keep Ubuntu Pro workloads on a supported Ubuntu release. Review the support contract before migration.",
+    "tasksel": "List the packages selected by the Debian task and translate the names individually. Arch groups have different membership.",
+    "puppetmaster": "Follow the Puppet Server migration guide for the current agent and server versions. Back up certificates and configuration first.",
+    "yq": "Alpine's yq package alias selects the Go tool. Ubuntu yq wraps jq. With a compatible Go toolchain, review go install github.com/mikefarah/yq/v4@v4.54.1 and add the Go bin directory to PATH.",
+    "docker-offload-plugin": "Confirm Docker Offload entitlement and the supported Docker Desktop setup. Installing the CLI alone cannot provide offload support.",
+    "docker-secrets-engine": "Use a supported Docker Secrets Engine distribution. The unofficial Arch shim has a different backend and must not silently replace a secrets service.",
+    "docker-secrets-engine-plugins": "Use a supported Docker Secrets Engine distribution. The unofficial Arch shim has a different backend and must not silently replace a secrets service.",
+    "build-essentials": "The Debian metapackage is build-essential. If that was intended, enter apt install build-essential to preview Arch base-devel.",
+    "aws-cli": "For a Docker build, use the official AWS CLI v2 Linux installer for the target architecture and verify the signature. On a Snap-enabled host, AWS documents snap install aws-cli --classic. Classic confinement grants broad access.",
+    "dhi-enterprise-conf": "Use the organization's Docker Hardened Images provisioning process. Confirm entitlement and the target base image before adding a repository.",
+    "openssl-fips": "Select a supported FIPS-enabled Ubuntu release and provision the validated module. Installing ordinary OpenSSL cannot preserve compliance.",
+    "docker-scan-plugin": "Check your workflow against Docker Scout. For vulnerability reporting, review docker scout cves IMAGE and its data-sharing settings before use.",
+    "yum-utils": "Identify the exact Yum utility before migrating. Ubuntu has dnf-plugins-core and thin-provisioning-tools, but their combined command set differs. Check the storage layout first.",
+    "device-mapper-persistent-data": "Identify the exact Yum utility before migrating. Ubuntu has dnf-plugins-core and thin-provisioning-tools, but their combined command set differs. Check the storage layout first.",
+    "redhat-lsb-core": "Identify the required LSB interfaces first. Ubuntu lsb-release can report the release but cannot supply the entire runtime.",
+    "gcompat": "Ubuntu uses glibc. Omit the Alpine compatibility shim only after checking that the application targets glibc and that the required loader and libraries exist.",
+    "vmdfmt": "Void builds vmdfmt 0.1.0 from Go sources. After installing bash, git and a compatible Go toolchain, review go install github.com/bobertlo/vmd/cmd/vmdfmt@v0.1.0 and check PATH.",
+    "mdbook-legacy": "Void pins mdBook 0.4.35 and linkcheck 0.7.7. In an isolated Rust toolchain, review cargo install mdbook --version =0.4.35 --locked and cargo install mdbook-linkcheck --version =0.7.7 --locked. Void names the first binary mdbook-legacy. Adjust the caller and verify OpenSSL build dependencies.",
+    "mdbook-linkcheck": "Void pins mdBook 0.4.35 and linkcheck 0.7.7. In an isolated Rust toolchain, review cargo install mdbook --version =0.4.35 --locked and cargo install mdbook-linkcheck --version =0.7.7 --locked. Void names the first binary mdbook-legacy. Adjust the caller and verify OpenSSL build dependencies.",
+    "mono-complete": "Check the project's Mono and NuGet versions before selecting a runtime and package client.",
+    "nuget": "Check the project's Mono and NuGet versions before selecting a runtime and package client."
+  },
+  "flagHints": {
+    "--snapshot": "Keep this dated transaction on the matching Ubuntu snapshot. An Arch rolling repository cannot reproduce its package versions.",
+    "--force-yes": "Bypassing package trust checks is unsafe. Review the source and remove the flag manually.",
+    "--update": "Review a separate refresh and install. On Arch this also requires approving a full system upgrade. Preview apt update && apt install PACKAGE separately to see that wider operation."
+  },
+  "aurCautions": {
+    "mysql-client": "Arch percona-server-clients also ships mysql, mysqldump and mysqladmin. It is a different distribution. Check client options, authentication and the server version before switching. Review the split client build and MariaDB conflicts in AUR-BUILDS.md.",
+    "libmysqlclient-dev": "Arch mariadb-libs provides mysql.h and mysql_config through MariaDB Connector/C. It is not Oracle libmysqlclient. Check the required API and ABI before switching. Review the split build and MariaDB conflicts in AUR-BUILDS.md.",
+    "bacula": "Assumes a PostgreSQL catalog. Review the database backend and migration steps before changing a backup server. Arch builds on OpenSSL 4 need the reviewed OpenSSL 3 compatibility recipe. See AUR-BUILDS.md.",
+    "drbd-utils": "This is a development checkout. Check the DRBD kernel module and utility versions.",
+    "cpu-checker": "The Bazaar shortcut failed during testing. Review the upstream revision 41 checkout in AUR-BUILDS.md. A script check cannot establish hardware support.",
+    "liblog4j2-java": "Check Java major versions, SLF4J bindings and application classpaths.",
+    "docker-sbx": "Review the binary publisher and host virtualization requirements.",
+    "msodbcsql17": "Keep Driver 17 for the application. When SQL tools are requested too, the preview adds Driver 18 for those tools. Review licenses, TLS defaults and registrations before proceeding.",
+    "bacula-fd": "The stock Bacula client failed on OpenSSL 4. Review the OpenSSL 3 compatibility recipe in AUR-BUILDS.md.",
+    "nagios-nrpe-plugin": "Stock NRPE 4.0.3 failed on OpenSSL 4. The tested patch builds only the monitoring plugin and requires the Nagios system account.",
+    "mysql-server": "The MySQL server requires a separate full build. Check database and client compatibility before changing an installation."
+  },
+  "reviewed": {
+    "pacman": {
+      "purge": "pacman -Rn",
+      "recursive-remove": "pacman -Rns"
+    },
+    "apt": {
+      "remove-nosave": "apt-get purge",
+      "remove-deps": "apt-get remove --auto-remove",
+      "recursive-remove": "apt-get purge --auto-remove"
+    },
+    "zypper": {
+      "remove-deps": "zypper remove --clean-deps"
+    }
+  },
+  "groupForms": {
+    "group install": "groupinstall",
+    "group remove": "groupremove",
+    "group list": "grouplist"
+  },
+  "vendors": {
+    "gitlab-runner": "https://docs.gitlab.com/runner/install/linux-repository/",
+    "nvidia-docker2": "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html",
+    "mongodb-org": "https://www.mongodb.com/docs/manual/installation/",
+    "cuda": "https://developer.nvidia.com/cuda-downloads",
+    "google-chrome-stable": "https://www.google.com/chrome/",
+    "visual-studio-code": "https://code.visualstudio.com/docs/setup/linux",
+    "spotify-client": "https://www.spotify.com/download/linux/"
+  },
+  "diagnostics": {
+    "gcc-aarch64-linux-gnu": "Fedora’s cross compiler targets kernel builds. It is not a verified replacement for a userspace toolchain.",
+    "gcc-arm-linux-gnueabihf": "A generic ARM compiler does not guarantee the requested hard-float ABI or userspace libraries.",
+    "virtualbox-dkms": "This DKMS integration depends on the distribution and kernel. Check the matching host modules.",
+    "msttcorefonts": "Legacy Microsoft font installer. Check licensing and distribution-specific installation steps.",
+    "ttf-mscorefonts-installer": "Microsoft font installer with separate licensing. Check the distribution’s font documentation.",
+    "chrome-browser": "Ambiguous browser name. Check the Google Chrome publisher or the Chromium package.",
+    "autotools-dev": "Debian packaging helpers have no single portable counterpart.",
+    "x11-apps": "This Debian X11 collection is split into separate programs. Choose the utilities individually.",
+    "python-software-properties": "Obsolete APT repository helper. Check your release documentation.",
+    "python-minimal": "Obsolete Python 2 package. Check interpreter compatibility before migrating.",
+    "python-pyudev": "Legacy Python bindings. Confirm the required Python version.",
+    "linux-headers-generic": "Ubuntu kernel headers depend on the installed kernel version.",
+    "mysql-client": "Check the MySQL implementation first. MariaDB clients may differ.",
+    "su-exec": "No equivalent privilege helper was verified for this destination.",
+    "gitlab-runner-helper-images": "GitLab Runner helper images must match the vendor’s runner release.",
+    "python-pip": "Legacy Python 2 package. Check interpreter compatibility before switching to python3-pip.",
+    "libdvd-pkg": "Debian installer helper. Check your local media support and distribution guidance.",
+    "unity-greeter": "This display manager component depends on the Ubuntu Unity session.",
+    "bcmwl-kernel-source": "Ubuntu Broadcom kernel module. Match the chipset and kernel first.",
+    "insserv": "Legacy SysV service setup is specific to the init system.",
+    "tex-common": "Debian TeX packaging infrastructure has no direct equivalent.",
+    "software-properties-common": "This helper manages APT repositories and cannot configure another package manager."
+  },
+  "catalogMessages": {
+    "third_party": "`{name}` is a vendor package. Check the publisher's install page for your distribution.",
+    "not_in_catalog": "is not in this tool's catalog. It may still exist in {manager}. Search it there.",
+    "obsolete": "Legacy or version-specific package. Check support for the requested release before migrating."
+  },
+  "installAliases": {
+    "apt": {
+      "python": [
+        "python",
+        "This selects Python 3. It cannot run Python 2 code unchanged."
+      ],
+      "svn": [
+        "subversion",
+        "The svn client is part of Subversion."
+      ],
+      "netstat": [
+        "net-tools",
+        "netstat is part of net-tools."
+      ],
+      "aclocal": [
+        "automake",
+        "aclocal is part of Automake."
+      ],
+      "blas": [
+        "libblas3",
+        "Check the BLAS ABI and implementation."
+      ],
+      "libblas": [
+        "libblas3",
+        "Check the BLAS ABI."
+      ],
+      "liblapack": [
+        "liblapack3",
+        "Check the LAPACK ABI."
+      ],
+      "redis": [
+        "redis",
+        "Interpreting redis as the Redis server."
+      ],
+      "tomcat7": [
+        "tomcat10",
+        "Tomcat 10 requires application migration from Tomcat 7. Check Jakarta namespaces."
+      ],
+      "git-core": [
+        "git",
+        "git-core is a legacy name for Git."
+      ],
+      "python-is-python3": [
+        "python",
+        "Check that the python executable uses Python 3 on this target."
+      ]
+    }
+  },
+  "scopeChecks": {
+    "apt": {
+      "go": "go-scope"
+    },
+    "pacman": {
+      "libatomic1": "atomic-scope"
+    }
+  },
+  "groupNames": [
+    "development tools",
+    "development-tools",
+    "@development-tools",
+    "@development tools"
+  ]
+}
