@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.svg" width="124" alt="Two packages linked by a bridge"></p>
 <h1 align="center">DistroBridge</h1>
-<p align="center">Translate Linux package commands between APT, DNF, Pacman, Zypper and APK. Offline. Preview only.</p>
+<p align="center">Translate package commands, compare Linux distributions and take your app list with you.</p>
 
 <p align="center">
   <a href="https://github.com/AYM404/DistroBridge/actions/workflows/distrobridge-tests.yml"><img src="https://github.com/AYM404/DistroBridge/actions/workflows/distrobridge-tests.yml/badge.svg" alt="Tests"></a>
@@ -10,7 +10,7 @@
 </p>
 <p align="center"><a href="https://aym404.github.io/DistroBridge/">Live demo</a> · <a href="https://github.com/AYM404/DistroBridge/releases/latest/download/DistroBridge.zip">Download ZIP</a> · <a href="docs/USAGE.md">Docs</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
-![Translating an Ubuntu install command for Arch and comparing the five package managers](assets/demo.gif)
+![Dark mode demo showing an APT install command translated for Arch, Fedora and Alpine, followed by a side-by-side comparison of all five package managers](assets/demo.gif)
 
 ## Why DistroBridge?
 
