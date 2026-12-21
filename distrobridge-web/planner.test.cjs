@@ -1,6 +1,28 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { plan, suggest, scriptFor, data } = require('./engine.cjs')
+test('inventory accepts only validated records and local portable matches', () => {
+  const { parseInventory, inventoryProfiles } = require('./engine.cjs')
+  assert.equal(typeof parseInventory, 'function')
+  const system = {id:'ubuntu',name:'Ubuntu',version:null,family:'debian',manager:'apt',
+    flavor:null,variant_id:null,architecture:null,kernel:null,desktop:null,container:null,wsl:null}
+  const record = {source:'apt',name:'git',version:'2.1',architecture:null,portable:'git',
+    recognized:true,reason:'manual',category:'Development'}
+  const doc = {kind:'distrobridge.inventory',version:1,system,sources:['apt'],warnings:[],packages:[record]}
+  const raw = JSON.stringify(doc)
+  assert.equal(parseInventory(raw).packages[0].portable, 'git')
+  assert.throws(() => parseInventory(raw.replace('"name":"git"', '"name":"foo","name":"git"')))
+  for(const change of [{name:'<img onerror=alert(1)>'},{portable:'steam'},{source:'constructor'},
+    {reason:'run'},{source:'snap'},{name:'constructor'},{script:'bad'}])
+    assert.throws(()=>parseInventory(JSON.stringify({...doc, packages:[{...record,...change}]})))
+  for(const change of [{system:{...system,name:'<script>'}}, {version:2}, {apps:[]}, {warnings:['<svg>']}])
+    assert.throws(()=>parseInventory(JSON.stringify({...doc,...change})))
+  assert.throws(()=>parseInventory(' '.repeat(16777217)))
+  const parts=inventoryProfiles(Object.keys(data.catalog).slice(0,513))
+  assert.deepEqual(Array.from(parts,s=>JSON.parse(s).apps.length),[480,33])
+  assert(parts.every(s=>Buffer.byteLength(s)<=65536))
+  assert.throws(()=>inventoryProfiles(['unknown-not-in-catalog']))
+})
 test('bad suggestions', () => {
   for (const name of ['pip', 'libpq-dev', 'python3-venv'])
     assert.equal(suggest(name, data.reverse.apt), '')

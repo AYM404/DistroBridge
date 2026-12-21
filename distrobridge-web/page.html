@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f5f5f3">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__SCRIPT_HASH__'; connect-src 'none'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>DistroBridge · Linux package translator</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10'/%3E%3Cpath d='M5 25V12m26 13V12M4 20h28M4 20Q18 0 32 20' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -16,7 +16,7 @@ __CSS__
 <body>
 <header><div class="bar">
 <div class="brand"><svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 26V10M26 26V10M5 19Q18 1 31 19M5 21H31M18 13V20" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg>DistroBridge</div>
-<nav aria-label="Workspace"><i id="indicator"></i><button data-view="translator">Translate</button><button data-view="catalog">Catalog</button><button data-view="presets">Presets</button><button data-view="guide">Guide</button></nav>
+<nav aria-label="Workspace"><i id="indicator"></i><button data-view="translator">Translate</button><button data-view="catalog">Catalog</button><button data-view="presets">Presets</button><button data-view="guide">Guide</button><button data-view="inventory">Inventory</button></nav>
 <div class="tools"><button id="history" aria-label="Command history" title="Command history" data-icon="history"></button><button id="theme" aria-label="Switch theme" title="Switch theme" data-icon="moon"></button><button id="basket"><span data-icon="box"></span>My list <b id="qty">0</b></button></div>
 </div></header>
 <main>
@@ -54,6 +54,38 @@ __CSS__
 <div class="title"><button id="prev">Previous</button><span id="pagination"></span><button id="next">Next</button></div></div></section>
 <section id="presets" hidden><div class="line controls"><label for="presetTarget">Preview installation on</label><select id="presetTarget" class="destination"></select></div><div id="kits"></div></section>
 <section id="guide" hidden><div class="controls line"><input id="searchGuide" type="search" placeholder="Find a command or task" aria-label="Search guide"><select class="destination" aria-label="Guide target"></select><select id="category" aria-label="Guide topic"></select></div><div class="panel"><div class="title"><h2 id="guideTitle"></h2><button id="guideChoose">Choose</button><button id="compareGuide">Compare all</button></div><p id="guidance"></p><div id="inspect"></div><div id="topicLinks" role="navigation" aria-label="Guide contents"></div><div id="lessons"></div></div></section>
+<section id="inventory" hidden>
+  <div class="panel inventoryStart">
+    <div>
+      <h2>1. Scan on Linux</h2>
+      <p>The browser can’t inspect your installed apps. Run this in a Linux terminal with the DistroBridge CLI installed.</p>
+      <div class="inventoryCommand"><code id="scanExample">distrobridge scan --export inventory.json</code><button id="copyScan" aria-label="Copy scan command" data-icon="copy"></button></div>
+      <details><summary>Using the extracted ZIP?</summary><code>python3 dist/distrobridge.pyz scan --export inventory.json</code></details>
+    </div>
+    <div>
+      <h2>2. Open the inventory</h2>
+      <p>Choose the JSON file to review packages and build a portable profile. Your inventory stays in this tab.</p>
+      <input id="inventoryFile" type="file" accept=".json,application/json" hidden>
+      <div class="operations"><button class="primary" id="inventoryOpen">Open inventory</button><button id="inventoryClear" hidden>Clear inventory</button></div>
+      <small>Inventory JSON · up to 16 MiB</small>
+    </div>
+  </div>
+  <p role="status" id="inventoryMessage"></p>
+  <div id="inventoryResults" hidden class="panel">
+    <h2 id="inventorySystem"></h2>
+    <details><summary>System details and scan warnings</summary><dl id="inventoryFacts"></dl><ul id="inventoryWarnings"></ul></details>
+    <div class="inventoryFilters">
+      <input id="inventorySearch" type="search" aria-label="Search inventory" placeholder="Search packages or categories">
+      <select id="inventorySource" aria-label="Installation source"></select>
+      <select id="inventoryMatch" aria-label="Catalog recognition"><option value="all">All packages</option><option value="recognized">Recognized</option><option value="unmapped">Unmapped</option></select>
+    </div>
+    <div class="operations"><button id="inventorySelect">Select matching apps</button><button id="inventoryNone">Deselect all</button><button id="inventoryExport" class="primary" disabled>Export profile</button></div>
+    <div id="inventoryParts" class="operations"></div>
+    <p id="inventoryCount" role="status"></p>
+    <div id="inventoryRows"></div>
+    <div class="operations"><button id="inventoryBack">Previous</button><button id="inventoryNext">Next</button></div>
+  </div>
+</section>
 <footer><span data-icon="shield"></span>Local preview only. DistroBridge never runs commands in your browser.</footer>
 </main>
 <dialog id="drawer" aria-labelledby="drawerTitle"><div class="title"><h2 id="drawerTitle"></h2><button id="dismiss" aria-label="Close" data-icon="close"></button></div><div id="contents"></div></dialog>
@@ -63,6 +95,7 @@ __CSS__
 'use strict'
 const data = __DATA__
 __planner__
+__inventory__
 __guide__
 __art__
 __app__

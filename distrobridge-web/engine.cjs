@@ -6,7 +6,9 @@ const page = fs.readFileSync(path.join(__dirname, '../DistroBridge.html'), 'utf8
 const source = fs.readFileSync(path.join(__dirname, 'planner.js'), 'utf8').replaceAll('\r', '').trimEnd()
 if (!page.includes(source)) throw Error('Rebuild the offline page before testing.')
 const data = JSON.parse(page.split('const data = ')[1].split('\n')[0])
-const engine = vm.runInNewContext(source + '\n;({plan,suggest,scriptFor,makePlan,data})', { data })
+const inventory = fs.readFileSync(path.join(__dirname, 'inventory.js'), 'utf8').replaceAll('\r', '').trimEnd()
+if (!page.includes(inventory)) throw Error('Rebuild the offline inventory page before testing.')
+const engine = vm.runInNewContext(source + '\n' + inventory + '\n;({plan,suggest,scriptFor,makePlan,data,parseInventory,inventoryProfiles})', { data, TextEncoder })
 module.exports = engine
 if (require.main === module) {
   const cases = JSON.parse(fs.readFileSync(0, 'utf8'))

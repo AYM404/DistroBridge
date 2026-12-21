@@ -1607,3 +1607,43 @@ html.keys * {
   #catalog {padding-bottom: calc(24px + env(safe-area-inset-bottom))}
   #catalog tr:last-child td {padding-bottom: 14px}
 }
+
+#inventory {overflow-wrap:anywhere}
+.inventoryStart {display:grid;grid-template-columns:1.3fr 1fr}
+.inventoryStart > div, #inventoryResults {padding:clamp(16px, 3vw, 32px);min-width:0}
+.inventoryStart > div + div {border-left:1px solid var(--line)}
+.inventoryStart p {margin:8px 0 18px;color:var(--muted);max-width:54ch}
+.inventoryStart small, #inventoryRows small {display:block;margin-top:6px}
+.inventoryCommand {display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);padding:8px 10px 8px 16px;border-radius:12px}
+#inventory code {font-size:14px;white-space:normal}
+#inventory summary, #inventoryRows code {color:var(--accent)}
+#inventory summary {font-size:14px;padding-bottom:0}
+#inventory details[open] summary {padding-bottom:10px}
+#inventoryMessage:not(:empty) {margin:20px 0}
+#inventoryFacts {display:grid;grid-template-columns:1fr 2fr;margin:0}
+#inventoryFacts dt {text-transform:capitalize;color:var(--muted)}
+#inventoryFacts dd {margin:0}
+.inventoryFilters {display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.inventoryFilters input {flex:1 1 280px}
+#inventoryCount {margin:18px 0 6px;color:var(--muted)}
+#inventoryRows label {display:grid;grid-template-columns:auto 1.3fr 1fr 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#inventoryRows label:has(:checked) {background:var(--tint)}
+#inventoryRows label:has(:disabled) {cursor:default}
+#inventoryRows label:has(:disabled) code {color:var(--muted)}
+@media (min-width:921px) and (max-width:1180px) {
+  nav button .icon {display:none}
+  nav button {padding-inline:9px}
+}
+@media (max-width:800px) {
+  .inventoryStart {grid-template-columns:1fr}
+  .inventoryStart > div + div {border-left:none;border-top:1px solid var(--line)}
+  #inventoryRows label {grid-template-columns:auto 1fr;gap:6px 12px}
+  #inventoryRows label > :nth-child(n+3) {grid-column:2}
+  .inventoryFilters select {flex:1 1 130px}
+}
+@media (max-width:430px) {
+  nav button {font-size:12px;padding-inline:2px;letter-spacing:-0.02em}
+}
+@media (max-width:355px) {
+  nav button {font-size:11px;padding-inline:0}
+}

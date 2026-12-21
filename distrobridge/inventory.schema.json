@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "distrobridge.inventory"
+    },
+    "version": {
+      "const": 1
+    },
+    "system": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "manager": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "flavor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "variant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "desktop": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "kernel": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 160,
+          "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+        },
+        "container": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "wsl": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "version",
+        "architecture",
+        "manager",
+        "family",
+        "flavor",
+        "variant_id",
+        "desktop",
+        "kernel",
+        "container",
+        "wsl"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "apt",
+          "dnf",
+          "zypper",
+          "pacman",
+          "apk",
+          "rpm",
+          "flatpak",
+          "snap"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "string",
+        "maxLength": 160,
+        "pattern": "^[^<>\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]+$"
+      }
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "enum": [
+              "apt",
+              "dnf",
+              "zypper",
+              "pacman",
+              "apk",
+              "rpm",
+              "flatpak",
+              "snap"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9+_.@:-]{0,199}$"
+          },
+          "architecture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9~+_.:@%-]{0,159}$"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160,
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9~+_.:@%-]{0,159}$"
+          },
+          "reason": {
+            "enum": [
+              "manual",
+              "dependency",
+              "unknown"
+            ]
+          },
+          "category": {
+            "enum": [
+              "Development",
+              "Gaming",
+              "Multimedia",
+              "Productivity",
+              "Internet",
+              "System utilities",
+              "Libraries and dependencies",
+              "Other or unknown"
+            ]
+          },
+          "portable": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9+._-]{0,126}$"
+          },
+          "recognized": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "architecture",
+          "version",
+          "reason",
+          "category",
+          "portable",
+          "recognized"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "version",
+    "system",
+    "sources",
+    "warnings",
+    "packages"
+  ],
+  "additionalProperties": false
+}

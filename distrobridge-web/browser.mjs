@@ -44,7 +44,8 @@ try {
       () => document.querySelector('#output').textContent === 'pacman -S --needed python-pip fd sqlite',
     )
     await p.evaluate(() => document.fonts.ready)
-    await p.addScriptTag({ content: axe.source })
+    // Run the audit from the test harness. The app permits only its hashed script.
+    await p.evaluate(axe.source)
     async function check() {
       assert(
         await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -353,6 +354,37 @@ try {
     await click('#contents .targetChoices input:visible')
     await p.getByRole('button', { name: 'Apply', exact: true }).click()
     assert.match(await value('#columns'), /Tiny Core Linux/)
+    await tab('inventory')
+    const inventory = {kind:'distrobridge.inventory', version:1, system:{name:'Example',id:'example',
+      version:null,architecture:null,manager:'apt',family:null,variant_id:null,flavor:null,
+      container:null,wsl:null,desktop:null,kernel:null},sources:['apt'],warnings:[],packages:[
+      {source:'apt',name:'git',version:'1',architecture:null,reason:'manual',portable:'git',recognized:true,category:'Development'},
+      {source:'apt',name:'private-test-app',version:'2',architecture:null,reason:'unknown',portable:null,recognized:false,category:'Other or unknown'}]}
+    const uploadInventory = doc => $('#inventoryFile').setInputFiles({
+      name:'report.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(doc))})
+    await uploadInventory(inventory)
+    await $('#inventoryRows input:enabled').first().check()
+    await $('#inventoryMatch').selectOption('unmapped')
+    assert.equal(await $('#inventoryRows input:enabled').count(),0)
+    assert.match(await value('#inventoryRows'),/private-test-app/)
+    await $('#inventorySearch').fill('absent')
+    assert.match(await value('#inventoryRows'),/No matches/)
+    await $('#inventorySearch').fill('')
+    for(const width of [1360,390,320]){
+      await p.setViewportSize({width,height:840})
+      await check()
+      await click('#theme')
+      await check()
+      await click('#theme')
+    }
+    const fileReady = p.waitForEvent('download')
+    await click('#inventoryExport')
+    const saved = await fileReady
+    assert.deepEqual(JSON.parse(await readFile(await saved.path(),'utf8')), {version:1,source:'inventory',apps:['git']})
+    assert(!await p.evaluate(()=>JSON.stringify(localStorage).includes('private-test-app')))
+    await uploadInventory({...inventory, warnings:['<img src=x>']})
+    await p.waitForFunction(()=>document.querySelector('#inventoryMessage').textContent.includes('Invalid'))
+    assert.equal(await $('#inventoryResults').isVisible(),false)
     assert.deepEqual(errors, [])
     console.log('Browser passed', url)
     await p.close()

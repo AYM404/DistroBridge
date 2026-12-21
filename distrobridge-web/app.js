@@ -1218,11 +1218,126 @@ $('searchGuide').oninput = () => {
   guide()
 }
 $('category').onchange = guide
+
+function setupInventory() {
+  let report, matches = [], offset = 0, revision = 0
+  const selected = new Set(), size = 30
+  const source = $('inventorySource'), filter = $('inventoryMatch'), search = $('inventorySearch')
+  const rows = $('inventoryRows'), parts = $('inventoryParts')
+  function selection() {
+    parts.replaceChildren()
+    $('inventoryExport').disabled = $('inventoryNone').disabled = !selected.size
+    text('inventoryExport', 'Export profile · ' + selected.size)
+    for (const box of rows.querySelectorAll('input:enabled')) box.checked = selected.has(box.value)
+  }
+  function render() {
+    rows.replaceChildren()
+    const slice = matches.slice(offset, offset + size)
+    for (const r of slice) {
+      const row = el('label'), box = el('input')
+      box.type = 'checkbox'
+      box.disabled = !r.recognized
+      box.value = r.portable || ''
+      box.onchange = () => {
+        if (box.checked) selected.add(r.portable)
+        else selected.delete(r.portable)
+        selection()
+      }
+      const item = el('span')
+      item.append(el('strong', r.name), el('small', [r.version || 'Version unknown', r.architecture, r.source].filter(Boolean).join(' · ')))
+      const detail = el('span')
+      detail.append(el('span', r.category), el('small', 'Install reason · ' + r.reason))
+      row.append(box, item, detail, el('code', r.portable || 'Unmapped'))
+      rows.append(row)
+    }
+    if (!matches.length) rows.append(el('p', 'No matches. Try a different source or search.'))
+    text('inventoryCount', matches.length ? (offset+1) + '–' + (offset+slice.length) + ' of ' + matches.length : '0 packages')
+    $('inventoryBack').disabled = !offset
+    $('inventoryNext').disabled = offset + size >= matches.length
+    $('inventorySelect').disabled = !matches.some(r => r.recognized)
+    selection()
+  }
+  function filterRows() {
+    if (!report) return
+    const query = search.value.trim().toLowerCase()
+    matches = report.packages.filter(r =>
+      (!source.value || r.source === source.value) &&
+      (filter.value === 'all' || r.recognized === (filter.value === 'recognized')) &&
+      [r.name, r.portable, r.category].join(' ').toLowerCase().includes(query))
+    offset = 0
+    render()
+  }
+  function clear() {
+    revision++
+    report = null
+    matches = []
+    selected.clear()
+    rows.replaceChildren()
+    parts.replaceChildren()
+    source.replaceChildren(new Option('All sources', ''))
+    filter.value = 'all'
+    search.value = ''
+    for (const id of ['inventoryFacts','inventorySystem','inventoryMessage','inventoryWarnings','inventoryCount']) text(id,'')
+    $('inventoryClear').hidden = $('inventoryResults').hidden = true
+    selection()
+  }
+  $('copyScan').onclick = () => copy($('scanExample').textContent)
+  $('inventoryOpen').onclick = () => $('inventoryFile').click()
+  $('inventoryClear').onclick = clear
+  $('inventoryFile').onchange = async e => {
+    const file = e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    clear()
+    const current = revision
+    try {
+      if (file.size > inventoryLimit) return text('inventoryMessage','Inventory exceeds 16 MiB. Scan one manager at a time.')
+      const bytes = await file.arrayBuffer()
+      if (current !== revision) return
+      report = parseInventory(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
+    } catch {
+      if (current === revision) text('inventoryMessage','Invalid inventory. Open a JSON inventory created by the CLI.')
+      return
+    }
+    const sys = report.system
+    text('inventorySystem',[sys.name || sys.id || 'Unknown system', sys.version, sys.flavor, sys.architecture].filter(Boolean).join(' · '))
+    for (const [k,v] of Object.entries(sys)) {
+      $('inventoryFacts').append(el('dt', k.replace('_',' ')),el('dd', String(v ?? 'Unknown')))
+    }
+    for (const warning of report.warnings) $('inventoryWarnings').append(el('li',warning))
+    for (const key of report.sources) source.add(new Option(key,key))
+    const count = report.packages.filter(r => r.recognized).length
+    text('inventoryMessage', count + ' recognized · ' + (report.packages.length-count) +
+      ' unmapped · ' + report.warnings.length + ' warnings. Only recognized IDs can be exported.')
+    $('inventoryClear').hidden = $('inventoryResults').hidden = false
+    filterRows()
+  }
+  source.onchange = filter.onchange = search.oninput = filterRows
+  $('inventoryBack').onclick = () => { offset -= size; render() }
+  $('inventoryNext').onclick = () => { offset += size; render() }
+  $('inventorySelect').onclick = () => {
+    for (const r of matches) if (r.recognized) selected.add(r.portable)
+    selection()
+  }
+  $('inventoryNone').onclick = () => { selected.clear(); selection() }
+  $('inventoryExport').onclick = () => {
+    const docs = inventoryProfiles(selected)
+    if (docs.length === 1) return download('apps.json',docs[0])
+    parts.replaceChildren(el('p','Download each profile separately.'))
+    docs.forEach((body,i) => {
+      const name = i ? 'apps.part'+String(i+1).padStart(3,'0')+'.json' : 'apps.json'
+      parts.append(button(name, () => download(name,body)))
+    })
+  }
+}
+setupInventory()
+
 const pages = {
   translator: ['Package translator', 'Translate Linux package commands across distributions.'],
   catalog: ['Package catalog', 'Select apps to build a portable installation list.'],
   presets: ['Starter presets', 'Pick a distribution and customize the apps in each kit.'],
   guide: ['Command guide', 'Find a Linux task and compare commands across distributions.'],
+  inventory: ['System inventory', 'Review installed software and choose apps to take to another PC.'],
 }
 function indicate() {
   const b = document.querySelector('nav [aria-pressed=true]')

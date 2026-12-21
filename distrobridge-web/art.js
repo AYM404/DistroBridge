@@ -131,6 +131,7 @@ const paths = {
   catalog: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   presets: 'm12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
   guide: 'M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',
+  inventory: 'M3 4h18v12H3zM8 20h8m-4-4v4M7 8h5m-5 4h9',
 }
 function icon(key) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
