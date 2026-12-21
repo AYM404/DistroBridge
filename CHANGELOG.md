@@ -2,6 +2,8 @@
 
 ## 3.5.0
 
+- Open System Inventory directly from the website and README. Try the included five-package example. Keep the mobile tab highlight inside the navigation during screen rotation.
+
 - Separate catalog recognition from destination portability in the scanner and website. Prevent exporting incompatible selections for a chosen target.
 - Add inventory sorting, duplicate detection, package classification and more curated development tools.
 - Read available DNF and Zypper installation reasons. Skip RPM signing keys and inactive Snap revisions. Handle closed pipes quietly.

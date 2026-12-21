@@ -4,7 +4,15 @@ Extract the ZIP first. Double-click DistroBridge.html in the extracted folder.
 If a localhost link stops working, use the HTML file or restart the local server below.
 
 Just want to translate a command? Open DistroBridge.html.
-Moving to a new PC? Use the CLI.
+Moving to a new PC? Open Inventory in DistroBridge.html.
+Try examples/inventory.json, or run this in the extracted folder on Linux
+with Python 3.10 or newer to generate your own report.
+
+python3 dist/distrobridge.pyz scan --export inventory.json
+
+Choose Open inventory, select inventory.json, pick your destination,
+then select the apps you want and choose Export profile.
+Online Inventory: https://aym404.github.io/DistroBridge/inventory/
 
 The browser works offline. Try "sudo apt install -y Git", choose Arch Linux,
 then copy the preview. Use Guide for command comparisons.
@@ -12,7 +20,7 @@ then copy the preview. Use Guide for command comparisons.
 To make a list by hand, open Catalog or Presets, tick apps, then choose My list
 and Export JSON. Import that file in the same menu on the other computer.
 
-To detect installed apps on Linux, use Python 3.10 or newer in this folder.
+For a terminal-only migration, use the profile wizard instead.
 Run python3 dist/distrobridge.pyz init and choose export. Transfer the resulting
 JSON file and any numbered parts to your new computer. Run init again and choose restore to preview.
 Restore each part separately. Read README.md before applying changes.

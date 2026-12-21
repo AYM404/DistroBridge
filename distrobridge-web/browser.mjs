@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import axe from 'axe-core'
@@ -10,6 +11,19 @@ await mkdir(snap, { recursive: true })
 const file = new URL('../DistroBridge.html', import.meta.url).href
 const urls = [file, ...process.argv.slice(2)]
 try {
+  // Serve the real bundle at the same path used by GitHub Pages, without a server.
+  const direct = await browser.newPage({viewport:{width:1360,height:840},reducedMotion:'reduce'})
+  await direct.route('**/*', route => route.fulfill({path:fileURLToPath(file), contentType:'text/html'}))
+  await direct.goto('https://distrobridge.test/DistroBridge/inventory/')
+  assert.equal(await direct.locator('#inventoryOpen').isVisible(),true)
+  // Reproduce a delayed resize callback while the indicator still has desktop coordinates.
+  await direct.evaluate(() => {window.onresize = null})
+  await direct.setViewportSize({width:320,height:840})
+  assert(await direct.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await direct.locator('[data-view=translator]').click()
+  await direct.locator('#openInventory').click({timeout:3000})
+  assert.equal(await direct.locator('#inventoryOpen').isVisible(),true)
+  await direct.close()
   for (const url of urls) {
     const p = await browser.newPage({ viewport: { width: 1360, height: 940 }, reducedMotion: 'reduce' })
     p.setDefaultTimeout(4200)

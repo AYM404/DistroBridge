@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.svg" width="124" alt="Two packages linked by a bridge"></p>
 <h1 align="center">DistroBridge</h1>
-<p align="center">Translate package commands, compare Linux distributions and take your app list with you.</p>
+<p align="center">Translate Linux package commands and see which installed apps you can take to another distribution.</p>
 
 <p align="center">
   <a href="https://github.com/AYM404/DistroBridge/actions/workflows/distrobridge-tests.yml"><img src="https://github.com/AYM404/DistroBridge/actions/workflows/distrobridge-tests.yml/badge.svg" alt="Tests"></a>
@@ -8,11 +8,30 @@
   <img src="https://img.shields.io/badge/CLI-Python%203.10%2B-306998" alt="Python 3.10 or newer">
   <img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-364859" alt="MIT or Apache 2.0">
 </p>
-<p align="center"><a href="https://aym404.github.io/DistroBridge/">Live demo</a> · <a href="https://github.com/AYM404/DistroBridge/releases/latest/download/DistroBridge.zip">Download ZIP</a> · <a href="docs/USAGE.md">Docs</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><a href="https://aym404.github.io/DistroBridge/">Open translator</a> · <a href="https://aym404.github.io/DistroBridge/inventory/"><strong>Open System Inventory</strong></a> · <a href="https://github.com/AYM404/DistroBridge/releases/latest/download/DistroBridge.zip">Download ZIP</a> · <a href="docs/USAGE.md">Docs</a> · <a href="CHANGELOG.md">Changelog</a></p>
+
+## System Inventory
+
+Check which packages have a match on your next Linux distribution. The scanner reads local package records without sudo. Your browser processes the file locally.
+
+1. [Download DistroBridge.zip](https://github.com/AYM404/DistroBridge/releases/latest/download/DistroBridge.zip) and extract it.
+2. From the extracted folder on Linux, run the command below with Python 3.10 or newer.
+3. [Open System Inventory](https://aym404.github.io/DistroBridge/inventory/), choose **Open inventory** and select `inventory.json`.
+4. Pick a destination, review the matches and choose **Export profile** to save the apps you want.
+
+```sh
+python3 dist/distrobridge.pyz scan --export inventory.json
+```
+
+**Try it without scanning.** Download the [five-package example](examples/inventory.json) using GitHub’s **Download raw file** button. Select Arch Linux to see why three of five entries can move. A catalog match means DistroBridge recognizes the package. A destination match means it can preview an install there.
+
+<p align="center"><a href="https://aym404.github.io/DistroBridge/inventory/"><img src="screens/inventory.png" width="680" alt="System Inventory showing Git, Blender and curl selected for Arch Linux. The Debian base-files package has no destination match and local-editor is unmapped."></a></p>
+
+[Scanner options and privacy](docs/USAGE.md#system-inventory) · [Verification report](docs/INVENTORY.md)
+
+## Package translator
 
 ![Dark mode demo showing an APT install command translated for Arch, Fedora and Alpine, followed by a side-by-side comparison of all five package managers](assets/demo.gif)
-
-## Why DistroBridge?
 
 - See how package names change when you switch distributions.
 - Compare commands before copying them. The browser never runs a command.
@@ -27,17 +46,16 @@ Arch     pacman -S --needed git python-pip
 Fedora   dnf install git python3-pip
 ```
 
-## Quick start
+### Translate a command
 
-1. [Download the latest release](https://github.com/AYM404/DistroBridge/releases/latest) and extract `DistroBridge.zip`.
-2. Open `DistroBridge.html` in your browser. No installation required.
-3. Paste a package command, choose your destination and review the preview.
+Open the [live translator](https://aym404.github.io/DistroBridge/) or double-click `DistroBridge.html` in the extracted ZIP. Paste a package command, choose your destination and review the preview.
 
 ### Which one do I use?
 
 | Goal | Start here |
 | --- | --- |
 | Translate one command | [Open the demo](https://aym404.github.io/DistroBridge/) |
+| Review installed software | [Open System Inventory](https://aym404.github.io/DistroBridge/inventory/) |
 | Compare packages without internet access | Open the downloaded HTML |
 | Move an installed app list to another Linux machine | [Use the CLI](docs/USAGE.md) |
 
@@ -50,19 +68,6 @@ python3 dist/distrobridge.pyz restore terminal --target arch
 ```
 
 To install the CLI with pipx, run `pipx install .` from the source directory.
-
-### Scan a Linux system
-
-Run the local CLI as your regular user. Open the matching HTML file, choose **Inventory → Open inventory** and select the exported JSON. Review the unmapped entries before exporting a portable profile.
-
-```sh
-distrobridge detect --json
-distrobridge scan --target arch --export inventory.json
-```
-
-**Recognized** means a package has a catalog ID. **Portable** means the selected destination has an install preview for that ID. Choose a destination in Inventory to limit your profile. The JSON file stays reusable across destinations.
-
-The browser cannot scan your computer directly. See [inventory usage](docs/USAGE.md#system-inventory) for sources, limits and privacy.
 
 ## Features
 

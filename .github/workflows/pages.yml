@@ -24,7 +24,10 @@ jobs:
         with:
           python-version: '3.13'
       - run: python distrobridge-web/build.py
-      - run: mkdir site && cp DistroBridge.html site/index.html
+      - run: |
+          mkdir -p site/inventory
+          cp DistroBridge.html site/index.html
+          cp DistroBridge.html site/inventory/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

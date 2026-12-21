@@ -1,0 +1,74 @@
+{
+  "kind": "distrobridge.inventory",
+  "version": 1,
+  "system": {
+    "id": "debian",
+    "name": "Debian",
+    "version": "13",
+    "family": "debian",
+    "manager": "apt",
+    "flavor": null,
+    "variant_id": null,
+    "architecture": "x86_64",
+    "kernel": null,
+    "desktop": null,
+    "container": null,
+    "wsl": null
+  },
+  "sources": [
+    "apt"
+  ],
+  "warnings": [],
+  "packages": [
+    {
+      "source": "apt",
+      "name": "git",
+      "version": null,
+      "architecture": "amd64",
+      "reason": "manual",
+      "portable": "git",
+      "recognized": true,
+      "category": "Development"
+    },
+    {
+      "source": "apt",
+      "name": "base-files",
+      "version": null,
+      "architecture": "amd64",
+      "reason": "dependency",
+      "portable": "base-files",
+      "recognized": true,
+      "category": "Other or unknown"
+    },
+    {
+      "source": "apt",
+      "name": "blender",
+      "version": null,
+      "architecture": "amd64",
+      "reason": "manual",
+      "portable": "blender",
+      "recognized": true,
+      "category": "Multimedia"
+    },
+    {
+      "source": "apt",
+      "name": "curl",
+      "version": null,
+      "architecture": "amd64",
+      "reason": "manual",
+      "portable": "curl",
+      "recognized": true,
+      "category": "System utilities"
+    },
+    {
+      "source": "apt",
+      "name": "local-editor",
+      "version": null,
+      "architecture": "amd64",
+      "reason": "manual",
+      "portable": null,
+      "recognized": false,
+      "category": "Other or unknown"
+    }
+  ]
+}

@@ -318,6 +318,14 @@ nav button[aria-pressed='true'] {
   margin-top: 12px;
   font-size: 16px;
 }
+#openInventory:not([hidden]) {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
 .steps {
   gap: 12px;
   margin: 0 0 20px;
@@ -893,6 +901,12 @@ a {
   nav {
     order: 3;
     width: 100%;
+  }
+  /* Keep mobile selection attached to the tab even before JS handles resize. */
+  #indicator {display:none}
+  nav button[aria-pressed='true'] {
+    background: var(--surface);
+    box-shadow: 0 1px 5px #0001;
   }
   nav button {
     flex: 1;

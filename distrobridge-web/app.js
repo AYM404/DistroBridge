@@ -588,7 +588,8 @@ function invalidDestination(key){
 function route() {
   if (restoreHash(location.hash)) return
   const [path, query] = location.hash.slice(2).split('?')
-  const pageName = path && has(pages, path) ? path : 'translator'
+  const landing = !location.hash && location.pathname.endsWith('/inventory/') ? 'inventory' : 'translator'
+  const pageName = path && has(pages, path) ? path : landing
   const args = new URLSearchParams(query)
   if (pageName === 'guide') $('searchGuide').value = args.get('q') || ''
   if(args.has('target')&&!has(data.targets,args.get('target')))return invalidDestination(args.get('target'))
@@ -1382,6 +1383,7 @@ function show(name, navigate = true) {
   for (const b of all('nav button')) b.setAttribute('aria-pressed', String(b.dataset.view === name))
   document.querySelector('h1').textContent = pages[name][0]
   text('subtitle', pages[name][1])
+  $('openInventory').hidden = name !== 'translator'
   if (name === 'catalog') catalog()
   if (name === 'presets') kits()
   if (name === 'guide') guide()
