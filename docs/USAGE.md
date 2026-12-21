@@ -1,5 +1,46 @@
 # Using DistroBridge
 
+## System inventory
+
+Use Python 3.10 or newer on Linux. From this checkout, run `pipx install .` to install the CLI, or use `python3 -B -m distrobridge` in place of `distrobridge` below. For the standalone CLI, run `python3 tools/build.py` and use `python3 dist/distrobridge.pyz`. Rebuild the matching page with `python3 distrobridge-web/build.py`.
+
+```sh
+distrobridge detect --json
+distrobridge scan --help
+distrobridge scan
+distrobridge scan --all
+distrobridge scan --apps-only
+distrobridge scan --manager flatpak
+distrobridge scan --json
+distrobridge scan --export inventory.json
+distrobridge scan --export inventory.csv
+```
+
+Run as a normal user. The dashboard shows up to 20 rows. JSON and file exports include all records in the selected scope. Use a new filename for each export. CSV contains package rows only. Import the [inventory JSON format](../distrobridge/inventory.schema.json) to include system facts, warnings and checked sources. A successful source can be empty. Check warnings even on success. If all sources are unavailable, scan returns 1.
+
+| Source | Local evidence | Installation reason |
+| --- | --- | --- |
+| apt | Installed DPKG records and APT automatic marks | Manual or dependency when the marks query succeeds |
+| pacman | Installed package information | Explicit or dependency when recorded |
+| dnf, zypper | Installed RPM records | Unknown |
+| rpm | RPM database on image-based systems | Unknown, only identical native names in both DNF and Zypper catalog columns can map |
+| apk | Installed database and world constraints | Direct world entries are manual, others unknown |
+| flatpak | Local application IDs, excluding runtimes | Unknown |
+| snap | Installed snaps, excluding publisher data | Unknown |
+
+By default the scanner checks the detected native source plus Flatpak and Snap. Use `--manager` for one source. A source describes the inventory database and does not prove repository origin. Categories use reviewed portable IDs and package metadata. The apps-only filter keeps classified tools and Flatpak applications outside known dependencies. It cannot identify every application. The full scan retains unclassified and unmapped packages.
+
+### Review and export
+
+1. Open `DistroBridge.html` and choose **Inventory**. Use **Open inventory** to choose a CLI inventory JSON file. A restore profile is a different format.
+2. Search names and categories. Filter by source or choose **Unmapped** to see records requiring manual research. Missing catalog entries cannot be selected. **Select matching apps** includes every filtered page. Selection follows portable IDs across sources.
+3. Export the profile. If multiple parts appear, download each. Every part is an independent version-1 profile with up to 512 apps and 64 KiB. **Clear inventory** removes the current report and selection.
+4. Preview each part with `distrobridge restore apps.json --target arch`. A local restore without a target can change packages. Use `--dry-run` when reviewing local changes.
+
+Alternatively, after confirming the portable IDs in a scan, use `distrobridge scan --profile apps.json --select git firefox`. The command checks installed software again. It refuses IDs absent from the scan.
+
+The browser accepts up to 16 MiB and 50,000 records. For a large report, scan individual managers. Treat exported inventory files as private. They reveal installed software and system details.
+
 ## Browser workflow
 
 A portable name is a shared app identifier. For example, `pip` can become `python3-pip`, `python-pip` or `py3-pip`. Missing names block the command. Look up alternatives through the store links and check who publishes the software. The AUR contains community-maintained build recipes. DistroBridge never adds repositories or executes pasted commands.

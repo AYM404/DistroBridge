@@ -1,5 +1,12 @@
 # Limits of a preview
 
+## Inventory
+
+- Linux identity comes from [os-release](https://www.freedesktop.org/software/systemd/man/latest/os-release.html). Custom IDs are preserved. Editions and spins can share identical metadata. A desktop session alone cannot prove an Ubuntu flavor. WSL and container indicators can be absent or refer to the enclosing host.
+- A recognized distro does not automatically gain installation support. DNF and Zypper share RPM records. Flatpak and Snap coverage depends on local availability and the bundled ID mappings. Image-based RPM inventories may include base packages.
+- Standalone AppImages, manually compiled software, portable binaries, language environments and software outside the scanned databases may be absent. Manual package marks are not evidence of desktop applications. Unknown fields and partial scans are possible.
+- Inventory profiles carry portable IDs only. They do not reproduce package versions, origins, configurations, licenses, system partitions or operating systems.
+
 - The 68 guides share tasks by package system. Qubes OS and Slax require an edition or template choice. Clear Linux, Flatcar, Puppy and Talos have platform guidance without a general host install. SteamOS and Vanilla OS use selected Flatpak IDs. Bazzite previews selected Homebrew formulas. Other additional managers have small, explicitly listed target vocabularies.
 - The five primary source families offer the widest coverage. Only some additional managers have reverse parsing. Unsupported forms receive a diagnostic. General Linux guide examples are references and do not go through a general shell interpreter.
 - The top 1,500 list describes Debian popularity. Many are low-level dependencies with no independent cross-distribution equivalent. Check publisher, architecture, service names, side effects and package contents. Matching spelling can refer to different software. The audit suggests candidates for human review and does not resolve every virtual provider.

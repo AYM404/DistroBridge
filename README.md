@@ -51,12 +51,24 @@ python3 dist/distrobridge.pyz restore terminal --target arch
 
 To install the CLI with pipx, run `pipx install .` from the source directory.
 
+### Scan a Linux system
+
+Run the local CLI as your regular user. Open the matching HTML file, choose **Inventory → Open inventory** and select the exported JSON. Review the unmapped entries before exporting a portable profile.
+
+```sh
+distrobridge detect --json
+distrobridge scan --export inventory.json
+```
+
+The browser cannot scan your computer directly. See [inventory usage](docs/USAGE.md#system-inventory) for sources, limits and privacy.
+
 ## Features
 
 | Tool | What you can do |
 | --- | --- |
 | Translate | Compare install, removal and maintenance commands. |
 | Catalog | Search 2,158 portable entries and build a package list. |
+| Inventory | Inspect installed software locally and export selected catalog matches. |
 | Presets | Start with a collection such as terminal tools. |
 | Guide | Compare tasks and distribution notes across 87 target entries, including editions and templates. |
 | Profiles | Export a list on one machine and preview the restore on another. |
