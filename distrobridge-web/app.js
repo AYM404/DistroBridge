@@ -1308,7 +1308,8 @@ function setupInventory() {
     for (const key of report.sources) source.add(new Option(key,key))
     const count = report.packages.filter(r => r.recognized).length
     text('inventoryMessage', count + ' recognized · ' + (report.packages.length-count) +
-      ' unmapped · ' + report.warnings.length + ' warnings. Only recognized IDs can be exported.')
+      ' unmapped · ' + report.warnings.length + (report.warnings.length === 1 ? ' warning.' : ' warnings.') +
+      ' Only recognized IDs can be exported.')
     $('inventoryClear').hidden = $('inventoryResults').hidden = false
     filterRows()
   }

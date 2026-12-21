@@ -213,10 +213,14 @@ def run(args) -> int:
             print(json.dumps(facts))
             return 0
         show_system(facts)
-        if not facts["manager"] in MANAGERS:
+        if facts["id"] not in system.LOCAL_TARGETS or facts["manager"] not in MANAGERS:
             print("Native transactions unavailable. Use --target for previews.")
             return 0
-        host = detect()
+        try:
+            host = detect()
+        except BridgeError:
+            print("Native transactions unavailable. Use --target for previews.")
+            return 0
         binary = MANAGERS[host.manager][0]
         path = executable(binary)
         print(f"{host.name} / {host.manager} / {path or 'missing ' + binary + ' (run doctor)'}")

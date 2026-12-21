@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from importlib.resources import files
 from pathlib import Path
 
@@ -78,7 +79,8 @@ def write(path: Path, apps: list[str], source: str) -> None:
     if not 1 <= len(apps) <= 512 or len(json.dumps(document,indent=2).encode())+1>LIMIT:
         raise BridgeError("Profile exceeds 512 apps or 64 KiB.")
     try:
-        with path.open("x", encoding="utf-8", newline="\n") as stream:
+        with open(path, "x", encoding="utf-8", newline="\n",
+                  opener=lambda p, flags: os.open(p, flags, 0o600)) as stream:
             json.dump(document, stream, indent=2)
             stream.write("\n")
     except FileExistsError as exc:

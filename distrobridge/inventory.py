@@ -14,6 +14,9 @@ from .core import CATALOG, REVERSE
 from .host import BridgeError
 
 CONFIG = json.loads(files("distrobridge").joinpath("inventory.json").read_text(encoding="utf8"))
+# Generic RPM has no distro-specific resolver. Require agreement on an exact native name.
+CONFIG["stores"]["rpm"] = {row["dnf"]: app for app, row in CATALOG.items()
+                           if "dnf" in row and row["dnf"] == row.get("zypper")}
 CATEGORIES = {app: cat for cat, apps in CONFIG["categories"].items() for app in apps}
 LIBRARY = "Libraries and dependencies"
 UNKNOWN = "Other or unknown"
@@ -159,7 +162,7 @@ def scan(manager=None):
         raw = read(source)
         if raw is None:
             continue
-        sources.append(source)
+        start = len(items)
         marks = None
         if source in ("apt", "apk"):
             reasons = read("auto" if source == "apt" else "world")
@@ -194,6 +197,8 @@ def scan(manager=None):
                               reason=reason, portable=app, recognized=bool(app), category=category))
         if bad:
             warnings.append(f"{source}: {bad} malformed or incomplete records skipped")
+        if not bad or len(items) > start:
+            sources.append(source)
         if duplicates:
             warnings.append(f"{source}: {duplicates} duplicate records merged")
         if redacted:

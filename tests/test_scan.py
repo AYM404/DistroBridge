@@ -2,12 +2,13 @@ import contextlib
 import csv
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from distrobridge import cli, host, profiles
+from distrobridge import cli, host, profiles, inventory
 
 
 def invoke(*args):
@@ -22,11 +23,11 @@ def invoke(*args):
 
 class ScanTests(unittest.TestCase):
     def setUp(self):
-        self.assertIn("scan", invoke("scan", "--help")[1])
-        self.inv = __import__("distrobridge.inventory", fromlist=["scan"])
+        self.inv = inventory
         self.enter = contextlib.ExitStack()
         self.addCleanup(self.enter.close)
         self.tmp = Path(self.enter.enter_context(tempfile.TemporaryDirectory()))
+        self.system_info = host.system_info
         self.enter.enter_context(patch.object(host, "system_info", return_value=host.system_info(
             {"ID":"debian"}, "x86_64", "6.1", "", False)))
         self.execute = self.enter.enter_context(patch.object(cli, "execute", side_effect=AssertionError))
@@ -58,6 +59,7 @@ class ScanTests(unittest.TestCase):
         self.assertNotIn("libdemo", invoke("scan", "--apps-only")[1])
 
     def test_filter_and_validation(self):
+        self.assertIn("scan", invoke("scan", "--help")[1])
         data = json.loads(invoke("scan", "--json", "--manager", "flatpak")[1])
         self.assertEqual([x["name"] for x in data["packages"]], ["org.mozilla.firefox"])
         self.query.assert_called_once_with("flatpak")
@@ -143,3 +145,50 @@ class ScanTests(unittest.TestCase):
             with patch.object(host,"executable",return_value=None), self.assertRaises(FileNotFoundError):
                 self.original(key)
 
+    def test_bad_source_cannot_export(self):
+        self.query.side_effect = lambda key: "bad row\n"
+        dest = self.tmp / "bad.json"
+        rc, text, _ = invoke("scan","--manager","dnf","--json","--export",str(dest))
+        self.assertEqual(rc,1)
+        self.assertFalse(dest.exists())
+        self.assertEqual(json.loads(text)["sources"],[])
+
+    def test_shared_rpm_names_only(self):
+        self.query.side_effect = lambda key: "git\t0:2.1\tx86_64\nmy-own-rpm\t1\taarch64\n"
+        rows = self.inv.scan("rpm")["packages"]
+        self.assertEqual([r["portable"] for r in rows], ["git",None])
+
+    def test_detect_preview_only_flavor(self):
+        facts = self.system_info({"ID": "kubuntu"}, "", "", "", False)
+        with patch.object(host, "system_info", return_value=facts), patch.object(cli, "detect", side_effect=AssertionError):
+            rc, text, _ = invoke("detect")
+            self.assertEqual(rc, 0)
+            self.assertIn("Kubuntu", text)
+            self.assertIn("previews", text)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX file permissions")
+    def test_private_profile_parts(self):
+        dest = self.tmp/"apps.json"
+        for path in profiles.export_parts(dest, list(self.inv.CATALOG)[:513], "inventory"):
+            self.assertEqual(path.stat().st_mode & 0o077,0)
+            self.assertLessEqual(len(profiles.load(str(path))),512)
+        dest = self.tmp/"private.json"
+        self.assertEqual(invoke("scan","--export",str(dest))[0],0)
+        self.assertEqual(dest.stat().st_mode & 0o077,0)
+
+    def test_bounded_reader_stops_and_reaps_failed_queries(self):
+        with patch.object(host, "executable", return_value="/usr/bin/rpm"), \
+             patch.object(inventory.subprocess, "Popen") as spawn, \
+             patch.object(inventory.select, "select", return_value=([], [], [])) as wait:
+            child = spawn.return_value.__enter__.return_value
+            child.poll.return_value = None
+            with self.assertRaises(TimeoutError):
+                self.original("dnf")
+            child.kill.assert_called_once()
+            self.assertFalse(spawn.call_args.kwargs.get("shell", False))
+            self.assertEqual(spawn.call_args.args[0], ["/usr/bin/rpm", *inventory.RPM[1:]])
+            wait.return_value = ([child.stdout], [], [])
+            with patch.object(inventory.os, "read", return_value=b"1234"), \
+                 patch.object(inventory, "MAX_BYTES", 3), self.assertRaises(ValueError):
+                self.original("dnf")
+            self.assertEqual(child.kill.call_count, 2)

@@ -40,12 +40,22 @@ const validateInventory = inventoryValidator(data.inventorySchema)
 function parseInventory(raw) {
   inventoryCheck(raw.length <= inventoryLimit && new TextEncoder().encode(raw).length <= inventoryLimit)
   // Count keys outside quoted strings. JSON.parse alone silently accepts duplicate keys.
-  let keys = 0, depth = 0
-  for (const [token] of raw.matchAll(/"(?:[^"\\]|\\.)*"|[{}[\]:]/g)) {
+  let keys = 0, depth = 0, quoted = false
+  const counts = [0,0,0,0]
+  for (let i = 0; i < raw.length; i++) {
+    const token = raw[i]
+    if (quoted && token === '\\') { i++; continue }
+    if (token === '"') quoted = !quoted
+    if (quoted) continue
     if (token === ':') keys++
-    if (token === '{' || token === '[') inventoryCheck(++depth <= 3)
-    if (token === '}' || token === ']') depth--
+    if (token === ',' && ++counts[depth] >= (depth === 2 ? 50000 : 16)) inventoryCheck(false)
+    if (token === '{' || token === '[') {
+      inventoryCheck(++depth <= 3)
+      counts[depth] = 0
+    }
+    if (token === '}' || token === ']') inventoryCheck(--depth >= 0)
   }
+  inventoryCheck(!quoted && !depth)
   const doc = JSON.parse(raw)
   validateInventory(doc)
   inventoryCheck(keys === Object.keys(doc).length + Object.keys(doc.system).length +

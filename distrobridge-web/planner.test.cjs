@@ -1,6 +1,12 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { plan, suggest, scriptFor, data } = require('./engine.cjs')
+test('bounded import rejects very long invalid strings and excess arrays', () => {
+  const { parseInventory } = require('./engine.cjs')
+  assert.throws(()=>parseInventory('"' + '\\"'.repeat(1000)), /Invalid inventory/)
+  assert.throws(()=>parseInventory('['+'0,'.repeat(50001)+'0]'), /Invalid inventory/)
+  assert.equal(data.stores.rpm.git,'git')
+})
 test('inventory accepts only validated records and local portable matches', () => {
   const { parseInventory, inventoryProfiles } = require('./engine.cjs')
   assert.equal(typeof parseInventory, 'function')

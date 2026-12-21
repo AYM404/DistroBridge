@@ -64,7 +64,21 @@ BASES = {"apt": "debian", "pacman": "arch", "apk": "alpine", "zypper": "suse",
          "dnf": "fedora", "ostree": "fedora", "xbps": "void", "emerge": "gentoo"}
 
 
+def derivative_manager(like):
+    """Require both a known lineage and local evidence before choosing a reader."""
+    databases = {"apt": ("/var/lib/dpkg/status", "dpkg-query"),
+                 "pacman": ("/var/lib/pacman/local/ALPM_DB_VERSION", "pacman"),
+                 "apk": ("/lib/apk/db/installed", None),
+                 "dnf": ("/usr/lib/sysimage/rpm/rpmdb.sqlite", "dnf"),
+                 "zypper": ("/usr/lib/sysimage/rpm/rpmdb.sqlite", "zypper")}
+    candidates = {TARGETS.get(k) for k in like}
+    matches = [m for m, (path, tool) in databases.items() if m in candidates and
+               Path(path).is_file() and (not tool or executable(tool))]
+    return matches[0] if len(matches) == 1 else None
+
+
 def system_info(release=None, architecture=None, kernel=None, desktop=None, container=None):
+    local = release is None
     if release is None:
         if platform.system() != "Linux":
             raise BridgeError("System inventory requires Linux.")
@@ -77,13 +91,14 @@ def system_info(release=None, architecture=None, kernel=None, desktop=None, cont
         container = any(Path(p).is_file() for p in
                         ("/.dockerenv", "/run/.containerenv", "/run/systemd/container"))
 
-    def field(value):
-        if value and len(value) <= 160 and value.isprintable() and not re.search(r"[<>@/\\]", value):
+    def field(value, *, label=False):
+        checked = value.replace("GNU/Linux", "") if label and value else value
+        if value and len(value) <= 160 and value.isprintable() and not re.search(r"[<>@/\\]", checked):
             return value.strip() or None
         return None
 
     distro = field(release.get("ID"))
-    name = field(release.get("NAME"))
+    name = field(release.get("NAME"), label=True)
     if distro == "linux":  # platform's fallback when ID is absent
         distro = None
     variant = field(release.get("VARIANT_ID"))
@@ -97,6 +112,18 @@ def system_info(release=None, architecture=None, kernel=None, desktop=None, cont
             variant in ("silverblue", "kinoite", "coreos", "sericea", "onyx", "sway-atomic", "budgie-atomic")):
         manager = "rpm-ostree"
     like = (field(release.get("ID_LIKE")) or "").split()
+    if local and distro not in TARGETS and like:
+        manager = derivative_manager(like)
+    if local and manager == "dnf" and Path("/run/ostree-booted").exists():
+        manager = "rpm-ostree" if executable("rpm-ostree") else None
+    sessions = ("GNOME", "KDE", "Plasma", "XFCE", "LXQt", "LXDE", "MATE", "Cinnamon",
+                "X-Cinnamon", "Unity", "Pantheon", "Budgie", "COSMIC", "Sway", "Hyprland",
+                "i3", "Deepin", "Enlightenment", "Openbox", "Wayfire")
+    allowed = {s.lower():s for s in sessions}
+    tokens = (desktop or "").lower().split(":")
+    desktop = None
+    if all(t in allowed or t in ("ubuntu", distro) or t in FLAVORS for t in tokens):
+        desktop = next((allowed[t] for t in tokens if t in allowed), None)
     family = next((BASES[TARGETS[k]] for k in [distro, *like] if TARGETS.get(k) in BASES),
                   like[0] if like else None)
     return dict(id=distro, name=name, version=field(release.get("VERSION_ID")) or field(release.get("VERSION")),
