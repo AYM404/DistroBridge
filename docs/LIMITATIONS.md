@@ -7,6 +7,12 @@
 - Standalone AppImages, manually compiled software, portable binaries, language environments and software outside the scanned databases may be absent. Manual package marks are not evidence of desktop applications. Unknown fields and partial scans are possible.
 - Inventory profiles carry portable IDs only. They do not reproduce package versions, origins, configurations, licenses, system partitions or operating systems.
 
+- DNF4 reason queries require working unprivileged Bubblewrap isolation. DNF5 can also read supported default TOML state with Python 3.11+. Missing state, custom locations and unsupported formats can leave reasons unknown. Zypper automatic marks alone cannot establish manual intent.
+- Standalone binary and AppImage discovery are deferred. The scanner does not walk home directories or execute discovered files.
+- Identical Flatpak records from different scopes merge in version-1 files. Snap disabled revisions appear only in terminal detail. See [verification notes](INVENTORY.md).
+
+## Translation
+
 - The 68 guides share tasks by package system. Qubes OS and Slax require an edition or template choice. Clear Linux, Flatcar, Puppy and Talos have platform guidance without a general host install. SteamOS and Vanilla OS use selected Flatpak IDs. Bazzite previews selected Homebrew formulas. Other additional managers have small, explicitly listed target vocabularies.
 - The five primary source families offer the widest coverage. Only some additional managers have reverse parsing. Unsupported forms receive a diagnostic. General Linux guide examples are references and do not go through a general shell interpreter.
 - The top 1,500 list describes Debian popularity. Many are low-level dependencies with no independent cross-distribution equivalent. Check publisher, architecture, service names, side effects and package contents. Matching spelling can refer to different software. The audit suggests candidates for human review and does not resolve every virtual provider.

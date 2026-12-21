@@ -80,6 +80,144 @@ class ScanTests(unittest.TestCase):
                 self.assertEqual([item[k] for k in ("name","version","architecture","reason","source")],
                                  ["git","2.1","x86_64",reason,manager])
 
+    def test_target_is_display_only_and_guards_selection(self):
+        self.query.side_effect = lambda k: "" if k=="auto" else "".join(
+            f"installed\t{name}\t1\tamd64\tmisc\n" for name in ("git","base-files","base-passwd"))
+        cmd = ("scan","--manager","apt")
+        args = (*cmd,"--target","arch")
+        self.assertIn("Portable to arch: 1 of 3",invoke(*args)[1])
+        self.assertEqual(invoke(*cmd,"--json"),invoke(*args,"--json"))
+        dest = self.tmp/"profile.json"
+        self.assertEqual(invoke(*args,"--profile",str(dest),"--select","base-files")[0],2)
+        self.assertFalse(dest.exists())
+
+    def test_curated_tools(self):
+        names = "gcc clang nodejs nginx zsh code python3-pip docker.io".split()
+        self.query.side_effect = ["".join(f"installed\t{n}\t1\tamd64\tutils\n" for n in
+                                        [*names,"unknown","libabc"]), ""]
+        rows = json.loads(invoke("scan","--manager","apt","--json","--apps-only")[1])["packages"]
+        self.assertEqual([r["name"] for r in rows],names)
+        self.assertIn("curated",invoke("scan","--help")[1])
+
+    def test_rpm_key_is_not_software(self):
+        for source in ("dnf","rpm","zypper"):
+            self.query.side_effect = lambda k:"gpg-pubkey\t0:abc-1\t(none)\ngit\t0:1\tx86_64\n"
+            result = inventory.scan(source)
+            self.assertEqual([r["name"] for r in result["packages"]],["git"])
+            self.assertFalse(any("unusable" in w for w in result["warnings"]))
+
+    def test_closed_pipe(self):
+        with patch("sys.stdout") as stream:
+            stream.flush.side_effect = BrokenPipeError()
+            with patch("os.dup2") as redirect:
+                self.assertEqual(cli.main(["scan","--json"]),0)
+                redirect.assert_called_once()
+
+    def test_ambiguous_names_and_cli_metadata(self):
+        self.query.side_effect = ["installed\tdocker\t1\tamd64\tx11\ninstalled\tcustom\t1\tamd64\teditors\n", ""]
+        rows = inventory.scan("apt")["packages"]
+        self.assertIsNone(rows[0]["portable"])
+        self.assertEqual(rows[1]["category"],"Productivity")
+
+    def test_zypp_explicit_lists(self):
+        xml = '<stream><solvable-list><solvable name="git" arch="x86_64" kind="package"/></solvable-list></stream>'
+        self.assertEqual(inventory.zypp_marks(xml,"manual"),{("git","x86_64"):"manual"})
+        self.assertIsNone(inventory.zypp_marks("<bad","manual"))
+
+    def test_dnf5_state(self):
+        data = {"version":"1.0","packages":{"git.x86_64":{"reason":"user"},"foo.noarch":{"reason":"weak dependency"}}}
+        self.assertEqual(inventory.state_marks(data),{("git","x86_64"):"manual",("foo","noarch"):"dependency"})
+
+    def test_unsafe_db_path(self):
+        with patch.object(inventory.os,"open",side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                inventory.read_database("/etc/apk/world")
+
+    @unittest.skipUnless(os.name == "posix","Linux database paths")
+    def test_reject_db_symlinks(self):
+        path = self.tmp/"status"
+        path.write_text("data")
+        self.assertEqual(inventory.read_database(str(path)), "data")
+        link = self.tmp/"link"
+        link.symlink_to(path)
+        with self.assertRaises(OSError):
+            inventory.read_database(str(link))
+
+    def test_store_aliases_and_native_variants(self):
+        self.query.side_effect = ["org.kde.kate\t23\tx86_64\ncom.visualstudio.code\t1\tx86_64\n",
+                                  "installed\tvim-nox\t1\tamd64\teditors\n",""]
+        self.assertEqual([r["portable"] for r in inventory.scan("flatpak")["packages"]],["kate","vscode"])
+        data = inventory.scan("apt")
+        self.assertEqual(data["packages"][0]["portable"],"vim")
+        self.assertIn("vim-nox",str(data["warnings"]))
+
+    def test_classification_and_discovery(self):
+        for source,app,category,kind in [
+            ("flatpak",None,inventory.UNKNOWN,"desktop"),
+            ("apt","firefox","Internet","desktop"),
+            ("apt","clang","Development","tool"),
+            ("apt",None,inventory.LIBRARY,"library"),
+            ("apt","systemd",inventory.UNKNOWN,"system"),
+            ("apt",None,inventory.UNKNOWN,"unknown")]:
+            self.assertEqual(inventory.kind(dict(source=source,portable=app,category=category)),kind)
+
+    def test_legacy_flatpak(self):
+        self.query.side_effect = [OSError(), "org.mozilla.firefox\t131\tx86_64\n"]
+        self.assertEqual(inventory.scan("flatpak")["packages"][0]["portable"],"firefox")
+
+    def test_partial_zypp_xml(self):
+        with patch.object(inventory,"isolated_query",side_effect=OSError), \
+             patch.object(inventory,"read_database",return_value="git\n"), \
+             patch.object(inventory.os,"name","posix"):
+            self.assertEqual(inventory.rpm_reasons("zypper"),{("git",None):"dependency"})
+
+    def test_foreign_source_cannot_mislabel_rpm(self):
+        self.query.side_effect = lambda key: "git\t1\tx86_64\n"
+        with patch.object(inventory,"rpm_reasons",return_value={("git","x86_64"):"manual"}):
+            self.assertEqual(inventory.scan("dnf")["packages"][0]["reason"],"unknown")
+
+    def test_dnf_query_dispatch(self):
+        for family in ("dnf4","dnf5"):
+            with patch.object(host,"system_info",return_value={"manager":"dnf"}), \
+                 patch.object(host,"executable",return_value="/usr/bin/"+family), \
+                 patch.object(inventory,"isolated_query",return_value="git\tx86_64\tUser\n") as query:
+                self.query.side_effect = ["git\t1\tx86_64\n"]
+                self.assertEqual(inventory.scan("dnf")["packages"][0]["reason"],"manual")
+                query.assert_called_once_with(family)
+
+    def test_csv_formula_safety(self):
+        self.query.side_effect = ["bad\t+SUM\t@x\n=bad\t1\tx\ngit\t-1\tx\n"]
+        path = self.tmp/"rows.csv"
+        self.assertEqual(invoke("scan","--manager","rpm","--export",str(path))[0],0)
+        with path.open() as f:
+            for row in csv.reader(f):
+                self.assertFalse(any(s.startswith(("=","+","-","@")) for s in row))
+
+    def test_reason_metadata(self):
+        for name, reason in [("user","manual"),("dependency","dependency"),
+                             ("weak dependency","dependency"),("group","unknown"),
+                             ("external","unknown"),("unrecognized","unknown")]:
+            for key in ("dnf4","dnf5"):
+                self.assertEqual(inventory.reason_index(key, "git\tx86_64\t"+name+"\n")[("git","x86_64")],reason)
+        self.assertIsNone(inventory.reason_index("dnf4","malformed"))
+        self.assertEqual(inventory.reason_index("dnf5","git\tx\tuser\ngit\tx\tdependency")[("git","x")],"unknown")
+
+    def test_store_details(self):
+        self.query.side_effect = ["org.mozilla.firefox\t131\tx86_64\tstable\tuser\norg.mozilla.firefox\t131\tx86_64\tstable\tsystem\n",
+                                  "Name Version Rev Tracking Publisher Notes\nfirefox 131 48 latest/stable private disabled\nfirefox 132 49 latest/stable private -\n"]
+        details = {}
+        flat = inventory.scan("flatpak", details=details)
+        snap = inventory.scan("snap", details=details)
+        self.assertEqual(len(flat["packages"]),1)
+        self.assertEqual(len(snap["packages"]),1)
+        self.assertEqual(snap["packages"][0]["version"],"132")
+        self.assertIn("latest/stable",str(details))
+        self.assertIn("disabled",str(details))
+        self.assertIn("stable · user",str(details))
+        self.assertIn("stable · system",str(details))
+        self.assertNotIn("private",str(details))
+        self.assertNotIn("private",str(snap))
+
     def test_partial_and_malformed(self):
         self.query.side_effect = ["installed\tgit\t1\tamd64\tvcs\n"*2+"bad\n",
                                   OSError("private"), TimeoutError(), FileNotFoundError()]
@@ -192,3 +330,27 @@ class ScanTests(unittest.TestCase):
                  patch.object(inventory, "MAX_BYTES", 3), self.assertRaises(ValueError):
                 self.original("dnf")
             self.assertEqual(child.kill.call_count, 2)
+
+    def test_empty_target(self):
+        self.assertEqual(invoke("scan","--target=")[0],2)
+
+    def test_pipe_preserves_failure(self):
+        with patch("sys.stdout") as stream, patch("os.dup2"),patch.object(cli,"run",return_value=1):
+            stream.flush.side_effect = BrokenPipeError()
+            self.assertEqual(cli.main(["scan","--json"]),1)
+
+    def test_group_state_invalid(self):
+        for data in ({"groups":{}},{"version":"2.0","groups":{}},{"version":"1.0","groups":{"g":{"packages":"git"}}}):
+            self.assertIsNone(inventory.group_members(data))
+
+    def test_reason_query_guards(self):
+        with patch.object(inventory,"can_isolate",return_value=True), \
+             patch.object(host,"executable",side_effect=lambda s:"/usr/bin/"+s), \
+             patch.object(inventory,"run_reader") as call:
+            for key in ("dnf4","dnf5","userinstalled","autoinstalled"):
+                inventory.isolated_query(key)
+                binary,args=call.call_args.args
+                self.assertEqual(binary,"bwrap")
+                self.assertIn("--unshare-all",args)
+                self.assertIn("--ro-bind",args)
+                self.assertIn("--cacheonly" if key.startswith("dnf") else "--no-refresh",args)

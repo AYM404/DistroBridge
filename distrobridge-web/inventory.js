@@ -64,14 +64,43 @@ function parseInventory(raw) {
     inventoryCheck(doc.sources.includes(r.source) && r.recognized === (r.portable !== null))
     if (!r.recognized) continue
     const index = data.stores[r.source] || data.reverse[r.source]
-    inventoryCheck(index && has(index,r.name) && index[r.name] === r.portable && has(data.catalog,r.portable))
+    const aliases = data.inventoryAliases[r.source] || {}
+    const app = index && has(index,r.name) ? index[r.name] : has(aliases,r.name) && aliases[r.name]
+    inventoryCheck(app === r.portable && has(data.catalog,r.portable))
   }
-  return doc
+  const seen = new Map()
+  for (const row of doc.packages) {
+    const key = JSON.stringify([row.source,row.name,row.version,row.architecture])
+    const prior = seen.get(key)
+    if (prior) inventoryCheck(Object.keys(row).every(k => prior[k] === row[k]))
+    else seen.set(key,row)
+  }
+  const duplicates = doc.packages.length - seen.size
+  const warnings = [...doc.warnings]
+  if (duplicates) warnings.push(duplicates+' duplicate records merged')
+  const ambiguous = r => r.recognized && data.ambiguous[r.source]?.includes(r.name)
+  const packages = [...seen.values()]
+  if (packages.some(ambiguous)) warnings.push('Ambiguous package names kept as unmapped.')
+  return {...doc,warnings,packages:packages.map(r=>ambiguous(r)
+    ? {...r,recognized:false,portable:null,category:'Other or unknown'} : r)}
 }
 
-function inventoryProfiles(names) {
+function inventoryPortable(app, target) {
+  if (!has(data.catalog,app)) return false
+  if (!target) return true
+  if (!has(data.targets,target)) return false
+  try {
+    const preview = makePlan('install',[app],null,target)
+    return !preview.blocked && !!preview.output
+  } catch (error) {
+    if (!error.code) throw error
+    return false
+  }
+}
+
+function inventoryProfiles(names, target) {
   const apps = [...new Set(names)]
-  inventoryCheck(apps.length && apps.every(app => has(data.catalog, app)))
+  inventoryCheck(apps.length && apps.every(app => inventoryPortable(app,target)))
   const size = apps.length > 512 ? 480 : 512
   const parts = []
   for (let i = 0; i < apps.length; i += size) {

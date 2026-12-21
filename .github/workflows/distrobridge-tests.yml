@@ -43,6 +43,41 @@ jobs:
       - run: ln -s "$RUNNER_TEMP/checks/node_modules" distrobridge-web/node_modules
       - run: distrobridge-web/node_modules/.bin/playwright install --with-deps chromium
       - run: node distrobridge-web/browser.mjs
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {image: "ubuntu:24.04", id: ubuntu, manager: apt}
+          - {image: "debian:trixie-slim", id: debian, manager: apt}
+          - {image: "archlinux:base", id: arch, manager: pacman}
+          - {image: "fedora:44", id: fedora, manager: dnf}
+          - {image: "opensuse/leap:16.0", id: opensuse-leap, manager: zypper}
+          - {image: "opensuse/tumbleweed:latest", id: opensuse-tumbleweed, manager: zypper}
+          - {image: "alpine:3.23", id: alpine, manager: apk}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Scan native database without modifying the image
+        env:
+          IMAGE: ${{ matrix.image }}
+          DISTRO: ${{ matrix.id }}
+          MANAGER: ${{ matrix.manager }}
+        run: |
+          docker pull "$IMAGE"
+          docker image inspect --format '{{.Id}}' "$IMAGE"
+          # Borrow the runner interpreter and loader. Native tools use their own libraries.
+          docker run --rm --network none --read-only --user 65534:65534 --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m \
+            -v /usr:/ci:ro -v "$PWD/distrobridge:/app/distrobridge:ro" \
+            -v "$PWD/tools/inventory_check.py:/app/check.py:ro" -w /app -e PYTHONHOME=/ci \
+            --entrypoint /ci/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 "$IMAGE" \
+            --library-path /ci/lib/x86_64-linux-gnu /ci/bin/python3.12 -B -S /app/check.py "$DISTRO" "$MANAGER"
   containers:
     runs-on: ubuntu-latest
     timeout-minutes: 45

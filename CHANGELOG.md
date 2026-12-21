@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 3.5.0
+
+- Separate catalog recognition from destination portability in the scanner and website. Prevent exporting incompatible selections for a chosen target.
+- Add inventory sorting, duplicate detection, package classification and more curated development tools.
+- Read available DNF and Zypper installation reasons. Skip RPM signing keys and inactive Snap revisions. Handle closed pipes quietly.
+- Preserve inventory and portable profile formats.
 
 - Inspect Linux identities and reported flavors, scan installed software without package changes and export JSON or CSV.
 - Review inventories offline, filter unmapped records and export selected portable profiles.

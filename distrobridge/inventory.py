@@ -6,14 +6,18 @@ import os
 from pathlib import Path
 import re
 import select
+import stat
+from xml.etree import ElementTree
 import subprocess
 import time
 
 from . import host
-from .core import CATALOG, REVERSE
-from .host import BridgeError
+from .core import CATALOG, REVERSE, plan
+from .host import BridgeError, RULES
 
 CONFIG = json.loads(files("distrobridge").joinpath("inventory.json").read_text(encoding="utf8"))
+for app, identifier in RULES["extra"]["flatpak"].items():
+    CONFIG["stores"]["flatpak"].setdefault(identifier,app)
 # Generic RPM has no distro-specific resolver. Require agreement on an exact native name.
 CONFIG["stores"]["rpm"] = {row["dnf"]: app for app, row in CATALOG.items()
                            if "dnf" in row and row["dnf"] == row.get("zypper")}
@@ -28,26 +32,69 @@ COMMANDS = {
     "apt": ("dpkg-query", "-W", r"-f=${db:Status-Status}\t${Package}\t${Version}\t${Architecture}\t${Section}\n"),
     "auto": ("apt-mark", "-o", "Dir::Cache::pkgcache=", "-o", "Dir::Cache::srcpkgcache=", "showauto"),
     "dnf": RPM, "zypper": RPM, "rpm": RPM, "pacman": ("pacman", "-Qi"),
-    "flatpak": ("flatpak", "list", "--app", "--columns=application,version,arch"),
-    "snap": ("snap", "list", "--color=never", "--unicode=never"),
+    "flatpak-basic": ("flatpak", "list", "--app", "--columns=application,version,arch"),
+    "flatpak": ("flatpak", "list", "--app", "--columns=application,version,arch,branch,installation"),
+    "snap": ("snap", "list", "--all", "--color=never", "--unicode=never"),
 }
 DATABASE = {"apk": "/lib/apk/db/installed", "world": "/etc/apk/world"}
+
+
+def kind(row):
+    app = row["portable"]
+    if row["category"] == LIBRARY:
+        return "library"
+    if row["source"] == "flatpak" or app in CONFIG["desktop"]:
+        return "desktop"
+    if app in CONFIG["system"]:
+        return "system"
+    return "tool" if row["category"] != UNKNOWN else "unknown"
+
+
+def portable(app, destination):
+    """Match a single portable profile entry against the existing restore planner."""
+    try:
+        preview = plan(destination, "install", [app])
+    except BridgeError:
+        return False
+    return not preview.blocked and bool(preview.commands)
+
+
+def read_database(path):
+    """Read only fixed absolute paths, refusing symlinks, FIFOs and devices."""
+    safe = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    directory = safe | getattr(os, "O_DIRECTORY", 0)
+    fd = os.open("/", directory)
+    try:
+        for part in Path(path).parts[1:-1]:
+            child = os.open(part, directory, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        file_fd = os.open(Path(path).name, safe | getattr(os, "O_NONBLOCK", 0), dir_fd=fd)
+        with os.fdopen(file_fd, "rb") as stream:
+            if not stat.S_ISREG(os.fstat(file_fd).st_mode):
+                raise ValueError
+            content = stream.read(MAX_BYTES + 1)
+            if len(content) > MAX_BYTES:
+                raise ValueError
+            return content.decode("utf8")
+    finally:
+        os.close(fd)
 
 
 def query(key):
     """Bound both wall time and bytes. Never propagate tool diagnostics into reports."""
     if key in DATABASE:
-        with Path(DATABASE[key]).open("rb") as f:
-            data = f.read(MAX_BYTES + 1)
-        if len(data) > MAX_BYTES:
-            raise ValueError
-        return data.decode("utf8")
+        return read_database(DATABASE[key])
     binary, *args = COMMANDS[key]
+    return run_reader(binary, args)
+
+
+def run_reader(binary, args):
     path = host.executable(binary)
     if not path:
         raise FileNotFoundError
     env = {"PATH": host.SYSTEM_PATH, "LC_ALL": "C", "HOME": "/nonexistent"}
-    if key == "flatpak":
+    if binary == "flatpak":
         for name in ("HOME", "XDG_DATA_HOME", "XDG_RUNTIME_DIR"):
             if os.environ.get(name):
                 env[name] = os.environ[name]
@@ -74,7 +121,130 @@ def query(key):
     return output.decode("utf8")
 
 
-def records(source, text, marks):
+def reason_index(key, text):
+    """Use query tags, never infer user intent from absence in another set."""
+    if key not in ("dnf4","dnf5"):
+        return None
+    index = {}
+    for line in text.splitlines():
+        fields = line.split("\t")
+        if len(fields) != 3:
+            return None
+        name, arch, value = fields
+        reason = {"user":"manual", "dependency":"dependency", "dep":"dependency",
+                  "weak dependency":"dependency", "weak":"dependency"}.get(value.lower(), "unknown")
+        pair = (name, arch)
+        index[pair] = reason if index.get(pair,reason) == reason else "unknown"
+    return index
+
+
+def state_marks(data):
+    if not isinstance(data,dict) or data.get("version") != "1.0" or not isinstance(data.get("packages"),dict):
+        return None
+    rows = []
+    for key, info in data["packages"].items():
+        name, _, arch = key.rpartition(".")
+        if not clean(name) or not clean(arch) or not isinstance(info,dict):
+            return None
+        reason = info.get("reason")
+        if not isinstance(reason,str) or not reason.isprintable():
+            return None
+        rows.append(f"{name}\t{arch}\t{reason}")
+    return reason_index("dnf5","\n".join(rows))
+
+
+def zypp_marks(text, reason):
+    if "<!" in text:
+        return None
+    try:
+        tree = ElementTree.fromstring(text)
+    except ElementTree.ParseError:
+        return None
+    if tree.tag != "stream" or tree.find(".//solvable-list") is None:
+        return None
+    return {(row.get("name"),row.get("arch")):reason for row in tree.iter("solvable")
+            if row.get("kind") == "package" and row.get("name") and row.get("arch")}
+
+
+def group_members(data):
+    if not isinstance(data,dict) or data.get("version") != "1.0" or not isinstance(data.get("groups"),dict):
+        return None
+    members = set()
+    for group in data["groups"].values():
+        if not isinstance(group,dict) or not isinstance(group.get("packages"),list):
+            return None
+        for name in group["packages"]:
+            if not isinstance(name,str) or not clean(name):
+                return None
+            members.add(name)
+    return members
+
+
+def can_isolate():
+    return os.name == "posix" and os.geteuid() != 0 and bool(host.executable("bwrap"))
+
+
+def isolated_query(key):
+    # Manager front ends can log or create caches even for queries. Permit
+    # them only in a read-only mount namespace with private scratch space.
+    if not can_isolate():
+        raise FileNotFoundError
+    if key in ("dnf4","dnf5"):
+        command = host.executable(key) or host.executable("dnf")
+        options = ["--cacheonly", "--disablerepo=*", "--noplugins", "repoquery",
+                   "--installed", "--queryformat", "%{name}\t%{arch}\t%{reason}"]
+        if key == "dnf5":
+            options[-1] += "\\n"
+    else:
+        command = host.executable("zypper")
+        options = ["--non-interactive","--xmlout","--no-refresh","--disable-repositories",
+                   "packages","--"+key]
+    if not command:
+        raise FileNotFoundError
+    return run_reader("bwrap", ["--unshare-all","--die-with-parent","--ro-bind","/","/",
+                                "--tmpfs","/tmp","--tmpfs","/run","--dev","/dev","--proc","/proc",
+                                "--setenv","HOME","/tmp","--",command,*options])
+
+
+def rpm_reasons(source):
+    if source == "zypper":
+        try:
+            manual = zypp_marks(isolated_query("userinstalled"),"manual")
+            auto = zypp_marks(isolated_query("autoinstalled"),"dependency")
+            if manual is not None and auto is not None:
+                return {**manual, **auto, **dict.fromkeys(manual.keys() & auto.keys(),"unknown")}
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            pass
+        # libzypp saves positive automatic marks by name. Absence alone
+        # cannot prove a manual install when the list is stale or incomplete.
+        names = read_database("/var/lib/zypp/AutoInstalled").splitlines()
+        return {(name,None):"dependency" for name in names if clean(name)}
+    command = host.executable("dnf")
+    if not command:
+        return {}
+    key = "dnf5" if Path(command).resolve().name == "dnf5" else "dnf4"
+    try:
+        result = reason_index(key, isolated_query(key))
+        if result:
+            return result
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        pass
+    if key == "dnf5":
+        try:
+            import tomllib
+            root = "/usr/lib/sysimage/libdnf5/"
+            marks = state_marks(tomllib.loads(read_database(root+"packages.toml")))
+            if marks:
+                grouped = group_members(tomllib.loads(read_database(root+"groups.toml")))
+                if grouped is None:
+                    return {}
+                return {k:v for k,v in marks.items() if v=="manual" or k[0] not in grouped}
+        except (ImportError, RecursionError, TypeError, AttributeError):
+            pass
+    return {}
+
+
+def records(source, text, marks, details=None):
     """Yield name, version, architecture, reason, section. None marks a malformed row."""
     if source in ("pacman", "apk"):
         for block in re.split(r"\n\s*\n", text.strip()):
@@ -115,10 +285,29 @@ def records(source, text, marks):
                 yield None
                 continue
             name, version, arch = cols[0], cols[1], None
+            status = "unknown"
+            if len(cols) >= 6:
+                status = "disabled" if "disabled" in cols[-1].split(",") else "current"
+            if details is not None and clean(name):
+                channel = cols[3] if len(cols) >= 6 and re.fullmatch(r"[\w.-]{1,48}/(stable|candidate|beta|edge)",cols[3]) else "unknown"
+                details.setdefault((source,name,clean(version),arch),set()).add(
+                    f"rev {cols[2][:24]} · {channel} · {status}")
+            if status == "disabled":
+                continue
+        elif source == "flatpak" and len(parts) == 5:
+            name, version, arch, branch, scope = parts
+            if details is not None and clean(name):
+                scope = scope if scope in ("system","user") else "unknown"
+                details.setdefault((source,name,clean(version),clean(arch)),set()).add(
+                    f"{clean(branch) or 'unknown'} · {scope}")
         elif source in ("flatpak", "rpm", "dnf", "zypper") and len(parts) == 3:
             name, version, arch = parts
             if source != "flatpak":
+                if name == "gpg-pubkey":
+                    continue
                 version = version.removeprefix("0:")
+                if marks:
+                    reason = marks.get((name,arch), marks.get((name,None),"unknown"))
         else:
             yield None
             continue
@@ -129,7 +318,7 @@ def clean(value):
     return value if value and re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9~+_.:@%-]{0,159}", value) else None
 
 
-def scan(manager=None):
+def scan(manager=None, *, details=None):
     system = host.system_info()
     warnings, items, sources, seen = [], [], [], set()
     native = system["manager"]
@@ -146,7 +335,15 @@ def scan(manager=None):
 
     def read(key):
         try:
-            return query(key)
+            try:
+                return query(key)
+            except (TimeoutError, FileNotFoundError):
+                raise
+            except OSError:
+                if key != "flatpak":
+                    raise
+                warnings.append("Flatpak detail query failed. Trying basic columns.")
+                return query("flatpak-basic")
         except FileNotFoundError:
             message = "unavailable"
         except (TimeoutError, subprocess.TimeoutExpired):
@@ -171,9 +368,16 @@ def scan(manager=None):
                 if not all(re.fullmatch(r"[a-zA-Z0-9+_.:-]+", s) for s in marks):
                     marks = None
                     warnings.append(source+" installation reasons incomplete")
+        if source in ("dnf","zypper") and source == native and raw:
+            try:
+                marks = rpm_reasons(source)
+            except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired):
+                marks = None
+            if not marks:
+                warnings.append(source+" installation reasons unavailable")
         mapping = CONFIG["stores"].get(source, REVERSE.get(source, {}))
         bad = duplicates = redacted = 0
-        for row in records(source, raw, marks):
+        for row in records(source, raw, marks, details):
             if not row or not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9+_.@:-]{0,199}", row[0]):
                 bad += 1
                 continue
@@ -187,10 +391,18 @@ def scan(manager=None):
             seen.add(key)
             if len(seen) > MAX_RECORDS:
                 raise BridgeError("Inventory exceeds 50,000 records. Scan one manager at a time.")
-            app = mapping.get(name)
+            alias = CONFIG["aliases"].get(source,{}).get(name)
+            app = mapping.get(name) or alias
+            if alias:
+                warnings.append(f"{name} maps to {alias}. Build options can differ on the destination.")
+            if name in CONFIG["ambiguous"].get(source, ()):
+                warnings.append(f"{source}: ambiguous package {name} left unmapped")
+                app = None
             if app not in CATALOG:
                 app = None
             category = CATEGORIES.get(app, UNKNOWN)
+            if category == UNKNOWN and section == "editors":
+                category = "Productivity"
             if section in ("libs", "libdevel"):
                 category = LIBRARY
             items.append(dict(source=source, name=name, version=key[2], architecture=key[3],
@@ -203,6 +415,7 @@ def scan(manager=None):
             warnings.append(f"{source}: {duplicates} duplicate records merged")
         if redacted:
             warnings.append(f"{source}: {redacted} records with unusable version or architecture")
+    warnings = list(dict.fromkeys(warnings))
     return dict(kind="distrobridge.inventory", version=1, system=system, sources=sources,
                 packages=items, warnings=warnings)
 

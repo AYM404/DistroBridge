@@ -1224,6 +1224,25 @@ function setupInventory() {
   const selected = new Set(), size = 30
   const source = $('inventorySource'), filter = $('inventoryMatch'), search = $('inventorySearch')
   const rows = $('inventoryRows'), parts = $('inventoryParts')
+  const destination = $('inventoryTarget'), sort = $('inventorySort')
+  populate(destination)
+  destination.prepend(new Option('Any destination', ''))
+  destination.value = ''
+  const eligible = new Set()
+  function updateDestination() {
+    if (!report) return
+    eligible.clear()
+    const known = new Set(report.packages.filter(r => r.recognized).map(r => r.portable))
+    for (const id of known) if (inventoryPortable(id,destination.value)) eligible.add(id)
+    for (const id of selected) if (!eligible.has(id)) selected.delete(id)
+    const count = report.packages.filter(r => eligible.has(r.portable)).length
+    text('inventoryPortability', destination.value
+      ? count+' of '+report.packages.length+' records mapped to '+label(destination.value)+' · '+eligible.size+' unique IDs'
+      : 'Choose a destination to check portability before exporting.')
+    filterRows()
+  }
+  destination.onchange = updateDestination
+  sort.onchange = filterRows
   function selection() {
     parts.replaceChildren()
     $('inventoryExport').disabled = $('inventoryNone').disabled = !selected.size
@@ -1236,7 +1255,7 @@ function setupInventory() {
     for (const r of slice) {
       const row = el('label'), box = el('input')
       box.type = 'checkbox'
-      box.disabled = !r.recognized
+      box.disabled = !eligible.has(r.portable)
       box.value = r.portable || ''
       box.onchange = () => {
         if (box.checked) selected.add(r.portable)
@@ -1247,14 +1266,14 @@ function setupInventory() {
       item.append(el('strong', r.name), el('small', [r.version || 'Version unknown', r.architecture, r.source].filter(Boolean).join(' · ')))
       const detail = el('span')
       detail.append(el('span', r.category), el('small', 'Install reason · ' + r.reason))
-      row.append(box, item, detail, el('code', r.portable || 'Unmapped'))
+      row.append(box, item, detail, el('code', !r.recognized ? 'Unmapped' : box.disabled ? r.portable+' · No target match' : r.portable))
       rows.append(row)
     }
     if (!matches.length) rows.append(el('p', 'No matches. Try a different source or search.'))
     text('inventoryCount', matches.length ? (offset+1) + '–' + (offset+slice.length) + ' of ' + matches.length : '0 packages')
     $('inventoryBack').disabled = !offset
     $('inventoryNext').disabled = offset + size >= matches.length
-    $('inventorySelect').disabled = !matches.some(r => r.recognized)
+    $('inventorySelect').disabled = !matches.some(r => eligible.has(r.portable))
     selection()
   }
   function filterRows() {
@@ -1264,6 +1283,10 @@ function setupInventory() {
       (!source.value || r.source === source.value) &&
       (filter.value === 'all' || r.recognized === (filter.value === 'recognized')) &&
       [r.name, r.portable, r.category].join(' ').toLowerCase().includes(query))
+    if (sort.value !== 'original') {
+      const key = sort.value
+      matches.sort((a,b) => a[key].localeCompare(b[key]) || a.name.localeCompare(b.name))
+    }
     offset = 0
     render()
   }
@@ -1276,6 +1299,8 @@ function setupInventory() {
     parts.replaceChildren()
     source.replaceChildren(new Option('All sources', ''))
     filter.value = 'all'
+    eligible.clear()
+    text('inventoryPortability','')
     search.value = ''
     for (const id of ['inventoryFacts','inventorySystem','inventoryMessage','inventoryWarnings','inventoryCount']) text(id,'')
     $('inventoryClear').hidden = $('inventoryResults').hidden = true
@@ -1309,20 +1334,20 @@ function setupInventory() {
     const count = report.packages.filter(r => r.recognized).length
     text('inventoryMessage', count + ' recognized · ' + (report.packages.length-count) +
       ' unmapped · ' + report.warnings.length + (report.warnings.length === 1 ? ' warning.' : ' warnings.') +
-      ' Only recognized IDs can be exported.')
+      (report.warnings.some(w=>w.includes('duplicate')) ? ' Review duplicate records in scan warnings.' : ' Only recognized IDs can be exported.'))
     $('inventoryClear').hidden = $('inventoryResults').hidden = false
-    filterRows()
+    updateDestination()
   }
   source.onchange = filter.onchange = search.oninput = filterRows
   $('inventoryBack').onclick = () => { offset -= size; render() }
   $('inventoryNext').onclick = () => { offset += size; render() }
   $('inventorySelect').onclick = () => {
-    for (const r of matches) if (r.recognized) selected.add(r.portable)
+    for (const r of matches) if (eligible.has(r.portable)) selected.add(r.portable)
     selection()
   }
   $('inventoryNone').onclick = () => { selected.clear(); selection() }
   $('inventoryExport').onclick = () => {
-    const docs = inventoryProfiles(selected)
+    const docs = inventoryProfiles(selected,destination.value)
     if (docs.length === 1) return download('apps.json',docs[0])
     parts.replaceChildren(el('p','Download each profile separately.'))
     docs.forEach((body,i) => {

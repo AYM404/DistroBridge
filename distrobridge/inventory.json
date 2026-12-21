@@ -8,7 +8,8 @@
       "com.valvesoftware.Steam": "steam",
       "org.blender.Blender": "blender",
       "org.inkscape.Inkscape": "inkscape",
-      "org.mozilla.Thunderbird": "thunderbird"
+      "org.mozilla.Thunderbird": "thunderbird",
+      "org.kde.kate": "kate"
     },
     "snap": {
       "firefox": "firefox",
@@ -18,7 +19,8 @@
       "steam": "steam",
       "code": "vscode",
       "chromium": "chromium",
-      "thunderbird": "thunderbird"
+      "thunderbird": "thunderbird",
+      "obs-studio": "obs-studio"
     }
   },
   "categories": {
@@ -31,7 +33,22 @@
       "kate",
       "vim",
       "cmake",
-      "make"
+      "make",
+      "gcc",
+      "clang",
+      "node",
+      "pip",
+      "python",
+      "gdb",
+      "ruby",
+      "php",
+      "npm",
+      "go",
+      "jq",
+      "emacs",
+      "subversion",
+      "podman",
+      "ansible"
     ],
     "Gaming": [
       "steam"
@@ -42,7 +59,8 @@
       "libreoffice-calc",
       "libreoffice-impress",
       "calibre",
-      "okular"
+      "okular",
+      "gedit"
     ],
     "Multimedia": [
       "vlc",
@@ -71,7 +89,69 @@
       "rsync",
       "fzf",
       "ripgrep",
-      "fd"
+      "fd",
+      "zsh",
+      "nginx",
+      "bash",
+      "ssh",
+      "nano",
+      "xterm",
+      "gnome-terminal",
+      "bat",
+      "fish",
+      "screen",
+      "less",
+      "tree",
+      "btop",
+      "zip",
+      "unzip"
     ]
+  },
+  "ambiguous": {
+    "apt": [
+      "docker",
+      "obs"
+    ],
+    "dnf": [
+      "docker"
+    ]
+  },
+  "desktop": [
+    "firefox",
+    "vlc",
+    "gimp",
+    "libreoffice",
+    "steam",
+    "vscode",
+    "obs-studio",
+    "inkscape",
+    "blender",
+    "krita",
+    "chromium",
+    "thunderbird",
+    "kate",
+    "gedit",
+    "gnome-terminal",
+    "xterm",
+    "calibre",
+    "okular",
+    "libreoffice-writer",
+    "libreoffice-calc",
+    "libreoffice-impress",
+    "audacity",
+    "gparted",
+    "filezilla",
+    "qbittorrent"
+  ],
+  "system": [
+    "systemd",
+    "base-files",
+    "base-passwd",
+    "coreutils"
+  ],
+  "aliases": {
+    "apt": {
+      "vim-nox": "vim"
+    }
   }
 }

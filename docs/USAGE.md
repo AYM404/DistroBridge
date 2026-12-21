@@ -9,6 +9,8 @@ distrobridge detect --json
 distrobridge scan --help
 distrobridge scan
 distrobridge scan --all
+distrobridge scan --target arch
+distrobridge scan --target fedora --profile apps.json --select git
 distrobridge scan --apps-only
 distrobridge scan --manager flatpak
 distrobridge scan --json
@@ -22,7 +24,8 @@ Run as a normal user. The dashboard shows up to 20 rows. JSON and file exports i
 | --- | --- | --- |
 | apt | Installed DPKG records and APT automatic marks | Manual or dependency when the marks query succeeds |
 | pacman | Installed package information | Explicit or dependency when recorded |
-| dnf, zypper | Installed RPM records | Unknown |
+| dnf | Installed RPMs, isolated repoquery or local DNF5 state | User is manual. Strong and weak dependencies are dependencies. Group and external reasons remain unknown. |
+| zypper | Installed RPMs and isolated XML package queries, or libzypp automatic marks | Explicit and automatic when available. An absent automatic mark alone proves nothing. |
 | rpm | RPM database on image-based systems | Unknown, only identical native names in both DNF and Zypper catalog columns can map |
 | apk | Installed database and world constraints | Direct world entries are manual, others unknown |
 | flatpak | Local application IDs, excluding runtimes | Unknown |
@@ -30,10 +33,16 @@ Run as a normal user. The dashboard shows up to 20 rows. JSON and file exports i
 
 By default the scanner checks the detected native source plus Flatpak and Snap. Use `--manager` for one source. A source describes the inventory database and does not prove repository origin. Categories use reviewed portable IDs and package metadata. The apps-only filter keeps classified tools and Flatpak applications outside known dependencies. It cannot identify every application. The full scan retains unclassified and unmapped packages.
 
+### Destination and classification
+
+The terminal shows records and unique IDs separately. A recognized package can have no install mapping for Arch, for example Debian’s base-files. With `scan --target arch`, the dashboard counts records with a nonempty, unblocked restore preview. A mapping is subject to the same package and release caveats as a normal preview. The CLI refuses incompatible `--select` entries. The target never changes inventory JSON or CSV. Use the human-readable command to see the count.
+
+`--apps-only` uses a curated tool and application list, Flatpak app evidence and DPKG section metadata. The full scan also includes dependencies, libraries, system components and unknowns. A manual mark alone does not imply an app. Terminal details include available Flatpak branches and installation scopes and Snap revision, channel and status. Disabled revisions are excluded from inventory rows. Identical source, name, version and architecture records share one row. Store details stay out of version-1 inventory files.
+
 ### Review and export
 
 1. Open `DistroBridge.html` and choose **Inventory**. Use **Open inventory** to choose a CLI inventory JSON file. A restore profile is a different format.
-2. Search names and categories. Filter by source or choose **Unmapped** to see records requiring manual research. Missing catalog entries cannot be selected. **Select matching apps** includes every filtered page. Selection follows portable IDs across sources.
+2. Choose a destination to clear incompatible selections and disable their checkboxes. Any destination keeps the catalog-only workflow. Sort by package name or source. Search names and categories. Filter by source or choose **Unmapped** to see records requiring manual research. Missing catalog entries cannot be selected. **Select matching apps** includes every filtered page. Selection follows portable IDs across sources.
 3. Export the profile. If multiple parts appear, download each. Every part is an independent version-1 profile with up to 512 apps and 64 KiB. **Clear inventory** removes the current report and selection.
 4. Preview each part with `distrobridge restore apps.json --target arch`. A local restore without a target can change packages. Use `--dry-run` when reviewing local changes.
 

@@ -116,8 +116,9 @@ Use COMMAND --help for details. All --target and --json plans are previews.""",
     p = command("scan", "inspect installed packages locally without changing the system")
     p.add_argument("--json", action="store_true", help="emit only inventory JSON")
     p.add_argument("--manager", choices=inventory.SOURCES, help="inspect only this source")
+    p.add_argument("--target",help="count packages mapped for restore on this destination")
     scope = p.add_mutually_exclusive_group()
-    scope.add_argument("--apps-only", action="store_true", help="only identified apps and tools outside dependencies")
+    scope.add_argument("--apps-only", action="store_true", help="curated apps and tools, package metadata and Flatpak apps, excluding known dependencies")
     scope.add_argument("--all", action="store_true", help="show every row instead of the first 20")
     output = p.add_mutually_exclusive_group()
     output.add_argument("--export", type=Path, help="write a new inventory .json or .csv")
@@ -272,17 +273,22 @@ def scan_command(args):
         raise BridgeError("Use a new .json or .csv inventory filename.")
     if bool(args.profile) != bool(args.select):
         raise BridgeError("Use --profile FILE with --select PORTABLE_ID ...")
-    report = inventory.scan(args.manager)
+    destination = target_for(args.target) if args.target is not None else None
+    details = {}
+    report = inventory.scan(args.manager, details=details)
     rows = report["packages"]
     if args.apps_only:
         rows = report["packages"] = [r for r in rows if r["reason"] != "dependency" and
-            (r["source"] == "flatpak" or r["category"] not in (inventory.LIBRARY, inventory.UNKNOWN))]
+            inventory.kind(r) in ("desktop","tool")]
+    eligible = {r["portable"] for r in rows if r["recognized"]}
+    if destination:
+        eligible = {app for app in eligible if inventory.portable(app, destination)}
     if args.export and report["sources"]:
         inventory.export(args.export, report)
     if args.profile:
         names = list(dict.fromkeys(args.select))
-        if set(names) - {r["portable"] for r in rows if r["recognized"]}:
-            raise BridgeError("Select only recognized portable IDs present in the scan.")
+        if set(names) - eligible:
+            raise BridgeError("Select only recognized IDs in the scan with a mapping for the chosen destination.")
         paths = profiles.export_parts(args.profile, names, "inventory")
         if not args.json:
             print("Saved", len(paths), "profile file(s).")
@@ -293,7 +299,13 @@ def scan_command(args):
         heading(f"Inventory / {len(rows)} records" + (" / apps only" if args.apps_only else ""))
         print("  ".join(f"{k}: {sum(r['reason']==k for r in rows)}" for k in ("manual","dependency","unknown")))
         known = sum(r["recognized"] for r in rows)
+        from collections import Counter
+        kinds = Counter(map(inventory.kind,rows))
+        print("  ".join(f"{k}: {kinds[k]}" for k in ("desktop","tool","library","system","unknown")))
         print(f"Recognized: {known}  Unmapped: {len(rows)-known}")
+        if destination:
+            mapped = sum(r["portable"] in eligible for r in rows)
+            print(f"Portable to {destination.name}: {mapped} of {len(rows)} records ({len(eligible)} unique IDs)")
         print("  ".join(k + ": " + (str(sum(r["source"] == k for r in rows))
               if k in report["sources"] else "not scanned") for k in ("flatpak", "snap")))
         for warning in report["warnings"]:
@@ -301,6 +313,10 @@ def scan_command(args):
         fields = ("name","version","architecture","source","reason","portable","category")
         table([s.upper() for s in fields], [[r[k] or "-" for k in fields]
               for r in (rows if args.all else rows[:20])])
+        if not args.apps_only:
+            for (source,name,version,_), metadata in list(details.items())[:None if args.all else 20]:
+                for detail in sorted(metadata)[:10]:
+                    print(f"  {source} / {name} {version or '-'} · {detail}")
         if len(rows) > 20 and not args.all:
             print("Showing 20 records. Use --all for the full list.")
         if args.export and report["sources"]:
@@ -316,13 +332,21 @@ def show_system(facts):
 
 def main(argv=None) -> int:
     args = None
+    result = None
     try:
         root = parser()
         args = root.parse_args(argv)
         if not args.cmd:
             root.print_help()
             return 0
-        return run(args)
+        result = run(args)
+        sys.stdout.flush()
+        return result
+    except BrokenPipeError:
+        # Prevent a second flush of the broken pipe during interpreter shutdown.
+        with open(os.devnull, "w") as sink:
+            os.dup2(sink.fileno(), sys.stdout.fileno())
+        return result if result is not None else (0 if args and args.cmd == "scan" else 1)
     except (KeyboardInterrupt, EOFError):
         print("\nInterrupted. Check the native transaction status before retrying.", file=sys.stderr)
         return 130

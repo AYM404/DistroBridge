@@ -33,6 +33,23 @@ def check(distro: str) -> int:
     return len(lines)
 
 
+def check_inventory():
+    from distrobridge.inventory import CATALOG, portable
+    script = """
+    const {inventoryPortable,data}=require('./distrobridge-web/engine.cjs')
+    console.log(JSON.stringify(Object.fromEntries(Object.keys(data.targets).map(target=>
+      [target,Object.keys(data.catalog).filter(app=>inventoryPortable(app,target))]))))
+    """
+    js = json.loads(subprocess.check_output(["node","-e",script],cwd=source))
+    assert set(js)==set(TARGETS)
+    for key in TARGETS:
+        target = target_for(key)
+        expected = {app for app in CATALOG if portable(app,target)}
+        assert set(js[key])==expected, (key, set(js[key]) ^ expected)
+    print(len(TARGETS)*len(CATALOG),"inventory destination checks passed",flush=True)
+
+
 if __name__=="__main__":
+    check_inventory()
     print(sum(check(d) for d in TARGETS),"translation checks passed",flush=True)
     subprocess.run([sys.executable,str(source/"tools/benchmark.py"),*sys.argv[1:]],check=True)

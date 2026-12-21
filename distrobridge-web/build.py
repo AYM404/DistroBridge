@@ -34,6 +34,8 @@ order = sorted(CATALOG, key=lambda app: (rank.get(CATALOG[app].get("apt"), len(r
 data = dict(rows=rows, popularity=[index[app] for app in order], variants=VARIANTS, reverse=aliases, targets=TARGETS, presets=PRESETS,
             rules=RULES,releases=releases,matched=[index[x] for x in SNAPSHOTS["nameMatches"]])
 data["stores"] = CONFIG["stores"]
+data["ambiguous"] = CONFIG["ambiguous"]
+data["inventoryAliases"] = CONFIG["aliases"]
 data["inventorySchema"] = json.loads((root / "distrobridge/inventory.schema.json").read_text(encoding="utf8"))
 page = (here / "page.html").read_text(encoding="utf8")
 for font in ("inter", "jetbrains-mono"):

@@ -1,6 +1,14 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { plan, suggest, scriptFor, data } = require('./engine.cjs')
+test('inventory target respects restore plans and refuses forged selections', () => {
+  const {inventoryProfiles,inventoryPortable} = require('./engine.cjs')
+  assert.equal(inventoryPortable('git','arch'),true)
+  for (const id of ['base-files','base-passwd']) {
+    assert.equal(inventoryPortable(id,'arch'),false)
+    assert.throws(()=>inventoryProfiles([id],'arch'))
+  }
+})
 test('bounded import rejects very long invalid strings and excess arrays', () => {
   const { parseInventory } = require('./engine.cjs')
   assert.throws(()=>parseInventory('"' + '\\"'.repeat(1000)), /Invalid inventory/)

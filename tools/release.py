@@ -32,7 +32,7 @@ with ZipFile(archive, 'w', ZIP_DEFLATED) as z:
     docs = root/"docs"
     if (docs/"distrobridge").is_dir():
         docs = docs/"distrobridge"
-    for name in ("RULES","REVIEW-95","V2-GAPS","AUR-BUILDS","CORPUS","LIMITATIONS","DISTRIBUTIONS","DECISIONS","KNOWN-UNSUPPORTED","USAGE"):
+    for name in ("RULES","REVIEW-95","V2-GAPS","AUR-BUILDS","CORPUS","LIMITATIONS","DISTRIBUTIONS","DECISIONS","KNOWN-UNSUPPORTED","USAGE","INVENTORY"):
         z.write(docs/(name+".md"),"docs/"+name+".md")
 
 source = dist / f"distrobridge-{__version__}.tar.gz"

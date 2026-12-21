@@ -57,8 +57,10 @@ Run the local CLI as your regular user. Open the matching HTML file, choose **In
 
 ```sh
 distrobridge detect --json
-distrobridge scan --export inventory.json
+distrobridge scan --target arch --export inventory.json
 ```
+
+**Recognized** means a package has a catalog ID. **Portable** means the selected destination has an install preview for that ID. Choose a destination in Inventory to limit your profile. The JSON file stays reusable across destinations.
 
 The browser cannot scan your computer directly. See [inventory usage](docs/USAGE.md#system-inventory) for sources, limits and privacy.
 

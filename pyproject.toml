@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "distrobridge"
-version = "3.4.4"
+version = "3.5.0"
 license = "MIT OR Apache-2.0"
 license-files = ["LICENSE", "LICENSE-APACHE"]
 description = "Preview and migrate Linux package selections across distributions"

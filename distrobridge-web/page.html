@@ -75,6 +75,11 @@ __CSS__
     <h2 id="inventorySystem"></h2>
     <details><summary>System details and scan warnings</summary><dl id="inventoryFacts"></dl><ul id="inventoryWarnings"></ul></details>
     <div class="inventoryFilters">
+      <label>Destination <select id="inventoryTarget"></select></label>
+      <label>Sort by <select id="inventorySort"><option value="original">Scan order</option><option value="name">Package name</option><option value="source">Source</option></select></label>
+    </div>
+    <p id="inventoryPortability" role="status"></p>
+    <div class="inventoryFilters">
       <input id="inventorySearch" type="search" aria-label="Search inventory" placeholder="Search packages or categories">
       <select id="inventorySource" aria-label="Installation source"></select>
       <select id="inventoryMatch" aria-label="Catalog recognition"><option value="all">All packages</option><option value="recognized">Recognized</option><option value="unmapped">Unmapped</option></select>
