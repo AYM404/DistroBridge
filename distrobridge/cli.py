@@ -10,7 +10,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__, profiles, host as system
+from . import __version__, profiles, inventory, host as system
 from .core import CATALOG, VARIANTS, Plan, plan, translate
 from .host import RULES, BridgeError, MANAGERS, detect, diagnose, executable, target_for
 from .runner import execute
@@ -113,6 +113,16 @@ Use COMMAND --help for details. All --target and --json plans are previews.""",
             p.add_argument("--skip-unresolved", action="store_true", help="omit unmapped entries after review")
 
     command("demo", "compare a development setup across five distributions")
+    p = command("scan", "inspect installed packages locally without changing the system")
+    p.add_argument("--json", action="store_true", help="emit only inventory JSON")
+    p.add_argument("--manager", choices=inventory.SOURCES, help="inspect only this source")
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--apps-only", action="store_true", help="only identified apps and tools outside dependencies")
+    scope.add_argument("--all", action="store_true", help="show every row instead of the first 20")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--export", type=Path, help="write a new inventory .json or .csv")
+    output.add_argument("--profile", type=Path, help="write selected portable IDs to a new profile")
+    p.add_argument("--select", nargs="+", help="portable IDs to include with --profile")
     command("init", "guide an inventory export, manual list or restore preview")
     command("completion", "print shell completion code").add_argument("shell",choices=["bash","zsh","fish"])
     command("detect", "identify the host distro and package manager").add_argument(
@@ -150,6 +160,8 @@ Use COMMAND --help for details. All --target and --json plans are previews.""",
 
 def run(args) -> int:
     cmd = args.cmd
+    if cmd == "scan":
+        return scan_command(args)
     if cmd == "init":
         mode = input("Choose export, create or restore [restore] ").strip().lower() or "restore"
         if mode not in ("create","restore","export"):
@@ -161,7 +173,7 @@ def run(args) -> int:
         names = input("Packages separated by spaces (empty exports detected apps) ").split()
         return main([mode, "--", path, *names])
     if cmd == "completion":
-        words = "demo detect doctor catalog presets install remove search refresh update translate export create restore init completion"
+        words = "demo detect scan doctor catalog presets install remove search refresh update translate export create restore init completion"
         print({"bash":f"complete -W '{words}' distrobridge",
                "zsh":f"compdef '_arguments \"1:command:({words})\"' distrobridge",
                "fish":f"complete -c distrobridge -f -n '__fish_use_subcommand' -a '{words}'"}[args.shell])
@@ -249,6 +261,47 @@ def run(args) -> int:
     if preview:
         return 0
     return execute(result, getattr(args, "yes", False))
+
+
+def scan_command(args):
+    if args.export and args.export.suffix.lower() not in (".json", ".csv"):
+        raise BridgeError("Use a new .json or .csv inventory filename.")
+    if bool(args.profile) != bool(args.select):
+        raise BridgeError("Use --profile FILE with --select PORTABLE_ID ...")
+    report = inventory.scan(args.manager)
+    rows = report["packages"]
+    if args.apps_only:
+        rows = report["packages"] = [r for r in rows if r["reason"] != "dependency" and
+            (r["source"] == "flatpak" or r["category"] not in (inventory.LIBRARY, inventory.UNKNOWN))]
+    if args.export and report["sources"]:
+        inventory.export(args.export, report)
+    if args.profile:
+        names = list(dict.fromkeys(args.select))
+        if set(names) - {r["portable"] for r in rows if r["recognized"]}:
+            raise BridgeError("Select only recognized portable IDs present in the scan.")
+        paths = profiles.export_parts(args.profile, names, "inventory")
+        if not args.json:
+            print("Saved", len(paths), "profile file(s).")
+    if args.json:
+        print(json.dumps(report))
+    else:
+        show_system(report["system"])
+        heading(f"Inventory / {len(rows)} records" + (" / apps only" if args.apps_only else ""))
+        print("  ".join(f"{k}: {sum(r['reason']==k for r in rows)}" for k in ("manual","dependency","unknown")))
+        known = sum(r["recognized"] for r in rows)
+        print(f"Recognized: {known}  Unmapped: {len(rows)-known}")
+        print("  ".join(k + ": " + (str(sum(r["source"] == k for r in rows))
+              if k in report["sources"] else "not scanned") for k in ("flatpak", "snap")))
+        for warning in report["warnings"]:
+            print("Warning:", warning)
+        fields = ("name","version","architecture","source","reason","portable","category")
+        table([s.upper() for s in fields], [[r[k] or "-" for k in fields]
+              for r in (rows if args.all else rows[:20])])
+        if len(rows) > 20 and not args.all:
+            print("Showing 20 records. Use --all for the full list.")
+        if args.export and report["sources"]:
+            print("Inventory saved.")
+    return 0 if report["sources"] else 1
 
 
 def show_system(facts):

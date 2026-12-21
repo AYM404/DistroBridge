@@ -1,0 +1,77 @@
+{
+  "stores": {
+    "flatpak": {
+      "org.mozilla.firefox": "firefox",
+      "org.videolan.VLC": "vlc",
+      "org.gimp.GIMP": "gimp",
+      "org.libreoffice.LibreOffice": "libreoffice",
+      "com.valvesoftware.Steam": "steam",
+      "org.blender.Blender": "blender",
+      "org.inkscape.Inkscape": "inkscape",
+      "org.mozilla.Thunderbird": "thunderbird"
+    },
+    "snap": {
+      "firefox": "firefox",
+      "vlc": "vlc",
+      "gimp": "gimp",
+      "libreoffice": "libreoffice",
+      "steam": "steam",
+      "code": "vscode",
+      "chromium": "chromium",
+      "thunderbird": "thunderbird"
+    }
+  },
+  "categories": {
+    "Development": [
+      "git",
+      "vscode",
+      "neovim",
+      "cargo",
+      "docker",
+      "kate",
+      "vim",
+      "cmake",
+      "make"
+    ],
+    "Gaming": [
+      "steam"
+    ],
+    "Productivity": [
+      "libreoffice",
+      "libreoffice-writer",
+      "libreoffice-calc",
+      "libreoffice-impress",
+      "calibre",
+      "okular"
+    ],
+    "Multimedia": [
+      "vlc",
+      "gimp",
+      "blender",
+      "inkscape",
+      "krita",
+      "mpv",
+      "obs-studio",
+      "audacity",
+      "ffmpeg"
+    ],
+    "Internet": [
+      "firefox",
+      "chromium",
+      "thunderbird",
+      "filezilla",
+      "qbittorrent"
+    ],
+    "System utilities": [
+      "htop",
+      "tmux",
+      "gparted",
+      "curl",
+      "wget",
+      "rsync",
+      "fzf",
+      "ripgrep",
+      "fd"
+    ]
+  }
+}
