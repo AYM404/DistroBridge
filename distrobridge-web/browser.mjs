@@ -22,6 +22,7 @@ try {
   assert(await direct.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await direct.locator('[data-view=translator]').click()
   await direct.locator('#openInventory').click({timeout:3000})
+  await direct.locator('#inventoryOpen').waitFor({state:'visible',timeout:4200})
   assert.equal(await direct.locator('#inventoryOpen').isVisible(),true)
   await direct.close()
   for (const url of urls) {
