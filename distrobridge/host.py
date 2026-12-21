@@ -7,6 +7,7 @@ from importlib.resources import files
 import os
 import platform
 import queue
+import re
 import shutil
 import socket
 import subprocess
@@ -55,6 +56,54 @@ MIRRORS = {
     "apk": "dl-cdn.alpinelinux.org",
 }
 SYSTEM_PATH = "/usr/bin:/usr/sbin:/bin:/sbin"
+
+# These describe a system only. They must never expand permission to run transactions.
+FLAVORS = {"kubuntu", "lubuntu", "xubuntu", "ubuntu-mate", "ubuntu-budgie", "ubuntu-studio",
+           "silverblue", "fedora-coreos"}
+BASES = {"apt": "debian", "pacman": "arch", "apk": "alpine", "zypper": "suse",
+         "dnf": "fedora", "ostree": "fedora", "xbps": "void", "emerge": "gentoo"}
+
+
+def system_info(release=None, architecture=None, kernel=None, desktop=None, container=None):
+    if release is None:
+        if platform.system() != "Linux":
+            raise BridgeError("System inventory requires Linux.")
+        try:
+            release = platform.freedesktop_os_release()
+        except (OSError, ValueError):
+            release = {}
+        architecture, kernel = platform.machine(), platform.release()
+        desktop = os.getenv("XDG_CURRENT_DESKTOP")
+        container = any(Path(p).is_file() for p in
+                        ("/.dockerenv", "/run/.containerenv", "/run/systemd/container"))
+
+    def field(value):
+        if value and len(value) <= 160 and value.isprintable() and not re.search(r"[<>@/\\]", value):
+            return value.strip() or None
+        return None
+
+    distro = field(release.get("ID"))
+    name = field(release.get("NAME"))
+    if distro == "linux":  # platform's fallback when ID is absent
+        distro = None
+    variant = field(release.get("VARIANT_ID"))
+    flavor = field(release.get("VARIANT")) or variant
+    if not flavor and distro in FLAVORS:
+        flavor = RULES["distros"][distro]["name"]
+    manager = TARGETS.get(distro)
+    if manager in ("special", "flatpak", "brew"):
+        manager = None
+    if manager == "ostree" or distro == "bazzite" or (distro == "fedora" and
+            variant in ("silverblue", "kinoite", "coreos", "sericea", "onyx", "sway-atomic", "budgie-atomic")):
+        manager = "rpm-ostree"
+    like = (field(release.get("ID_LIKE")) or "").split()
+    family = next((BASES[TARGETS[k]] for k in [distro, *like] if TARGETS.get(k) in BASES),
+                  like[0] if like else None)
+    return dict(id=distro, name=name, version=field(release.get("VERSION_ID")) or field(release.get("VERSION")),
+                family=family, manager=manager, flavor=flavor, variant_id=variant,
+                architecture=field(architecture), kernel=field(kernel), desktop=field(desktop),
+                wsl=True if re.search(r"microsoft|\bwsl2?\b", kernel or "", re.I) else None,
+                container=True if container else None)
 
 
 class BridgeError(Exception):

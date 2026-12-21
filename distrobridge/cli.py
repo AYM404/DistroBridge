@@ -10,7 +10,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__, profiles
+from . import __version__, profiles, host as system
 from .core import CATALOG, VARIANTS, Plan, plan, translate
 from .host import RULES, BridgeError, MANAGERS, detect, diagnose, executable, target_for
 from .runner import execute
@@ -115,7 +115,8 @@ Use COMMAND --help for details. All --target and --json plans are previews.""",
     command("demo", "compare a development setup across five distributions")
     command("init", "guide an inventory export, manual list or restore preview")
     command("completion", "print shell completion code").add_argument("shell",choices=["bash","zsh","fish"])
-    command("detect", "identify the host distro and package manager")
+    command("detect", "identify the host distro and package manager").add_argument(
+        "--json", action="store_true", help="print reported Linux system facts")
     command("doctor", "check executables, storage, privileges and connectivity").add_argument(
         "--offline", action="store_true", help="omit the network probe")
     command("catalog", "browse portable names and native equivalents").add_argument(
@@ -195,6 +196,14 @@ def run(args) -> int:
         table(["PROFILE", "APPS"], [(name, "  ".join(apps)) for name, apps in profiles.PRESETS.items()])
         return 0
     if cmd == "detect":
+        facts = system.system_info()
+        if args.json:
+            print(json.dumps(facts))
+            return 0
+        show_system(facts)
+        if not facts["manager"] in MANAGERS:
+            print("Native transactions unavailable. Use --target for previews.")
+            return 0
         host = detect()
         binary = MANAGERS[host.manager][0]
         path = executable(binary)
@@ -240,6 +249,12 @@ def run(args) -> int:
     if preview:
         return 0
     return execute(result, getattr(args, "yes", False))
+
+
+def show_system(facts):
+    heading("System")
+    table(["FIELD", "VALUE"], [(k.replace("_", " ").title(), str(v or "unknown"))
+                                for k, v in facts.items()])
 
 
 def main(argv=None) -> int:
