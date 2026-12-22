@@ -10,6 +10,8 @@
 </p>
 <p align="center"><a href="https://aym404.github.io/DistroBridge/">Open translator</a> · <a href="https://aym404.github.io/DistroBridge/inventory/"><strong>Open System Inventory</strong></a> · <a href="https://github.com/AYM404/DistroBridge/releases/latest/download/DistroBridge.zip">Download ZIP</a> · <a href="docs/USAGE.md">Docs</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
+[![DistroBridge in dark mode importing a Debian inventory, selecting three apps available on Arch Linux and exporting a portable profile](assets/inventory-demo.gif)](https://aym404.github.io/DistroBridge/inventory/)
+
 ## System Inventory
 
 Check which packages have a match on your next Linux distribution. The scanner reads local package records without sudo. Your browser processes the file locally.
@@ -25,13 +27,9 @@ python3 dist/distrobridge.pyz scan --export inventory.json
 
 **Try it without scanning.** Download the [five-package example](examples/inventory.json) using GitHub’s **Download raw file** button. Select Arch Linux to see why three of five entries can move. A catalog match means DistroBridge recognizes the package. A destination match means it can preview an install there.
 
-<p align="center"><a href="https://aym404.github.io/DistroBridge/inventory/"><img src="screens/inventory.png" width="680" alt="System Inventory showing Git, Blender and curl selected for Arch Linux. The Debian base-files package has no destination match and local-editor is unmapped."></a></p>
-
-[Scanner options and privacy](docs/USAGE.md#system-inventory) · [Verification report](docs/INVENTORY.md)
+[View a still image](screens/inventory.png) · [Scanner options and privacy](docs/USAGE.md#system-inventory) · [Verification report](docs/INVENTORY.md)
 
 ## Package translator
-
-![Dark mode demo showing an APT install command translated for Arch, Fedora and Alpine, followed by a side-by-side comparison of all five package managers](assets/demo.gif)
 
 - See how package names change when you switch distributions.
 - Compare commands before copying them. The browser never runs a command.
