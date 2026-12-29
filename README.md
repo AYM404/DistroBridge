@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/CLI-Python%203.10%2B-306998" alt="Python 3.10 or newer">
   <img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-364859" alt="MIT or Apache 2.0">
   <a href="https://origintech.live/products/distrobridge" target="_blank" rel="noopener noreferrer"><img src="docs/origin-tech.svg" alt="DistroBridge — featured on Origin Tech" width="200" height="44"></a>
+  <a href="https://opensourcealternative.dev/"><img src="https://opensourcealternative.dev/badges/listed.svg" alt="Open Source Alternative submission"></a>&nbsp;(approval pending)
 </p>
 <p align="center"><a href="https://aym404.github.io/DistroBridge/">Open translator</a> · <a href="https://aym404.github.io/DistroBridge/inventory/"><strong>Open System Inventory</strong></a> · <a href="https://github.com/AYM404/DistroBridge/releases/latest/download/DistroBridge.zip">Download ZIP</a> · <a href="docs/USAGE.md">Docs</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
